@@ -1,0 +1,44 @@
+MR PLAYER — POST-REPAIR FAILURE ANALYSIS (EMERGENCY)
+Date: 2026-12-14
+
+EVIDENCE FROM SCREENSHOTS
+- Title correct, controls visible, black video area, 00:00 / -00:00, no error message,
+  no sound, no time advance.
+- Interpretation: Player never reached READY with a valid timeline. There was NO
+  onPlayerError message on screen, so the failure occurs BEFORE/AROUND player
+  initialization/controller connection, not at decode time.
+
+MOST LIKELY ROOT CAUSE (confirmed by code inspection, not runtime log)
+- PlayerActivity wrapped the entire MediaController connection + queue setup in
+  runCatching { ... } with an empty catch. Any failure (controller build, service
+  session, setMediaItems) was silently swallowed → controllerState stayed null,
+  timeline empty → 00:00, black screen, no error.
+- PlaybackService custom ExoPlayer build (FFmpeg audio renderer + custom audio sink
+  with DelayAudioProcessor/SonicAudioProcessor) had no fallback: any construction
+  failure crashed the service → controller could not obtain a session → same silent
+  outcome.
+
+REPAIRS IMPLEMENTED
+1. playback/PlaybackDiagnostics.kt (NEW): bounded in-memory log with service/activity
+   errors, player state, timeline window count, video size, error codes.
+2. playback/PlaybackService.kt: custom player build wrapped in try/catch. On failure
+   falls back to a plain ExoPlayer.Builder(this).build() with AudioAttributes —
+   one player instance only, basic offline playback preserved. Added Player.Listener
+   diagnostics (state, isPlaying, timeline windows, video size, errors).
+3. ui/player/PlayerActivity.kt: replaced silent runCatching with explicit try/catch;
+   controller failure is logged and surfaced in the title.
+4. ui/player/PlayerScreen.kt: when duration<=0 and not playing, shows live diagnostics
+   (service log + player state + timeline window count) so the first failing stage is
+   visible on device.
+
+DEPENDENCIES: none changed. No external APK/library downloaded.
+
+BUILD: ./gradlew :app:testDebugUnitTest :app:assembleDebug (proot ubuntu, aapt2 override)
+RESULT: BUILD SUCCESSFUL. Unit tests 22/22 PASS (MediaSorter 5, MediaScanRules 4,
+PlacementConfig 3, OrientationResolver 10).
+
+RUNTIME TESTS A–H: NOT VERIFIED — physical device control/logcat not available from
+this shell (dumpsys/logcat permission denied). The next APK displays the exact failing
+stage on the player screen; share that text to confirm remaining root cause.
+
+APK: /sdcard/Download/MrPlayer_ULTIMATE_REPAIRED.apk

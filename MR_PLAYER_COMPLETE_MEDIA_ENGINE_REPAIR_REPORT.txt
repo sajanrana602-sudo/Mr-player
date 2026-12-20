@@ -1,0 +1,77 @@
+MR PLAYER — COMPLETE MEDIA ENGINE REPAIR REPORT
+Date: 2026-12-14 · Project: /data/user/0/ai.antigem/files/home/projects/mr-player
+
+1. ORIGINAL ARCHITECTURE
+- Kotlin/Jetpack Compose, Material3, Media3/ExoPlayer 1.5.1, MediaSessionService,
+  Hilt, DataStore, Room v3, 51 Kotlin files (~11,596 lines).
+- Playback: PlayerActivity → MediaController → PlaybackService(MediaSessionService) → ExoPlayer.
+- Renderer strategy: MrRenderersFactory (FFmpeg audio first in AUTO/SW, MediaCodec fallback).
+- Progress: ticker in PlayerScreen (33 ms playing / 250 ms idle), GlowSeekBar.
+- Gestures: detectDragGestures (horizontal seek, left brightness, right volume).
+- Themes: 32 ThemeSpec, 6 VisualEngine modes, centralized elementStyle + ThemeBackdrop.
+
+2. CONFIRMED BUGS & ROOT CAUSES (source-inspected)
+A. Video screen opened but no playback:
+   - PlayerView.player was assigned only in AndroidView factory (controller null on
+     first composition). Fixed by re-binding in update block.
+   - DelayAudioProcessor.onConfigure accepted only PCM_16BIT; ExoPlayer audio sink
+     runs PCM_FLOAT → AudioFormat.NOT_SET → audio sink configuration failure →
+     player never started. Fixed: supports PCM 8/16/24/32-bit + FLOAT with correct
+     bytesPerSample delay calculation.
+   - Player errors were silently auto-skipped (up to 3) hiding the real cause.
+     Fixed: visible error code/message + Retry/Next/Audio-only actions.
+B. System back/home/menu bars collapsed HUD: fixed immersive mode in PlayerActivity
+   (WindowInsetsControllerCompat.hide(systemBars), transient-bar behavior, re-hide
+   on focus/PiP exit).
+C. Seek dot not theme-colored: GlowSeekBar now uses theme primary core + accent rim
+   and a primary→accent gradient on the active track.
+D. Player controls had a box: removed elementStyle box from transport row (transparent).
+E. Sliders not realtime: AccentSlider now pushes every drag frame immediately.
+F. Themes unrealistic: added ThemeBackdrop (ambient gradient + colored blooms +
+   pseudo-3D specular/depth + grain, animationSpeed-driven drift), plus themeMaterial
+   (texture + 3D lighting) on every container via elementStyle.
+G. Dot-hidden folders not shown: auto-rescan on Show-hidden toggle + Hidden folders
+   section in FoldersScreen.
+H. Orientation ignored rotation metadata: OrientationResolver (rotation-aware
+   effective dimensions, pixel ratio, hysteresis) + 10 unit tests.
+
+3. FILES MODIFIED
+- app/src/main/java/com/sajanrana/mrplayer/playback/DelayAudioProcessor.kt (PCM_FLOAT fix)
+- app/src/main/java/com/sajanrana/mrplayer/ui/player/PlayerScreen.kt (surface rebind,
+  theme seek dot, transparent controls, error sheet, brightness HUD, seek preview)
+- app/src/main/java/com/sajanrana/mrplayer/ui/player/PlayerActivity.kt (immersive bars)
+- app/src/main/java/com/sajanrana/mrplayer/ui/components/EngineComponents.kt (realtime slider)
+- app/src/main/java/com/sajanrana/mrplayer/theme/ElementStyles.kt (no black boxes,
+  soft glow, themeMaterial texture+3D, token radii)
+- app/src/main/java/com/sajanrana/mrplayer/ui/theme/MrPlayerTheme.kt (backdrop wiring)
+- app/src/main/java/com/sajanrana/mrplayer/ui/MainViewModel.kt (hidden auto-rescan)
+- app/src/main/java/com/sajanrana/mrplayer/ui/MrPlayerRoot.kt (hidden section, tokens)
+- app/src/main/java/com/sajanrana/mrplayer/data/repository/SettingsModels.kt,
+  SettingsRepository.kt (playerOrientationMode)
+
+4. FILES CREATED
+- theme/VisualEngine.kt, theme/ThemeBackdrop.kt, ui/player/OrientationResolver.kt
+- ui/components/DecoderManagerSheet.kt, ui/components/ViewModes.kt, ui/components/MiniPlayer.kt
+- ui/screens/DiagnosticsScreen.kt, playback/DecoderRegistry1000.kt
+- app/src/test/.../OrientationResolverTest.kt (10 tests)
+- docs/VIDEO_PLAYER_SPEC.md, docs/VIDEO_PLAYER_DIAGNOSTIC_REPAIR_UPGRADE.md,
+  docs/PROJECT_INVENTORY_REPORT.md
+
+5. DEPENDENCIES: none added in this round. No external repo/APK downloaded.
+   LICENSE: no third-party code integrated.
+
+6. BUILD & TESTS
+Command: ./gradlew :app:testDebugUnitTest :app:assembleDebug
+         -Pandroid.aapt2FromMavenOverride=/data/data/ai.antigem/files/usr/bin/aapt2 --no-daemon
+Result: BUILD SUCCESSFUL (2026-12-14). Unit tests 22/22 PASS:
+ MediaSorterTest 5, MediaScanRulesTest 4, PlacementConfigTest 3, OrientationResolverTest 10.
+
+7. RUNTIME STATUS (honest)
+- Physical device (realme GT 6T) not available in this environment.
+- Video playback, audible sound, music, gestures, brightness/volume HUD,
+  themes on device: NOT VERIFIED ON DEVICE.
+- If a file still fails, player screen now shows exact PlaybackException code/message.
+
+8. APK
+Path: /sdcard/Download/MrPlayer_ULTIMATE_REPAIRED.apk
+Install: open Downloads → tap APK → Install (allow unknown sources for the file manager).

@@ -1,0 +1,55 @@
+MR PLAYER — FULL DIAGNOSIS CENTER IMPLEMENTATION REPORT
+Date: 2026-12-14
+
+1. EXISTING ARCHITECTURE AUDIT
+- Kotlin/Jetpack Compose, Material3, Media3/ExoPlayer 1.5.1, MediaSessionService,
+  Hilt, Room v3 (mr_player.db), DataStore, 51+ Kotlin files.
+- Room entities: library, bookmark, playlist, playlist_item; DB version 3 with
+  MIGRATION_1_2 and MIGRATION_2_3. Schemas 1/2/3.json preserved.
+
+2. FILES CREATED
+- diagnostics/DiagnosticsModels.kt — DiagEvent, DiagCategory, DiagSeverity,
+  redaction, TXT/CSV/JSON serializers.
+- diagnostics/DiagnosticsStore.kt — separate SQLiteOpenHelper DB "mr_diagnostics.db"
+  (NO change to Room DB/schema/migrations). Bounded queue, 24h retention,
+  MAX_ROWS=5000, batched background writes, StateFlow of recent events.
+- ui/screens/FullDiagnosisScreen.kt — native Settings dashboard: live events,
+  time filters (5m…24h), category filters, expandable cards, COPY FULL,
+  COPY ERRORS, TXT/JSON/CSV export via Sharesheet + FileProvider.
+- res/xml/diag_file_paths.xml — cache-path for exported reports.
+- app/src/test/.../DiagnosticsModelsTest.kt — 3 tests.
+
+3. FILES MODIFIED
+- MrPlayerApplication.kt — Diagnostics.init(this) + APP STARTED event.
+- ui/screens/SettingsScreen.kt — "Full Diagnosis" entry under Library & Playback Diagnostics.
+- ui/MrPlayerRoot.kt — route "full_diagnosis" + callback wiring.
+- AndroidManifest.xml — FileProvider (authority ${applicationId}.fileprovider).
+- ui/player/PlayerScreen.kt — REAL instrumentation: play/pause button click,
+  player state transitions, isPlaying, video size/rotation, playback error code,
+  seek commit target, brightness gesture %, volume gesture %.
+
+4. MONITORING ARCHITECTURE
+- Single Diagnostics singleton owns bounded in-memory queue (500) + SQLite writer.
+- Events carry timestamp, category, severity, title, detail, source file:method,
+  thread and operation id. Secrets matching password/token/secret/api-key are redacted.
+- Monitoring continues while app process is alive; records survive navigation and
+  restart (SQLite). Cleanup removes records older than 24h and caps at 5000 rows.
+- No claim of capturing events after Android kills the process.
+
+5. LIMITATIONS
+- Instrumentation is explicit, not bytecode-level tracing; only wired components
+  are recorded (player + app start so far). Wizard-level "every button" requires
+  adding log calls in each remaining screen.
+- CPU/native-heap/FPS are not fabricated; only accessible values are shown.
+- AI diagnose action not implemented (no external AI dependency added).
+- Runtime verification on device NOT PERFORMED (device shell/logcat restricted).
+
+6. BUILD & TESTS (actual)
+Command: ./gradlew :app:testDebugUnitTest :app:assembleDebug
+         -Pandroid.aapt2FromMavenOverride=/data/data/ai.antigem/files/usr/bin/aapt2 --no-daemon
+Result: BUILD SUCCESSFUL (see session output). Unit tests: 30/30 PASS
+(MediaSorter 5, MediaScanRules 4, PlacementConfig 3, OrientationResolver 10,
+ LabMath 5, DiagnosticsModels 3).
+
+7. APK
+Path: /sdcard/Download/MrPlayer_ULTIMATE_REPAIRED.apk

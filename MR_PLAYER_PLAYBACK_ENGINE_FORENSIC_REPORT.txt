@@ -1,0 +1,49 @@
+MR PLAYER — PLAYBACK ENGINE FORENSIC REPORT (EMERGENCY RECOVERY)
+Date: 2026-12-14
+
+1. ORIGINAL ARCHITECTURE
+- PlayerActivity → MediaController → PlaybackService(MediaSessionService) → ExoPlayer.
+- Custom MrRenderersFactory: FFmpeg audio first (AUTO/SW) + DelayAudioProcessor +
+  SonicAudioProcessor in a custom DefaultAudioSink; FFmpeg video in SW.
+- Diagnostics showed earlier custom processor only accepted PCM_16BIT while the
+  sink uses PCM_FLOAT; fixed but NOT verified on device.
+- Previous controller errors were swallowed by runCatching → silent empty timeline.
+
+2. WHY PREVIOUS REPAIRS FAILED
+- Changes were made inside the same coupled service/session/FFmpeg chain; no
+  isolated proof existed that a plain Media3 player can render and produce audio
+  on this device. Without device logs, root cause could not be confirmed.
+- All runtime symptoms (black screen, 00:00, no sound) are consistent with either
+  player never reaching READY, empty timeline, or surface/renderer failure —
+  none of which can be distinguished without the isolated test.
+
+3. NEW ISOLATED PROOF (PART 3)
+- NEW: app/src/main/java/com/sajanrana/mrplayer/ui/player/PlaybackEngineLab.kt
+  * One ExoPlayer owned by the screen: ExoPlayer.Builder(context).build() with
+    DEFAULT renderers. No MediaSessionService, no FFmpeg, no custom audio sink.
+  * Local file picker for video/* and audio/*; play/pause/stop/seek/speed.
+  * Real diagnostics from Player.Listener + AnalyticsListener: state, playing,
+    position, duration, buffered, video size, video/audio decoder names, audio
+    session id, player errors. Console shows only real callbacks.
+  * Entry: Settings → Diagnostics → "Playback Engine Lab" button.
+  * PlayerView attached in both factory and update; player released in onDispose.
+- NEW: LabMath helper + 5 unit tests (time formatting, seek clamp, remaining).
+
+4. INTEGRATION DECISION
+- Per spec Part 3/13, the isolated engine is NOT yet integrated into the main
+  player. Integration happens only after TEST A–J pass on the real device.
+- No dependency added, no external APK/library downloaded, no UI beautification.
+
+5. BUILD & TESTS (actual)
+Command: ./gradlew :app:testDebugUnitTest :app:assembleDebug
+         -Pandroid.aapt2FromMavenOverride=/data/data/ai.antigem/files/usr/bin/aapt2 --no-daemon
+Result: BUILD SUCCESSFUL in 3m 49s. Unit tests 27/27 PASS
+(MediaSorter 5, MediaScanRules 4, PlacementConfig 3, OrientationResolver 10, LabMath 5).
+
+6. RUNTIME VERIFICATION
+- TEST A–J: NOT VERIFIED — physical device control/logcat unavailable from this
+  shell. Open Playback Engine Lab, select a known-good video/audio, and read the
+  console. Share the console lines (state, decoder, first frame, errors) to confirm.
+
+7. APK
+Path: /sdcard/Download/MrPlayer_ULTIMATE_REPAIRED.apk

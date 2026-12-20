@@ -1,0 +1,15 @@
+# Gradle / build outputs
+.gradle/
+build/
+app/build/
+*.iml
+
+# IDE / local paths
+.idea/
+local.properties
+.DS_Store
+captures/
+
+# Native / cxx caches
+.externalNativeBuild/
+.cxx/
