@@ -1,0 +1,1508 @@
+{
+  "project": "Mr Player",
+  "repo": "https://github.com/sajanrana602-sudo/Mr-player",
+  "handoff": "PROJECT_HANDOFF.md",
+  "prompt_history": "docs/PROMPT_HISTORY.md",
+  "ui_audit": "docs/mr_player_ui_dimensions_audit.txt",
+  "version": {
+    "versionCode": 10001,
+    "versionName": "1.0.1-from-scratch"
+  },
+  "release": {
+    "tag": "v1.0.1",
+    "page": "https://github.com/sajanrana602-sudo/Mr-player/releases/tag/v1.0.1",
+    "apk": "MrPlayer_v1.0.1.apk",
+    "sha256": "911f946ba7d9fbfb60930e7feb85ac9f43dd7c02d6946cecc8c97b29bc284d1a"
+  },
+  "firebase_integrated": false,
+  "storage": "Room v3 (migrations 1->2, 2->3) + DataStore",
+  "build_command": "./gradlew :app:testDebugUnitTest :app:assembleDebug -Pandroid.aapt2FromMavenOverride=/data/data/ai.antigem/files/usr/bin/aapt2 --no-daemon",
+  "unit_tests": 30,
+  "file_count": 201,
+  "total_bytes": 79046091,
+  "drawables": [
+    {
+      "file": "bg_frost_glass_overlay.png",
+      "width": 756,
+      "height": 1344,
+      "ratio": 0.562,
+      "mode": "RGB"
+    },
+    {
+      "file": "bg_frost_pine_forest.png",
+      "width": 756,
+      "height": 1344,
+      "ratio": 0.562,
+      "mode": "RGB"
+    },
+    {
+      "file": "bg_frost_snow_mist.png",
+      "width": 756,
+      "height": 1344,
+      "ratio": 0.562,
+      "mode": "RGB"
+    },
+    {
+      "file": "bg_frost_snow_waves.png",
+      "width": 756,
+      "height": 1344,
+      "ratio": 0.562,
+      "mode": "RGB"
+    },
+    {
+      "file": "bg_liquid_gloss_depth.png",
+      "width": 756,
+      "height": 1344,
+      "ratio": 0.562,
+      "mode": "RGB"
+    },
+    {
+      "file": "bg_liquid_gloss_ribbon.png",
+      "width": 756,
+      "height": 1344,
+      "ratio": 0.562,
+      "mode": "RGB"
+    },
+    {
+      "file": "bg_liquid_gloss_stream.png",
+      "width": 756,
+      "height": 1344,
+      "ratio": 0.562,
+      "mode": "RGB"
+    },
+    {
+      "file": "bg_liquid_gloss_waves.png",
+      "width": 756,
+      "height": 1344,
+      "ratio": 0.562,
+      "mode": "RGB"
+    },
+    {
+      "file": "bg_neon_glow_depth.png",
+      "width": 756,
+      "height": 1344,
+      "ratio": 0.562,
+      "mode": "RGB"
+    },
+    {
+      "file": "bg_neon_glow_grid.png",
+      "width": 756,
+      "height": 1344,
+      "ratio": 0.562,
+      "mode": "RGB"
+    },
+    {
+      "file": "bg_neon_glow_ribbon.png",
+      "width": 756,
+      "height": 1344,
+      "ratio": 0.562,
+      "mode": "RGB"
+    },
+    {
+      "file": "bg_neon_glow_waves.png",
+      "width": 756,
+      "height": 1344,
+      "ratio": 0.562,
+      "mode": "RGB"
+    },
+    {
+      "file": "btn_pill_frosted_snow.png",
+      "width": 1024,
+      "height": 1024,
+      "ratio": 1.0,
+      "mode": "RGBA"
+    },
+    {
+      "file": "btn_pill_liquid_gloss.png",
+      "width": 1024,
+      "height": 1024,
+      "ratio": 1.0,
+      "mode": "RGBA"
+    },
+    {
+      "file": "btn_pill_neon_glow.png",
+      "width": 1024,
+      "height": 1024,
+      "ratio": 1.0,
+      "mode": "RGBA"
+    },
+    {
+      "file": "card_liquid_gloss_bg.png",
+      "width": 1024,
+      "height": 1024,
+      "ratio": 1.0,
+      "mode": "RGBA"
+    },
+    {
+      "file": "card_neon_glow_bg.png",
+      "width": 1024,
+      "height": 1024,
+      "ratio": 1.0,
+      "mode": "RGBA"
+    },
+    {
+      "file": "card_snow_icicle_bg.png",
+      "width": 1024,
+      "height": 1024,
+      "ratio": 1.0,
+      "mode": "RGBA"
+    },
+    {
+      "file": "frame_album_liquid_gloss.png",
+      "width": 1024,
+      "height": 1024,
+      "ratio": 1.0,
+      "mode": "RGBA"
+    },
+    {
+      "file": "frame_album_neon_glow.png",
+      "width": 1024,
+      "height": 1024,
+      "ratio": 1.0,
+      "mode": "RGBA"
+    },
+    {
+      "file": "frame_album_snow_icicle.png",
+      "width": 1024,
+      "height": 1024,
+      "ratio": 1.0,
+      "mode": "RGBA"
+    },
+    {
+      "file": "ic_liquid_droplet_gloss.png",
+      "width": 1024,
+      "height": 1024,
+      "ratio": 1.0,
+      "mode": "RGBA"
+    },
+    {
+      "file": "ic_neon_spark_glow.png",
+      "width": 1024,
+      "height": 1024,
+      "ratio": 1.0,
+      "mode": "RGBA"
+    },
+    {
+      "file": "ic_snowflake_crystal.png",
+      "width": 1024,
+      "height": 1024,
+      "ratio": 1.0,
+      "mode": "RGBA"
+    },
+    {
+      "file": "lava_ember_badge_pill.png",
+      "width": 1408,
+      "height": 704,
+      "ratio": 2.0,
+      "mode": "RGB"
+    },
+    {
+      "file": "lava_ember_bar_lava.png",
+      "width": 2048,
+      "height": 512,
+      "ratio": 4.0,
+      "mode": "RGB"
+    },
+    {
+      "file": "lava_ember_bg_screen.png",
+      "width": 864,
+      "height": 1152,
+      "ratio": 0.75,
+      "mode": "RGB"
+    },
+    {
+      "file": "lava_ember_card_bg.png",
+      "width": 895,
+      "height": 1120,
+      "ratio": 0.799,
+      "mode": "RGB"
+    },
+    {
+      "file": "lava_ember_card_frame.png",
+      "width": 864,
+      "height": 1152,
+      "ratio": 0.75,
+      "mode": "RGB"
+    },
+    {
+      "file": "lava_ember_check_off.png",
+      "width": 1024,
+      "height": 1024,
+      "ratio": 1.0,
+      "mode": "RGB"
+    },
+    {
+      "file": "lava_ember_check_on.png",
+      "width": 1024,
+      "height": 1024,
+      "ratio": 1.0,
+      "mode": "RGB"
+    },
+    {
+      "file": "lava_ember_corner_frame.png",
+      "width": 1024,
+      "height": 1024,
+      "ratio": 1.0,
+      "mode": "RGB"
+    },
+    {
+      "file": "lava_ember_divider.png",
+      "width": 1728,
+      "height": 576,
+      "ratio": 3.0,
+      "mode": "RGB"
+    },
+    {
+      "file": "lava_ember_ic_add.png",
+      "width": 1024,
+      "height": 1024,
+      "ratio": 1.0,
+      "mode": "RGB"
+    },
+    {
+      "file": "lava_ember_ic_back.png",
+      "width": 1024,
+      "height": 1024,
+      "ratio": 1.0,
+      "mode": "RGB"
+    },
+    {
+      "file": "lava_ember_ic_close.png",
+      "width": 1024,
+      "height": 1024,
+      "ratio": 1.0,
+      "mode": "RGB"
+    },
+    {
+      "file": "lava_ember_ic_folder.png",
+      "width": 1024,
+      "height": 1024,
+      "ratio": 1.0,
+      "mode": "RGB"
+    },
+    {
+      "file": "lava_ember_ic_folder_alt.png",
+      "width": 1024,
+      "height": 1024,
+      "ratio": 1.0,
+      "mode": "RGB"
+    },
+    {
+      "file": "lava_ember_ic_more.png",
+      "width": 1024,
+      "height": 1024,
+      "ratio": 1.0,
+      "mode": "RGB"
+    },
+    {
+      "file": "lava_ember_ic_music.png",
+      "width": 1024,
+      "height": 1024,
+      "ratio": 1.0,
+      "mode": "RGB"
+    },
+    {
+      "file": "lava_ember_ic_music_alt.png",
+      "width": 1024,
+      "height": 1024,
+      "ratio": 1.0,
+      "mode": "RGB"
+    },
+    {
+      "file": "lava_ember_ic_next.png",
+      "width": 1024,
+      "height": 1024,
+      "ratio": 1.0,
+      "mode": "RGB"
+    },
+    {
+      "file": "lava_ember_ic_pause.png",
+      "width": 1024,
+      "height": 1024,
+      "ratio": 1.0,
+      "mode": "RGB"
+    },
+    {
+      "file": "lava_ember_ic_play.png",
+      "width": 1024,
+      "height": 1024,
+      "ratio": 1.0,
+      "mode": "RGB"
+    },
+    {
+      "file": "lava_ember_ic_search.png",
+      "width": 1024,
+      "height": 1024,
+      "ratio": 1.0,
+      "mode": "RGB"
+    },
+    {
+      "file": "lava_ember_ic_settings.png",
+      "width": 1024,
+      "height": 1024,
+      "ratio": 1.0,
+      "mode": "RGB"
+    },
+    {
+      "file": "lava_ember_ic_settings_alt.png",
+      "width": 1024,
+      "height": 1024,
+      "ratio": 1.0,
+      "mode": "RGB"
+    },
+    {
+      "file": "lava_ember_pill_active.png",
+      "width": 1408,
+      "height": 704,
+      "ratio": 2.0,
+      "mode": "RGB"
+    },
+    {
+      "file": "lava_ember_pill_inactive.png",
+      "width": 1408,
+      "height": 704,
+      "ratio": 2.0,
+      "mode": "RGB"
+    },
+    {
+      "file": "lava_ember_radio_off.png",
+      "width": 1024,
+      "height": 1024,
+      "ratio": 1.0,
+      "mode": "RGB"
+    },
+    {
+      "file": "lava_ember_radio_on.png",
+      "width": 1024,
+      "height": 1024,
+      "ratio": 1.0,
+      "mode": "RGB"
+    },
+    {
+      "file": "lava_ember_slider_thumb.png",
+      "width": 1024,
+      "height": 1024,
+      "ratio": 1.0,
+      "mode": "RGB"
+    },
+    {
+      "file": "lava_ember_slider_track.png",
+      "width": 1728,
+      "height": 576,
+      "ratio": 3.0,
+      "mode": "RGB"
+    },
+    {
+      "file": "lava_ember_slider_track_inactive.png",
+      "width": 1728,
+      "height": 576,
+      "ratio": 3.0,
+      "mode": "RGB"
+    },
+    {
+      "file": "lava_ember_switch_off.png",
+      "width": 1408,
+      "height": 704,
+      "ratio": 2.0,
+      "mode": "RGB"
+    },
+    {
+      "file": "lava_ember_switch_on.png",
+      "width": 1408,
+      "height": 704,
+      "ratio": 2.0,
+      "mode": "RGB"
+    },
+    {
+      "file": "nav_bottom_dock_liquid.png",
+      "width": 1024,
+      "height": 1024,
+      "ratio": 1.0,
+      "mode": "RGBA"
+    },
+    {
+      "file": "nav_bottom_dock_neon.png",
+      "width": 1344,
+      "height": 756,
+      "ratio": 1.778,
+      "mode": "RGBA"
+    },
+    {
+      "file": "nav_bottom_dock_snow.png",
+      "width": 1024,
+      "height": 1024,
+      "ratio": 1.0,
+      "mode": "RGBA"
+    },
+    {
+      "file": "popup_menu_frosted_glass.png",
+      "width": 1024,
+      "height": 1024,
+      "ratio": 1.0,
+      "mode": "RGBA"
+    },
+    {
+      "file": "popup_menu_liquid_gloss.png",
+      "width": 1024,
+      "height": 1024,
+      "ratio": 1.0,
+      "mode": "RGBA"
+    },
+    {
+      "file": "popup_menu_neon_glow.png",
+      "width": 864,
+      "height": 1152,
+      "ratio": 0.75,
+      "mode": "RGBA"
+    },
+    {
+      "file": "slider_thumb_frosted_ice.png",
+      "width": 1024,
+      "height": 1024,
+      "ratio": 1.0,
+      "mode": "RGBA"
+    },
+    {
+      "file": "slider_thumb_liquid_gloss.png",
+      "width": 1024,
+      "height": 1024,
+      "ratio": 1.0,
+      "mode": "RGBA"
+    },
+    {
+      "file": "slider_thumb_neon_glow.png",
+      "width": 1024,
+      "height": 1024,
+      "ratio": 1.0,
+      "mode": "RGBA"
+    },
+    {
+      "file": "tab_indicator_cyan_glow.png",
+      "width": 1024,
+      "height": 1024,
+      "ratio": 1.0,
+      "mode": "RGBA"
+    },
+    {
+      "file": "tab_indicator_liquid_cyan.png",
+      "width": 1024,
+      "height": 1024,
+      "ratio": 1.0,
+      "mode": "RGBA"
+    },
+    {
+      "file": "tab_indicator_neon_cyan.png",
+      "width": 1024,
+      "height": 1024,
+      "ratio": 1.0,
+      "mode": "RGBA"
+    }
+  ],
+  "files": [
+    {
+      "path": ".gitignore",
+      "bytes": 174,
+      "sha256": "0b0c753206c89f76eae308ae497eaf7abe1da9f9641b5ce492edca4c2a27e141"
+    },
+    {
+      "path": "ANTIGEM_ANDROID_DEVICE_LAB_IMPLEMENTATION_REPORT.txt",
+      "bytes": 2942,
+      "sha256": "a95fbb972b2ae5868e9d5f22759db5e4d1ee1523d18418079c4b76ae70fbb4e3"
+    },
+    {
+      "path": "MR_PLAYER_COMPLETE_MEDIA_ENGINE_REPAIR_REPORT.txt",
+      "bytes": 4732,
+      "sha256": "a0f2b4ac589bb6ee952de67a4a6e9ac93fa36e8bee64eaa7a91ffed809b65711"
+    },
+    {
+      "path": "MR_PLAYER_FULL_DIAGNOSIS_IMPLEMENTATION_REPORT.txt",
+      "bytes": 3052,
+      "sha256": "b04483e7ad8ee95b2f42da783b506f5e5c4452e4e31054da51e5daafd5ee5121"
+    },
+    {
+      "path": "MR_PLAYER_PLAYBACK_ENGINE_FORENSIC_REPORT.txt",
+      "bytes": 2798,
+      "sha256": "d0ef6b0245bfa28c88cc531c41b9fac6e513f026a6f56efe2551e8df778d44b6"
+    },
+    {
+      "path": "MR_PLAYER_POST_REPAIR_FAILURE_ANALYSIS.txt",
+      "bytes": 2500,
+      "sha256": "0c572f32ffec83a7e0fb0863aef122f0caf9494eb290bfdbc3701fd9fa2e09e5"
+    },
+    {
+      "path": "MR_PLAYER_SEEK_WATERMARK_ORIENTATION_MASTER_PROMPT.md",
+      "bytes": 2447,
+      "sha256": "a8ee49e1656e04c2e6da20042179b658d830c283190b414f9733d480b47a47af"
+    },
+    {
+      "path": "MR_PLAYER_ULTIMATE_REPAIR_REPORT.md",
+      "bytes": 7391,
+      "sha256": "2d4d808b94feef6567a61a564d00ea51b443ce07a5b8936d67ea4616bf9b03ca"
+    },
+    {
+      "path": "MR_PLAYER_ULTIMATE_THEME_ENGINE_REPORT.md",
+      "bytes": 3759,
+      "sha256": "a484a0be47d1e2e0d735fe2bc2fd3791c48a7a72ffa4c1e514002d06f9f3ac59"
+    },
+    {
+      "path": "PROJECT_HANDOFF.md",
+      "bytes": 8866,
+      "sha256": "f0ec1b303e9393eb37e90d94bd34a96bbc6317b02f6bc080df7000c3e770b891"
+    },
+    {
+      "path": "app/build.gradle.kts",
+      "bytes": 4361,
+      "sha256": "675d6201998a46798a7ef039328e01383fffbac777b65567d89531aa59335141"
+    },
+    {
+      "path": "app/schemas/com.sajanrana.mrplayer.data.db.MrPlayerDatabase/1.json",
+      "bytes": 10003,
+      "sha256": "6a72c24868e0bd66e58fd1367903620cbe6967d33b449dd62add0d161a955128"
+    },
+    {
+      "path": "app/schemas/com.sajanrana.mrplayer.data.db.MrPlayerDatabase/2.json",
+      "bytes": 11232,
+      "sha256": "e9be76f56e9d4a4fa77ee64bd0c927603d528a895276aa8f8fa75a5d6ff43f2f"
+    },
+    {
+      "path": "app/schemas/com.sajanrana.mrplayer.data.db.MrPlayerDatabase/3.json",
+      "bytes": 12150,
+      "sha256": "47122f42ddaaa48385d9095b5ebdbec4469caef2ed6654362da0c74e6772786c"
+    },
+    {
+      "path": "app/src/main/AndroidManifest.xml",
+      "bytes": 4996,
+      "sha256": "7ed82352934698ec1db035172551b982ff71dcfaacc17eba29188465f02ba9e8"
+    },
+    {
+      "path": "app/src/main/assets/naughty/gal_1.png",
+      "bytes": 143687,
+      "sha256": "3700898c3891d84dc525c917eaca16bf30d0719c7efe60d9c72645391063b117"
+    },
+    {
+      "path": "app/src/main/assets/naughty/gal_2.png",
+      "bytes": 153105,
+      "sha256": "6285dd0ff24e30eb007145a88ea337729b9d7bbe2aa5b057e5ca796b21b3a8da"
+    },
+    {
+      "path": "app/src/main/assets/naughty/gal_3.png",
+      "bytes": 140299,
+      "sha256": "f41ff235049b16a9f6bb48bbba277226a9df3ce88025eddd6d1e92ebc80f2e3e"
+    },
+    {
+      "path": "app/src/main/assets/naughty/gal_4.png",
+      "bytes": 140125,
+      "sha256": "b68299d58b8c9effa30a8c620afef1710b45f43206da62c60dafda0d223e3989"
+    },
+    {
+      "path": "app/src/main/assets/naughty/gal_5.png",
+      "bytes": 152517,
+      "sha256": "81a5e58f18f5d3c1e212b27ebee5fceab7e6a9080726e124d6ea5177cbf4ba6e"
+    },
+    {
+      "path": "app/src/main/assets/naughty/gal_6.png",
+      "bytes": 142964,
+      "sha256": "954fc43150de9bc03c7df6e102c5e238ad98a770d99bfb6c77e91846eeaa22f5"
+    },
+    {
+      "path": "app/src/main/assets/naughty/page_files.jpg",
+      "bytes": 77867,
+      "sha256": "453bef11244a6fc9c8339827d20a2ec7238f21430bd72572f0df3f1c1b56d6cd"
+    },
+    {
+      "path": "app/src/main/assets/naughty/page_folders.jpg",
+      "bytes": 84229,
+      "sha256": "32451b6f8e7232d7e57130e466ee51fb5c18dd44b113ab0604a8501c48a1e2c9"
+    },
+    {
+      "path": "app/src/main/assets/naughty/page_home.jpg",
+      "bytes": 77249,
+      "sha256": "06d097aeb34406198a0f2038347a9b02aba10ab01bb6c43bbd2ef8d4272f0582"
+    },
+    {
+      "path": "app/src/main/assets/naughty/page_music.jpg",
+      "bytes": 87316,
+      "sha256": "4cbe707ff7f16a8863a6579e127d156b552f727e4ebb7d836b548dfb57d3673f"
+    },
+    {
+      "path": "app/src/main/assets/naughty/page_playlists.jpg",
+      "bytes": 80251,
+      "sha256": "a3f7b2d410671ae08c2a92506527030218ecb72d18ad87ddf53e9924cc7ae54a"
+    },
+    {
+      "path": "app/src/main/assets/naughty/page_settings.jpg",
+      "bytes": 79853,
+      "sha256": "c6209a95f63bcb8b15c0016e351589e74e09f9e537b6da64bbb607cba679ac9a"
+    },
+    {
+      "path": "app/src/main/java/com/sajanrana/mrplayer/MainActivity.kt",
+      "bytes": 5354,
+      "sha256": "79f1b79b1fed1305a15ccad11bab1e68d96f6802bfa50c1a973c0aa170a2ee5a"
+    },
+    {
+      "path": "app/src/main/java/com/sajanrana/mrplayer/MrPlayerApplication.kt",
+      "bytes": 598,
+      "sha256": "37f9e2d9859e216f9bc92e0271f8bd4a33c75aef04fe99d7bce8d85ac62d2262"
+    },
+    {
+      "path": "app/src/main/java/com/sajanrana/mrplayer/core/model/Media.kt",
+      "bytes": 1292,
+      "sha256": "89d6979d2136853767b954121233721f29bacc334de2b11ce30a9ab3a3bcfbce"
+    },
+    {
+      "path": "app/src/main/java/com/sajanrana/mrplayer/core/util/Biometrics.kt",
+      "bytes": 1574,
+      "sha256": "86d8ab22bc6ba86625c03d642e3d1bf36719fe8610c6b41737bad3e1d20cea29"
+    },
+    {
+      "path": "app/src/main/java/com/sajanrana/mrplayer/data/db/Daos.kt",
+      "bytes": 6343,
+      "sha256": "d26b24c96d954a33d62f2c3df6aa3de3b147c7957616007cee732a6ffa965ea3"
+    },
+    {
+      "path": "app/src/main/java/com/sajanrana/mrplayer/data/db/Entities.kt",
+      "bytes": 2723,
+      "sha256": "9e85de2f16c4901d3d1aeb70ebdd4b1f3429c4f2f86fa558e489c99197194c0b"
+    },
+    {
+      "path": "app/src/main/java/com/sajanrana/mrplayer/data/db/MrPlayerDatabase.kt",
+      "bytes": 2488,
+      "sha256": "7aeee0ec628eb15fc54499ddee4c874a655ab5ed6137c5fb7c95147687993e38"
+    },
+    {
+      "path": "app/src/main/java/com/sajanrana/mrplayer/data/repository/AdminAuthRepository.kt",
+      "bytes": 5521,
+      "sha256": "49c0af39b4cf75663d8e0abf63ed78c96c07ca9781b3cd70f942765fe8376d1d"
+    },
+    {
+      "path": "app/src/main/java/com/sajanrana/mrplayer/data/repository/FeaturePlacement.kt",
+      "bytes": 1596,
+      "sha256": "7611cdfe46407d1897eb9f0d041ab430e3f3689dbbeca002a9da74dc91970cf9"
+    },
+    {
+      "path": "app/src/main/java/com/sajanrana/mrplayer/data/repository/FeatureStateRepository.kt",
+      "bytes": 8097,
+      "sha256": "5aec24ef4ca10d2573e0c6f5aa6c2db4c2102762a62429ca3b61f7960ce46e4c"
+    },
+    {
+      "path": "app/src/main/java/com/sajanrana/mrplayer/data/repository/FileOperationsRepository.kt",
+      "bytes": 10079,
+      "sha256": "2ef98220063be8be918ccb790350fee5142fb578a43cfa843a414bb3024cbbee"
+    },
+    {
+      "path": "app/src/main/java/com/sajanrana/mrplayer/data/repository/MediaRepository.kt",
+      "bytes": 15113,
+      "sha256": "c8f92a3f7598310d379d3d3bbb691580b01fe23fc16e3d1a8895c5e2e21b0ab5"
+    },
+    {
+      "path": "app/src/main/java/com/sajanrana/mrplayer/data/repository/MediaSorter.kt",
+      "bytes": 3294,
+      "sha256": "9d2f7386e52dd243045eb4fbc972ca5d41270e38bf86cd7c0b62b480f2770fa4"
+    },
+    {
+      "path": "app/src/main/java/com/sajanrana/mrplayer/data/repository/SettingsModels.kt",
+      "bytes": 7240,
+      "sha256": "0e019d6efa761a938b021bffc552461303bd6b0609b16ef725a6bea071d1a03c"
+    },
+    {
+      "path": "app/src/main/java/com/sajanrana/mrplayer/data/repository/SettingsRepository.kt",
+      "bytes": 19858,
+      "sha256": "c456a7dacc4063cda1815edffed5e1d4f016efc0103d4c4bd045b6d8015962ee"
+    },
+    {
+      "path": "app/src/main/java/com/sajanrana/mrplayer/data/scanner/HiddenMediaScanner.kt",
+      "bytes": 4481,
+      "sha256": "d4f47d75333532fb1c7c2917e7b223be61f7b510809ab519447bb7db352ab672"
+    },
+    {
+      "path": "app/src/main/java/com/sajanrana/mrplayer/data/scanner/MediaProbe.kt",
+      "bytes": 3220,
+      "sha256": "3976395b603c2774abe41b802e8928fd93f55434a84d26a53c8c5eaa46ff1694"
+    },
+    {
+      "path": "app/src/main/java/com/sajanrana/mrplayer/data/scanner/MediaScanRules.kt",
+      "bytes": 3815,
+      "sha256": "590c5d0ef828ab7b0ed98bb543f71f3075c6546e20a9232f57876cdbb9bbdf48"
+    },
+    {
+      "path": "app/src/main/java/com/sajanrana/mrplayer/data/scanner/MediaScanner.kt",
+      "bytes": 7820,
+      "sha256": "bc2fc24e15b578fdb0e4e22b5f787114e80e068def9e42820b019093e7875416"
+    },
+    {
+      "path": "app/src/main/java/com/sajanrana/mrplayer/data/scanner/SafHiddenScanner.kt",
+      "bytes": 5616,
+      "sha256": "d936bfbacb4383e1deff203c2d93affcf918b03427fdfd8b96f3f4092b99efd3"
+    },
+    {
+      "path": "app/src/main/java/com/sajanrana/mrplayer/di/DatabaseModule.kt",
+      "bytes": 1031,
+      "sha256": "e333db078335f0c95085e49c94ae7eebf38ddcaf28fcf8d96a243cec8e7143c1"
+    },
+    {
+      "path": "app/src/main/java/com/sajanrana/mrplayer/diagnostics/DiagnosticsModels.kt",
+      "bytes": 1821,
+      "sha256": "7ab0ee6b01699018967f49e563f3b8e9145061fadf946842e61538871c811160"
+    },
+    {
+      "path": "app/src/main/java/com/sajanrana/mrplayer/diagnostics/DiagnosticsStore.kt",
+      "bytes": 5527,
+      "sha256": "2a6939e6686c66f8652112a6a1ff5444bff4b0c7c6ba8c2c1544cddeb0501db2"
+    },
+    {
+      "path": "app/src/main/java/com/sajanrana/mrplayer/playback/DecoderRegistry1000.kt",
+      "bytes": 3966,
+      "sha256": "a732cbf1b58dcba3bd663414890564924a2bc608b30b70b60654321d07900e0e"
+    },
+    {
+      "path": "app/src/main/java/com/sajanrana/mrplayer/playback/DelayAudioProcessor.kt",
+      "bytes": 3096,
+      "sha256": "e8bef7ea9180e2b30ad4cbef86dace4583327befb8bd6cfacdd0b12ea576cd21"
+    },
+    {
+      "path": "app/src/main/java/com/sajanrana/mrplayer/playback/EqualizerController.kt",
+      "bytes": 2786,
+      "sha256": "1f258f3bb4262c5346ba726c650a4915f9375b91ca65bc0aa2cb394d4f70ae31"
+    },
+    {
+      "path": "app/src/main/java/com/sajanrana/mrplayer/playback/PlaybackDiagnostics.kt",
+      "bytes": 634,
+      "sha256": "c91febc2b610e0e0ae236e8ca2eca338e17d78265c474b29f13f7410360eadca"
+    },
+    {
+      "path": "app/src/main/java/com/sajanrana/mrplayer/playback/PlaybackService.kt",
+      "bytes": 11989,
+      "sha256": "21c61d6d773a63291c292c170b534a21f1fc7b81754d25cb2f59284891a86dd5"
+    },
+    {
+      "path": "app/src/main/java/com/sajanrana/mrplayer/theme/AmbianceExtractor.kt",
+      "bytes": 6202,
+      "sha256": "459f31a02549f5ad7eae504739c9054df2154562edc78d7e09a6f9200dda2f03"
+    },
+    {
+      "path": "app/src/main/java/com/sajanrana/mrplayer/theme/AmbientColors.kt",
+      "bytes": 361,
+      "sha256": "1fc14ecc2a15b6ac9d32841ce5c0c1d58c549e512dc695f925262c60126ef176"
+    },
+    {
+      "path": "app/src/main/java/com/sajanrana/mrplayer/theme/AppIconManager.kt",
+      "bytes": 1597,
+      "sha256": "c81b93a2e62513cd09ae3ff186a7da34fef015b96c4de88710b88e458c546f4f"
+    },
+    {
+      "path": "app/src/main/java/com/sajanrana/mrplayer/theme/ElementStyles.kt",
+      "bytes": 21869,
+      "sha256": "e7433b42143b5e222e1725342aabd7d6f3c40abbc782b9c865d4bbb9ab8c730a"
+    },
+    {
+      "path": "app/src/main/java/com/sajanrana/mrplayer/theme/FrostyGlass.kt",
+      "bytes": 13351,
+      "sha256": "9ccee78d353f752678880c9a4d9d405d8616784be3362ac545e0035703ed1feb"
+    },
+    {
+      "path": "app/src/main/java/com/sajanrana/mrplayer/theme/LavaHot.kt",
+      "bytes": 18060,
+      "sha256": "bea6498270e4b382812523de0e86f0aa3d3026377a6ab0464e13ecde28feac7b"
+    },
+    {
+      "path": "app/src/main/java/com/sajanrana/mrplayer/theme/LiquidGloss.kt",
+      "bytes": 9869,
+      "sha256": "e6a1142bf2ac86449140f98bedda39babe0a72a995d85d29638ffde058a250cd"
+    },
+    {
+      "path": "app/src/main/java/com/sajanrana/mrplayer/theme/NaughtyArt.kt",
+      "bytes": 5747,
+      "sha256": "8d3e5f65fc105e5c10712592470adb0d18eec46987411e250ffd75d47951ee99"
+    },
+    {
+      "path": "app/src/main/java/com/sajanrana/mrplayer/theme/NeonGlow.kt",
+      "bytes": 10117,
+      "sha256": "5f1cf9bcfb00e82506cd5f764b25880cf458ff37144ce3f593108498eb48349e"
+    },
+    {
+      "path": "app/src/main/java/com/sajanrana/mrplayer/theme/ThemeBackdrop.kt",
+      "bytes": 4020,
+      "sha256": "1c1b6985d75c44b83b423bd362ed266e0cd7205b146501a484ced08eedccd1ff"
+    },
+    {
+      "path": "app/src/main/java/com/sajanrana/mrplayer/theme/ThemeEffects.kt",
+      "bytes": 24685,
+      "sha256": "490b5cc3bb80a19366ee7b88fa996b81661ac9cb685253fa52aa694eb88671d9"
+    },
+    {
+      "path": "app/src/main/java/com/sajanrana/mrplayer/theme/ThemeExtras.kt",
+      "bytes": 3331,
+      "sha256": "c1042313dded16a072d19cbb69a85af3f293e67d54d3a8fd716d4af0302d0ef2"
+    },
+    {
+      "path": "app/src/main/java/com/sajanrana/mrplayer/theme/ThemeIdentity.kt",
+      "bytes": 7397,
+      "sha256": "dd58ae27c7590141da81c0a5c9bfbbb9b1dac322821d794f83c630a7341847e7"
+    },
+    {
+      "path": "app/src/main/java/com/sajanrana/mrplayer/theme/ThemeManager.kt",
+      "bytes": 854,
+      "sha256": "2ebaeefd96ee2a3cbae3984d4b246191436cb4caadb98ec518e092e886a89b0b"
+    },
+    {
+      "path": "app/src/main/java/com/sajanrana/mrplayer/theme/ThemeModels.kt",
+      "bytes": 9186,
+      "sha256": "5fadcf1a1280f8206f8f5824b36b9d65d59a25b34c5b34d66517c03b50a556e6"
+    },
+    {
+      "path": "app/src/main/java/com/sajanrana/mrplayer/theme/VisualEngine.kt",
+      "bytes": 8659,
+      "sha256": "468147cce79567f09b8391fa97c62787f0feba35b253f6d22269f9a414514198"
+    },
+    {
+      "path": "app/src/main/java/com/sajanrana/mrplayer/ui/AdminAuthViewModel.kt",
+      "bytes": 430,
+      "sha256": "0d9ac8c48748b08b89c07b077628018ef7d7b3cb3ec7504a1583c63749aea340"
+    },
+    {
+      "path": "app/src/main/java/com/sajanrana/mrplayer/ui/MainViewModel.kt",
+      "bytes": 16288,
+      "sha256": "c0668fe4548bbae8b8b0f0427659e5dc949c5ad1c89aee7b9422ae8d389c7269"
+    },
+    {
+      "path": "app/src/main/java/com/sajanrana/mrplayer/ui/MrPlayerRoot.kt",
+      "bytes": 93516,
+      "sha256": "c19e014a04ea7512f01033df162ad0435da7da85726c51fc6df8c85be7f56fd3"
+    },
+    {
+      "path": "app/src/main/java/com/sajanrana/mrplayer/ui/components/DecoderManagerSheet.kt",
+      "bytes": 8697,
+      "sha256": "ca221e8552b07b4070862f4774fc80dabea4e86e235551cc54c7ee0102c0cbd0"
+    },
+    {
+      "path": "app/src/main/java/com/sajanrana/mrplayer/ui/components/EngineComponents.kt",
+      "bytes": 19152,
+      "sha256": "eb1cf42b995df607a460eacb420e8a8e5bac889032dba75b9d72c04e809102bf"
+    },
+    {
+      "path": "app/src/main/java/com/sajanrana/mrplayer/ui/components/MiniPlayer.kt",
+      "bytes": 8818,
+      "sha256": "4d2923b4788b7631513a1e1f58007e3a131b2a5088764bcfb237e24037d44cb2"
+    },
+    {
+      "path": "app/src/main/java/com/sajanrana/mrplayer/ui/components/UpdateCard.kt",
+      "bytes": 5702,
+      "sha256": "4c22b2d62582e22b242c5b63ce67150e6af3801c64532cb32867b927435003d4"
+    },
+    {
+      "path": "app/src/main/java/com/sajanrana/mrplayer/ui/components/ViewModes.kt",
+      "bytes": 15534,
+      "sha256": "cd8d253c945c4b516c3b28d8330c6f19bc4897a57b200f74f1841dcecaaca5d8"
+    },
+    {
+      "path": "app/src/main/java/com/sajanrana/mrplayer/ui/player/OrientationResolver.kt",
+      "bytes": 1529,
+      "sha256": "b43454b21c5051edbf731de6e98a026f65d3134c384da3e59419631a3328958b"
+    },
+    {
+      "path": "app/src/main/java/com/sajanrana/mrplayer/ui/player/PlaybackEngineLab.kt",
+      "bytes": 8964,
+      "sha256": "f196b3edeb19a0d1011dc2fa667a52cecb843f14aa1e7deb16e54a328fb2d248"
+    },
+    {
+      "path": "app/src/main/java/com/sajanrana/mrplayer/ui/player/PlayerActivity.kt",
+      "bytes": 14600,
+      "sha256": "04eab4d391e66970c25e7283498a4e977552ef278aaec9c424a86e435ccf8a19"
+    },
+    {
+      "path": "app/src/main/java/com/sajanrana/mrplayer/ui/player/PlayerLauncher.kt",
+      "bytes": 2119,
+      "sha256": "2cf51a57986b63cdba73412e84f105046b0eb9829730bea021288f6aac7dcc27"
+    },
+    {
+      "path": "app/src/main/java/com/sajanrana/mrplayer/ui/player/PlayerScreen.kt",
+      "bytes": 63388,
+      "sha256": "0278bebc1a2bf9a27a123cd59bfcf9fd4461dbcd0babe43d590ca934b8102cb7"
+    },
+    {
+      "path": "app/src/main/java/com/sajanrana/mrplayer/ui/screens/AdminScreens.kt",
+      "bytes": 40548,
+      "sha256": "4b89cc015281ba0493d317f1e7214f8cddfe77ea85fc1c5062213b5e2723026a"
+    },
+    {
+      "path": "app/src/main/java/com/sajanrana/mrplayer/ui/screens/DiagnosticsScreen.kt",
+      "bytes": 6441,
+      "sha256": "37be51023bd107aa23a558b63f6e31c0a2c3ad6f1546df4333da8924b95f1941"
+    },
+    {
+      "path": "app/src/main/java/com/sajanrana/mrplayer/ui/screens/FolderDetailScreen.kt",
+      "bytes": 21202,
+      "sha256": "7d76827d8c0ecde2ad366a93affccd109363f3484a502930ec078938f66b428a"
+    },
+    {
+      "path": "app/src/main/java/com/sajanrana/mrplayer/ui/screens/FullDiagnosisScreen.kt",
+      "bytes": 7727,
+      "sha256": "337eac53daf9e1bcde5cdd37a8f0ae4f167624d363037a365c993c755113757d"
+    },
+    {
+      "path": "app/src/main/java/com/sajanrana/mrplayer/ui/screens/PlaylistsScreen.kt",
+      "bytes": 14823,
+      "sha256": "3555ba94238314d1bc2aa445729a38970840a0b9f6a6cc00a5eb80d83db9492e"
+    },
+    {
+      "path": "app/src/main/java/com/sajanrana/mrplayer/ui/screens/SettingsScreen.kt",
+      "bytes": 26289,
+      "sha256": "a0306030e86ed51638c8e330b93947ff5779de4d91d7fd257be09e1177ecef37"
+    },
+    {
+      "path": "app/src/main/java/com/sajanrana/mrplayer/ui/screens/StudyScreen.kt",
+      "bytes": 6899,
+      "sha256": "a6c2eb360f38faf35a578f4c0d0e83160774672404bb27885cd2f48acbb22936"
+    },
+    {
+      "path": "app/src/main/java/com/sajanrana/mrplayer/ui/theme/MrPlayerTheme.kt",
+      "bytes": 11421,
+      "sha256": "46297a9b04531fc06eef79a07be5824f188bd7a97d887c0327fb433cc0012af0"
+    },
+    {
+      "path": "app/src/main/java/com/sajanrana/mrplayer/updates/UpdateManager.kt",
+      "bytes": 6485,
+      "sha256": "037ea1336ffcaf6c29b323b26855c74205558a906112bb3d17c42accd5beb282"
+    },
+    {
+      "path": "app/src/main/res/drawable/bg_frost_glass_overlay.png",
+      "bytes": 1507651,
+      "sha256": "14694675dea447ff4a1e47213411687d29e857405036e99b5745857fe828f7e9"
+    },
+    {
+      "path": "app/src/main/res/drawable/bg_frost_pine_forest.png",
+      "bytes": 1636703,
+      "sha256": "c999ba2ec6578d462c18f95e80c0d4402e3c8aae766502c8b63df2178d6016b5"
+    },
+    {
+      "path": "app/src/main/res/drawable/bg_frost_snow_mist.png",
+      "bytes": 1286939,
+      "sha256": "3b7b45547dca5ac76b4deea1eb4b7b225ddad4dd4f3be62a06ca7eb5fa480f30"
+    },
+    {
+      "path": "app/src/main/res/drawable/bg_frost_snow_waves.png",
+      "bytes": 1224369,
+      "sha256": "c39547b5127e0ebb41f17004bfa00536efb64ad47393621467c67e4c8f76c5f0"
+    },
+    {
+      "path": "app/src/main/res/drawable/bg_liquid_gloss_depth.png",
+      "bytes": 1164605,
+      "sha256": "42ee94d2b8f540e88295084cb40a24ba04dca5a213e38469a73e500fb1a646ba"
+    },
+    {
+      "path": "app/src/main/res/drawable/bg_liquid_gloss_ribbon.png",
+      "bytes": 1034939,
+      "sha256": "13de731c9765b06fcbfa4be93a4df7620f69e5e0cfca8c801c8e4bc3080343be"
+    },
+    {
+      "path": "app/src/main/res/drawable/bg_liquid_gloss_stream.png",
+      "bytes": 1139758,
+      "sha256": "ee40e864e02e26148c2c43a81de6700758f3cdcdee98a8e42ccd7beebecdd2dd"
+    },
+    {
+      "path": "app/src/main/res/drawable/bg_liquid_gloss_waves.png",
+      "bytes": 1207821,
+      "sha256": "fef6fbb57dfdb1a4b31e6d57e186d06ac08418afc6fc0735a41ef99b1542f8f8"
+    },
+    {
+      "path": "app/src/main/res/drawable/bg_neon_glow_depth.png",
+      "bytes": 802432,
+      "sha256": "57bf5be660b9d6d5056fadad2416fefbc0cf5befba7af09d33249cfa5e5b39fb"
+    },
+    {
+      "path": "app/src/main/res/drawable/bg_neon_glow_grid.png",
+      "bytes": 1047451,
+      "sha256": "abe557675066f426829fcfd9c1e17162e74a0451dfddfaeb395ed6ab852ffe9f"
+    },
+    {
+      "path": "app/src/main/res/drawable/bg_neon_glow_ribbon.png",
+      "bytes": 1190849,
+      "sha256": "7d0dbd09daa7db2c1e2ad1c030a27c4c6f3eee327b7e86f31e701cfdb363d3a9"
+    },
+    {
+      "path": "app/src/main/res/drawable/bg_neon_glow_waves.png",
+      "bytes": 1009469,
+      "sha256": "e351b458da3300e93e11d82ef15b2444729b4a1fb0e278b3e0580a77782ed6a1"
+    },
+    {
+      "path": "app/src/main/res/drawable/btn_pill_frosted_snow.png",
+      "bytes": 1747462,
+      "sha256": "5634629cc507cfbe33a93022eb1c5d0ac3a403c0f9d88dffddd09b551d362681"
+    },
+    {
+      "path": "app/src/main/res/drawable/btn_pill_liquid_gloss.png",
+      "bytes": 1491406,
+      "sha256": "c1bb970c0a2163194276d076c845fdd730a12ce1b6db16377d0f1bb6bc8231d4"
+    },
+    {
+      "path": "app/src/main/res/drawable/btn_pill_neon_glow.png",
+      "bytes": 1806968,
+      "sha256": "f6577576ecf1d90bfc46f6ad883b557e8019eaf7b5c0c8eccb0ee5efd903f420"
+    },
+    {
+      "path": "app/src/main/res/drawable/card_liquid_gloss_bg.png",
+      "bytes": 1428353,
+      "sha256": "863838d8fb3a06c7e829be2b58fdf975648a2bf6b6514c8f5047daf208510271"
+    },
+    {
+      "path": "app/src/main/res/drawable/card_neon_glow_bg.png",
+      "bytes": 1604443,
+      "sha256": "3848950a6532e8bb1c026c87a632742c226efaecf084c30710ad0f2541c068f7"
+    },
+    {
+      "path": "app/src/main/res/drawable/card_snow_icicle_bg.png",
+      "bytes": 1749233,
+      "sha256": "e18895e0016f1c8c6aa402019a31ad65abda9abea3f24d247736fb79a416926a"
+    },
+    {
+      "path": "app/src/main/res/drawable/frame_album_liquid_gloss.png",
+      "bytes": 1702858,
+      "sha256": "57eb77c09b201de263bc82b8315b4a2cb2cb9784d0ad9cd8bfee46288986942b"
+    },
+    {
+      "path": "app/src/main/res/drawable/frame_album_neon_glow.png",
+      "bytes": 1822101,
+      "sha256": "91032c868d138795b268f548225218d9329d49b8c3028fd6d35595a4c910e19b"
+    },
+    {
+      "path": "app/src/main/res/drawable/frame_album_snow_icicle.png",
+      "bytes": 1805482,
+      "sha256": "34ed03dcf09e8636a7f10be3c8a5f07ef1a3644a38a6b50686f9728f6cac669c"
+    },
+    {
+      "path": "app/src/main/res/drawable/ic_folder_small.xml",
+      "bytes": 405,
+      "sha256": "64ea1cd29c5de5c0111967357ea41e6caa67723e9a6c3f3a7c6bd54d544a1f90"
+    },
+    {
+      "path": "app/src/main/res/drawable/ic_launcher_default.xml",
+      "bytes": 637,
+      "sha256": "83504a387a660c2c43b3d5c51a1314c12581a4c097229630ecfdc27bbca1a54d"
+    },
+    {
+      "path": "app/src/main/res/drawable/ic_launcher_foreground.xml",
+      "bytes": 504,
+      "sha256": "ea9d3b72b75eaf6fb9e3076b6e98d7d917c750abebef7129ff4b446876ca7702"
+    },
+    {
+      "path": "app/src/main/res/drawable/ic_launcher_glass.xml",
+      "bytes": 614,
+      "sha256": "9299a6114d301b7faf68805a3d21b39574f7638be315cdedd73b3ffdcc6b6e2e"
+    },
+    {
+      "path": "app/src/main/res/drawable/ic_launcher_neon.xml",
+      "bytes": 442,
+      "sha256": "d7ae4f14fd9f4a8ab9186f65870554612515ea5003c3da7c06f1c8236e895bf8"
+    },
+    {
+      "path": "app/src/main/res/drawable/ic_liquid_droplet_gloss.png",
+      "bytes": 1795964,
+      "sha256": "684becb7bd9330e13fa0286d506180e50324ab1954b452342467148d613060e6"
+    },
+    {
+      "path": "app/src/main/res/drawable/ic_nav_file.xml",
+      "bytes": 364,
+      "sha256": "e26e2cbb8c83b520e8f18e628bf30d757002efa58922fa10d1ce7020d5e18f68"
+    },
+    {
+      "path": "app/src/main/res/drawable/ic_nav_folder.xml",
+      "bytes": 370,
+      "sha256": "33edbe9c0a0bff21a83e14c6c9b8af2121e22864bc4a1dc4bae7e29e56072e16"
+    },
+    {
+      "path": "app/src/main/res/drawable/ic_nav_home.xml",
+      "bytes": 306,
+      "sha256": "43cf9b939f7e6bba5cdc1a9d71100e26bc62e306845f5f31d19cbdcc8ae90266"
+    },
+    {
+      "path": "app/src/main/res/drawable/ic_nav_music.xml",
+      "bytes": 370,
+      "sha256": "c96daf0a127161cf3f49d2a9b290a2d9af4d306fbcb9da05ef7b9dab35fbb291"
+    },
+    {
+      "path": "app/src/main/res/drawable/ic_nav_playlist.xml",
+      "bytes": 414,
+      "sha256": "9e4ede78255aa0705328bb52acdbbdbab126add9cc56a3f9813b68533d06c1fb"
+    },
+    {
+      "path": "app/src/main/res/drawable/ic_nav_settings.xml",
+      "bytes": 1189,
+      "sha256": "20e804f37be981a1787bff9a206a7160caf8def4755f6d7a46271d94cbf4c4bb"
+    },
+    {
+      "path": "app/src/main/res/drawable/ic_neon_spark_glow.png",
+      "bytes": 1905184,
+      "sha256": "72a52467c8d620beefb379f8a433d5ee082a6de0ac54b42a6ed8f23b280586e0"
+    },
+    {
+      "path": "app/src/main/res/drawable/ic_snowflake_crystal.png",
+      "bytes": 2023815,
+      "sha256": "39108d8a1144c82b496f32417768aa13d8839f035c635d406656344db88a7fec"
+    },
+    {
+      "path": "app/src/main/res/drawable/lava_ember_badge_pill.png",
+      "bytes": 425796,
+      "sha256": "5f0437821de7b8e48a715f953d96d68dc2f9a8352b42f98ba87a78d65a18e87f"
+    },
+    {
+      "path": "app/src/main/res/drawable/lava_ember_bar_lava.png",
+      "bytes": 881031,
+      "sha256": "7086c2a28df22f8763a4a2091a90533ff6fe2ca3683c580505d50239b20beea6"
+    },
+    {
+      "path": "app/src/main/res/drawable/lava_ember_bg_screen.png",
+      "bytes": 1843238,
+      "sha256": "fe5f87969d64678ff30b66938eaf533a562f7720284a2d12afa4cf6e57051a14"
+    },
+    {
+      "path": "app/src/main/res/drawable/lava_ember_card_bg.png",
+      "bytes": 1127807,
+      "sha256": "a6b27c1a23c37cba5ed1583c8613daaf45a445ad448a19cbb54c3b4500fb159a"
+    },
+    {
+      "path": "app/src/main/res/drawable/lava_ember_card_frame.png",
+      "bytes": 984093,
+      "sha256": "a05eeaa90357d8efb80815518ef990345b8021ef246c7c75b37aa2429be00ac7"
+    },
+    {
+      "path": "app/src/main/res/drawable/lava_ember_check_off.png",
+      "bytes": 428548,
+      "sha256": "5d0ebf9a73307a68f251b36c6ae6036a678ad13d926bec8ee62d24a1a4d2e1a4"
+    },
+    {
+      "path": "app/src/main/res/drawable/lava_ember_check_on.png",
+      "bytes": 509368,
+      "sha256": "f8656d38cbbfab1b533dc0d2bde9f2f12af3ba4e9b6e9c68d3bc40e7e254fefd"
+    },
+    {
+      "path": "app/src/main/res/drawable/lava_ember_corner_frame.png",
+      "bytes": 473408,
+      "sha256": "b81997e52e4b1cccbbc14c4bfb71a1330be0e28112cc7b47cd10c2fcc0ca7b83"
+    },
+    {
+      "path": "app/src/main/res/drawable/lava_ember_divider.png",
+      "bytes": 269684,
+      "sha256": "cc8ae5d6ac3a2a54498d1f9e09174736123b2c5f12cc03d76ea503a32a08e3ff"
+    },
+    {
+      "path": "app/src/main/res/drawable/lava_ember_ic_add.png",
+      "bytes": 734877,
+      "sha256": "c9506c5fc41e8d0c29af496383243e373dcba261a468f7a0e27ae5f327c64a23"
+    },
+    {
+      "path": "app/src/main/res/drawable/lava_ember_ic_back.png",
+      "bytes": 469028,
+      "sha256": "aa1a2df516ffe408f5205e86b03bca45524b3a55a6020f743dfe05c31dc9b1dc"
+    },
+    {
+      "path": "app/src/main/res/drawable/lava_ember_ic_close.png",
+      "bytes": 710619,
+      "sha256": "9b21ac6bd1e0c9fbbfff4811a4dcf7d30a86e9737ae0f45186ccc226ab81d137"
+    },
+    {
+      "path": "app/src/main/res/drawable/lava_ember_ic_folder.png",
+      "bytes": 818247,
+      "sha256": "cc5e999fc5f1f65008e3a2bb7b09c082eefbb98ca8dca015d34a172f45236a0c"
+    },
+    {
+      "path": "app/src/main/res/drawable/lava_ember_ic_folder_alt.png",
+      "bytes": 735842,
+      "sha256": "e85db772364c7d9d8730b6fa240d1d7d29c98a02c1b448133c9da060beb9ea12"
+    },
+    {
+      "path": "app/src/main/res/drawable/lava_ember_ic_more.png",
+      "bytes": 400589,
+      "sha256": "9c08a7af0a19afd3f53df6b7631bec273f3cb1cce78d26ba3feb40576b212a0b"
+    },
+    {
+      "path": "app/src/main/res/drawable/lava_ember_ic_music.png",
+      "bytes": 755995,
+      "sha256": "086740ee785892df61fe3f178d03b20e2b59e0248a79596998fa113a3526c243"
+    },
+    {
+      "path": "app/src/main/res/drawable/lava_ember_ic_music_alt.png",
+      "bytes": 617825,
+      "sha256": "e729d642abd1094447970b20c6c221b2dc047d6544313c8b30ceca633ddb6ba8"
+    },
+    {
+      "path": "app/src/main/res/drawable/lava_ember_ic_next.png",
+      "bytes": 732682,
+      "sha256": "bc52d3aae0b70e1517657245229fab9efdbf819c86c9ca78d8fe9ec5e4a8a1e9"
+    },
+    {
+      "path": "app/src/main/res/drawable/lava_ember_ic_pause.png",
+      "bytes": 560094,
+      "sha256": "7070a416a6418b59897a3c2d78dd9e09feaed4cb67d5c1aa185b95bae52e7de5"
+    },
+    {
+      "path": "app/src/main/res/drawable/lava_ember_ic_play.png",
+      "bytes": 605390,
+      "sha256": "47013995b5bfe5e7169214c40f7898dd79e7ff275f83028ebfb2fb03f6ec0478"
+    },
+    {
+      "path": "app/src/main/res/drawable/lava_ember_ic_search.png",
+      "bytes": 623869,
+      "sha256": "8a9aa5c3f82d275d3ebb5ecca6599b246321a5e0e2dd0e7d497321bca456d177"
+    },
+    {
+      "path": "app/src/main/res/drawable/lava_ember_ic_settings.png",
+      "bytes": 904771,
+      "sha256": "197f66d2e822dff0613dbbd6a7ce4e06cad29df4f88201fec2f8ab1faea68a8e"
+    },
+    {
+      "path": "app/src/main/res/drawable/lava_ember_ic_settings_alt.png",
+      "bytes": 698853,
+      "sha256": "cf0ae36bc04ef7ccb867809b39974e310e1df16f9cfbaf2c8b63eed704f508ce"
+    },
+    {
+      "path": "app/src/main/res/drawable/lava_ember_pill_active.png",
+      "bytes": 759557,
+      "sha256": "a688f969258dd17c2190b64640efff7f3de0386e6b47a1b6f57d954a871fba15"
+    },
+    {
+      "path": "app/src/main/res/drawable/lava_ember_pill_inactive.png",
+      "bytes": 527195,
+      "sha256": "8e4b2163c0a037e258174879496380fe4ed29cb8d2f5a7255a5b4010e5f38cdf"
+    },
+    {
+      "path": "app/src/main/res/drawable/lava_ember_radio_off.png",
+      "bytes": 411067,
+      "sha256": "f3e6f011dd086566a74c4967a92864a0d7b0706259302e0066d56359b0f51441"
+    },
+    {
+      "path": "app/src/main/res/drawable/lava_ember_radio_on.png",
+      "bytes": 606530,
+      "sha256": "fa50a817e932e2572bdfe379dab861e1f99bbda2c141b5a472e252912f8801ad"
+    },
+    {
+      "path": "app/src/main/res/drawable/lava_ember_slider_thumb.png",
+      "bytes": 580428,
+      "sha256": "e835cc9fefb6e8bb790a342efcbb17ab69241dddea1e3c178f0667654ead02a3"
+    },
+    {
+      "path": "app/src/main/res/drawable/lava_ember_slider_track.png",
+      "bytes": 481786,
+      "sha256": "3421d2fe8e6475bebe384d246e5bde88cd66f6d93156cb3670366d86e24b8a38"
+    },
+    {
+      "path": "app/src/main/res/drawable/lava_ember_slider_track_inactive.png",
+      "bytes": 365327,
+      "sha256": "b639dd61e6c1c8641a3d14a58a5ce9841a70c615abc2ffc660764f01d7ab1911"
+    },
+    {
+      "path": "app/src/main/res/drawable/lava_ember_switch_off.png",
+      "bytes": 422777,
+      "sha256": "1ef39bd5ba30c496044b6eaefb38bba607e86d10e7637cdda91554f81711bd93"
+    },
+    {
+      "path": "app/src/main/res/drawable/lava_ember_switch_on.png",
+      "bytes": 438666,
+      "sha256": "5c0f026308fbe78be0c8c0c03be2c51fb3f7fcf7909bc978708a46524b0bf893"
+    },
+    {
+      "path": "app/src/main/res/drawable/nav_bottom_dock_liquid.png",
+      "bytes": 1517725,
+      "sha256": "f7b3556be6baa625164d7ee0d1e860bde9f500742cfa602da312dee6ec65f0b0"
+    },
+    {
+      "path": "app/src/main/res/drawable/nav_bottom_dock_neon.png",
+      "bytes": 1798088,
+      "sha256": "bf49fd7c91b4b4de9a80e4f216f0237b8f155ea2ce3763faeb3f62b214c4b9cc"
+    },
+    {
+      "path": "app/src/main/res/drawable/nav_bottom_dock_snow.png",
+      "bytes": 1713317,
+      "sha256": "a8f7ca75d8af2ea18fab33bcc51023af5ef67b6dfd39eacddccda208dda3ceeb"
+    },
+    {
+      "path": "app/src/main/res/drawable/popup_menu_frosted_glass.png",
+      "bytes": 1814283,
+      "sha256": "e72dc08da34185c40e5e92e64ef994dbfeee2716a3f7adf97033b7fd76aa1ae4"
+    },
+    {
+      "path": "app/src/main/res/drawable/popup_menu_liquid_gloss.png",
+      "bytes": 1582821,
+      "sha256": "d17c8ef3d6ec2bdef1dd8485aac2bd086832c25ebd61fe630e3dba7d725fa1b2"
+    },
+    {
+      "path": "app/src/main/res/drawable/popup_menu_neon_glow.png",
+      "bytes": 1492635,
+      "sha256": "57191438439b6473d28a079f41b43005a6b84fba4f0e26024747bb95b3a3c276"
+    },
+    {
+      "path": "app/src/main/res/drawable/slider_thumb_frosted_ice.png",
+      "bytes": 2056490,
+      "sha256": "99a6c629ab9ae42002ba4df7d69f7c6a36f951c0d9ec8a9824b29b080715468d"
+    },
+    {
+      "path": "app/src/main/res/drawable/slider_thumb_liquid_gloss.png",
+      "bytes": 1444530,
+      "sha256": "3524852fe11bf4369599ad775d87b63cdf6c21791f62ec759536db44ba2910ab"
+    },
+    {
+      "path": "app/src/main/res/drawable/slider_thumb_neon_glow.png",
+      "bytes": 1879153,
+      "sha256": "60afc43d0efe5a8a0bd055af3cbd0cbc362be98935091ec09177c6ece622138c"
+    },
+    {
+      "path": "app/src/main/res/drawable/tab_indicator_cyan_glow.png",
+      "bytes": 2086308,
+      "sha256": "6f216c1cb79d19fa9a213b28e9f9406ab0e54308089cce094311f6077184dffc"
+    },
+    {
+      "path": "app/src/main/res/drawable/tab_indicator_liquid_cyan.png",
+      "bytes": 1573515,
+      "sha256": "22e76a7e9c809ddf483feba1179deed82b72cf0cb0ecfaacb9bdc1b0c2bb3b0b"
+    },
+    {
+      "path": "app/src/main/res/drawable/tab_indicator_neon_cyan.png",
+      "bytes": 1586293,
+      "sha256": "4fe205b94a428d9f86876ebf905e430dac33e3e31f9e49f6dbd15e7479901019"
+    },
+    {
+      "path": "app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml",
+      "bytes": 270,
+      "sha256": "32715ff646f6b9fef7c321138e4a14556c4a1f98a87b06070b56f41643dad718"
+    },
+    {
+      "path": "app/src/main/res/values/ic_launcher_background.xml",
+      "bytes": 121,
+      "sha256": "49fb79a7f022d17a97306116ae20a03da03a37756a6940dfbd99e1685abdc6c6"
+    },
+    {
+      "path": "app/src/main/res/values/strings.xml",
+      "bytes": 111,
+      "sha256": "d5bd0a68b781854396087d4fa18e53a96db7da166f9798c451a322ddbbcd9ef2"
+    },
+    {
+      "path": "app/src/main/res/values/themes.xml",
+      "bytes": 820,
+      "sha256": "3b0e50d108265110de0a44c1f6660ac2f6bb61b5f5ac93d14c979c778486d057"
+    },
+    {
+      "path": "app/src/main/res/xml/diag_file_paths.xml",
+      "bytes": 146,
+      "sha256": "10d1aa15e3b0bab99853c8a02fd0a5c86cae2095e7f9059281f7498d74696a90"
+    },
+    {
+      "path": "app/src/test/java/com/sajanrana/mrplayer/data/repository/MediaSorterTest.kt",
+      "bytes": 3471,
+      "sha256": "fec0508f4f0ecaf4702ebb5d4096ae487eba33c2c9632c12568c9dce40a59f57"
+    },
+    {
+      "path": "app/src/test/java/com/sajanrana/mrplayer/data/scanner/MediaScanRulesTest.kt",
+      "bytes": 1799,
+      "sha256": "cff14a7e548a39fc9349ad09e49eb125e148d1c7e8a06f69c1b7a39515a1b899"
+    },
+    {
+      "path": "app/src/test/java/com/sajanrana/mrplayer/diagnostics/DiagnosticsModelsTest.kt",
+      "bytes": 557,
+      "sha256": "beb77d21c26ada9e61cf283b86bc6a70e140ef640a968bffddc2e5a381562329"
+    },
+    {
+      "path": "app/src/test/java/com/sajanrana/mrplayer/ui/PlacementConfigTest.kt",
+      "bytes": 1091,
+      "sha256": "e1d1770c38f4dd533b975b5b6ad709cd926c340943c3917c16053812c4707687"
+    },
+    {
+      "path": "app/src/test/java/com/sajanrana/mrplayer/ui/player/LabMathTest.kt",
+      "bytes": 546,
+      "sha256": "b8c027791ca89f8d413bf6a991023026d25f271f33d186b219e9a31e6f00d5f2"
+    },
+    {
+      "path": "app/src/test/java/com/sajanrana/mrplayer/ui/player/OrientationResolverTest.kt",
+      "bytes": 1590,
+      "sha256": "f9e0233510db5b531244ab1d28b4408dbca86d4cd2d7e0122877b7453c4a78ba"
+    },
+    {
+      "path": "build.gradle.kts",
+      "bytes": 355,
+      "sha256": "b1754422ef4cb05a9a49cede72da9bb1cbd846fd726ad568f0f5a56242d7b26d"
+    },
+    {
+      "path": "docs/FROSTY_DIMENSION_AUDIT.md",
+      "bytes": 5195,
+      "sha256": "3cb9ba992a591fcbba6eac625259fc7d462f7b633aedce25724fe894def05b62"
+    },
+    {
+      "path": "docs/GITHUB_UPDATER.md",
+      "bytes": 1109,
+      "sha256": "c2bc9b67a3e25752eee8571703c66ba8a7aba161c92aa380e6b4836604226957"
+    },
+    {
+      "path": "docs/LAVA_HOT_THEME_REPORT.md",
+      "bytes": 3062,
+      "sha256": "68da755c0ef0db6026f2450114954f120e97d5870946a8808c198363308f8e31"
+    },
+    {
+      "path": "docs/LIQUID_GLOSS_DIMENSION_AUDIT.md",
+      "bytes": 4123,
+      "sha256": "5875b44a872a43dd5a5d98914eeee1b06859fb6c3d8785acbb2a1562c949a8d6"
+    },
+    {
+      "path": "docs/NEON_GLOW_MIGRATION_REPORT.md",
+      "bytes": 2943,
+      "sha256": "effc35d735aaf379be474d3808d9b7fec16996818130a692ea59a3217e447d5a"
+    },
+    {
+      "path": "docs/PROJECT_INVENTORY_REPORT.md",
+      "bytes": 24059,
+      "sha256": "1c8a4dc429e4c939f04cb740f28dc5e6df75750c6f56fe092a080ba38204597d"
+    },
+    {
+      "path": "docs/PROMPT_HISTORY.md",
+      "bytes": 4819,
+      "sha256": "0419a356572d60c364a3d9a77c97c6c59bdacd69124f36ccf805c91a42a3193a"
+    },
+    {
+      "path": "docs/VIDEO_PLAYER_DIAGNOSTIC_REPAIR_UPGRADE.md",
+      "bytes": 29024,
+      "sha256": "0bd7b76befde39d814faa6bfe85704ae4adb7e1ab1630be366ff22aade3d880d"
+    },
+    {
+      "path": "docs/VIDEO_PLAYER_SPEC.md",
+      "bytes": 28091,
+      "sha256": "9800bdc888243954b0dca23ecd38a31f4eb7d9449bb2f6f0cceccbffb7ac5953"
+    },
+    {
+      "path": "docs/mr_player_ui_dimensions_audit.txt",
+      "bytes": 150681,
+      "sha256": "87362bedd7186aeeb3732d5b170664312a5cf696b2ae60df85866e9b8e696c85"
+    },
+    {
+      "path": "gradle.properties",
+      "bytes": 305,
+      "sha256": "868b6f2039a6f2e3dcb9534d209e2190c704a63b83050c422c3be3fd38edc71a"
+    },
+    {
+      "path": "gradle/wrapper/gradle-wrapper.jar",
+      "bytes": 43583,
+      "sha256": "2db75c40782f5e8ba1fc278a5574bab070adccb2d21ca5a6e5ed840888448046"
+    },
+    {
+      "path": "gradle/wrapper/gradle-wrapper.properties",
+      "bytes": 254,
+      "sha256": "e2b362a74e66212dba980201c517057b5891467257889ce5f545f19669c0d919"
+    },
+    {
+      "path": "gradlew",
+      "bytes": 8784,
+      "sha256": "9cbbb4d68ff7fb5211c4d58f598ac9d8664c05fdcd1e5f59b7f2c3ac1ee00af0"
+    },
+    {
+      "path": "gradlew.bat",
+      "bytes": 2894,
+      "sha256": "0f3ed8f03b50934cb8c48b15a470d5c20a30a5385825e48b55bcc8ea3d8f8e18"
+    },
+    {
+      "path": "local.properties",
+      "bytes": 26,
+      "sha256": "cc3cac8cb30602dbf5c3c2ee34436d1b15bac65766b39da57fc95de151bf98f0"
+    },
+    {
+      "path": "settings.gradle.kts",
+      "bytes": 533,
+      "sha256": "087c7a2d0fc04eb71b684beb7eec96c79ae282741db7647a442a10fb7045ef1f"
+    }
+  ]
+}

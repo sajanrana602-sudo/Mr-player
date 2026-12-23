@@ -1,0 +1,1456 @@
+================================================================================
+MR PLAYER — UI DIMENSIONS AUDIT (READ-ONLY CODE INSPECTION)
+================================================================================
+Generated: 2026-12-18
+Source: /data/user/0/ai.antigem/files/home/projects/mr-player
+Scope  : app/src/main/java/**/*.kt, app/src/main/res/values/themes.xml,
+         app/src/main/res/drawable/*.xml
+
+METHOD / LIMITATIONS
+- This is a STATIC source audit. No app source file, layout, drawable, or
+  resource was modified, created, or deleted during this task.
+- No external screenshots, theme references, or style presets were used.
+- RUNTIME VIEW HIERARCHY: NOT AVAILABLE from this shell.
+    dumpsys window windows  -> Permission Denial (missing android.permission.DUMP)
+    uiautomator dump        -> /data/local/tmp/dalvik-cache Permission denied
+  Therefore every value below is the DECLARED value in code (dp/sp/px), not a
+  measured on-device bound. Where the code itself performs runtime measurement
+  (Canvas size, pointerInput, onSizeChanged, Layout) it is noted explicitly.
+- Compose has no XML layouts in this project; the only XML UI resource is
+  res/values/themes.xml plus vector drawables.
+
+UNITS: dp = density-independent pixels, sp = scaled pixels, px = raw pixels.
+"wrap_content"/"match_parent"/"weight" are Compose equivalents where noted.
+
+================================================================================
+SECTION INDEX
+================================================================================
+1. Screens & pages
+2. Header & footer (top bar, bottom nav, mini-player)
+3. Lists & thumbnails
+4. Controls & overlays (buttons, chips, sliders, progress, toggles, menus, sheets)
+5. Theme / global dimension tokens
+6. Raw dimension declaration index (grep, file:line)
+================================================================================
+
+================================================================================
+1. SCREENS & PAGES
+================================================================================
+
+--- 1.1 Main page — MrPlayerRoot (ui/MrPlayerRoot.kt:125-307) ---
+Root Box: fillMaxSize, no padding (L187).
+ThemeBackdrop(current?.route, touchFx) drawn OUTSIDE Scaffold content padding,
+edge-to-edge (L190); dimensions defined in ThemeEffects/FrostyGlass/LiquidGloss.
+Scaffold (L191-225):
+  containerColor = Color.Transparent if frosty, else MaterialTheme.colorScheme.background.
+  snackbarHost = SnackbarHost(snackbarHostState), no sizing.
+  bottomBar (L195-224) = Column { MiniPlayer(...); AppBottomNav(...) } — wrapping in
+    Column prevents both from being measured at the same y (overlap fix). No
+    padding/height on this Column.
+Content Box (L227-230): Modifier.padding(padding).fillMaxSize().touchObserver(...)
+NavHost (L231): fillMaxSize; startDestination Routes.FOLDERS.
+Tabs (L155-159): FOLDERS/MUSIC conditional on visibility flags; SETTINGS always.
+navAnimKind / navAnimSpeed from ThemeExtras (L166-178).
+
+--- 1.2 Home page — HomeScreen (ui/MrPlayerRoot.kt:309-514) ---
+Root Box: fillMaxSize (L341).
+LazyColumn (L342-346): fillMaxSize; contentPadding = PaddingValues(start=16.dp,
+  end=16.dp, top=16.dp) [no bottom]; verticalArrangement = Arrangement.spacedBy(12.dp).
+Filter chips LazyRow (L348): spacedBy(6.dp). FilterChip label Text: maxLines=1,
+  softWrap=false, overflow=TextOverflow.Ellipsis; modifier elementStyle("chips",
+  RoundedCornerShape(44)) => pill radius 44.
+Search OutlinedTextField (L360-366): fillMaxWidth, singleLine, label "Search media",
+  elementStyle("search_bar", RoundedCornerShape(16.dp)) => radius 16.dp.
+Section items (L368-375): SectionTitle("Continue watching"/"Favorites") +
+  MediaStrip(recent/favorites take(8)).
+All-videos header Row (L377): fillMaxWidth, SpaceBetween, CenterVertically:
+  SectionTitle("All videos (n)"); Scan TextButton elementStyle("buttons"); Select/Done TextButton.
+Empty state Column (L392): fillMaxWidth().padding(24.dp), CenterHorizontally;
+  Text(titleMedium) + Text(bodySmall).
+GRID branch (L398-423): list.chunked(2); Row fillMaxWidth spacedBy(8.dp);
+  MediaCard(modifier=weight(1f)); trailing Spacer(weight(1f)) when odd count.
+LIST branch (L424-446): MediaRow with fileFields / layoutMode / showLengthOnThumb.
+Selection bar AnimatedVisibility (L448-453): align BottomCenter, fadeIn/fadeOut;
+  inner Column fillMaxWidth().padding(10.dp).elementStyle("selection_bar",
+  RoundedCornerShape(16.dp), extraPadding=8.dp) => effective padding 18.dp all sides;
+  Text(titleMedium); Row spacedBy(6.dp) of 4 TextButtons ("Favorite","Playlist",
+  "Rename","Done") each Text maxLines=1 softWrap=false.
+Rename AlertDialog (L486-513): title Text; Column with Text + OutlinedTextField
+  (fillMaxWidth, singleLine, label "Suffix, e.g.  (HD)"); TextButton Apply/Cancel.
+  No explicit dialog size (Material3 default).
+
+--- 1.3 SectionTitle (ui/MrPlayerRoot.kt:516-520) ---
+Text: style titleMedium, fontWeight Bold, modifier padding(vertical=8.dp)
+  .elementStyle("section_titles"). No maxLines/overflow override.
+
+--- 1.4 MediaStrip / LazyHorizontalRows (ui/MrPlayerRoot.kt:522-532) ---
+MediaStrip delegates to LazyHorizontalRows.
+LazyRow: horizontalArrangement = spacedBy(8.dp); items MediaCard with
+  Modifier.width(168.dp) FIXED card width. No contentPadding/height.
+
+--- 1.5 Folder page — FoldersScreen (ui/MrPlayerRoot.kt:850-1368) ---
+Root Column: fillMaxSize (L882).
+Header Row (L884-887): fillMaxWidth, padding(start=14.dp,end=6.dp,top=6.dp,bottom=2.dp),
+  CenterVertically.
+  Title Column(weight=1f): Text(titleLarge, maxLines=1, Ellipsis, elementStyle("section_titles"));
+    Text("N folders", bodySmall, maxLines=1, color onSurface@0.6f).
+  Select/Done TextButton (maxLines=1, softWrap=false).
+  Three IconButtons (Add/Search/MoreVert), icons tint onSurface, M3 default 24.dp icon / 48.dp button.
+  DropdownMenu (L935-943): containerColor frosty #D6EEFA@0.86f / liquid #0A3242@0.74f
+    / else surface; modifier themeMenuSurface() (width 264.dp frosty / 216.dp liquid).
+    13 DropdownMenuItems (L944-1062): Select/Exit select, Pin/Unpin, Copy, Move, Delete,
+    Rename, View mode, Select folder details, Hide/Show dot-folders, Sort, Direction,
+    New folder, Hide in Study, Next folder color.
+Selection count Text (L1065-1071): bodySmall, secondary, padding(start=14.dp,bottom=4.dp).
+LazyColumn (L1074-1078): fillMaxSize; contentPadding PaddingValues(h=8.dp,v=4.dp);
+  spacedBy(6.dp).
+Recent folders LazyRow (L1081): spacedBy(6.dp); FilterChip label Text with
+  path substring take(18).
+Empty state (L1097-1118): fillMaxWidth().padding(top=56.dp), Center;
+  Icon ic_nav_folder size(64.dp) tint onSurface@0.35f; Text(titleMedium) padding(top=14.dp);
+  Text(bodySmall) onSurface@0.6f.
+Hidden-status Column (L1126): fillMaxWidth().padding(16.dp); Text(titleMedium);
+  reason Text(bodySmall)@0.75f; Row spacedBy(8.dp) padding(top=8.dp) of 3 Buttons.
+Hidden folders section (L1163-1183) + Pinned/All groups (L1185-1229):
+  viewModeItems(folderMode, ...) -> FolderTile / FolderHero / FolderCinema /
+  FolderSpotlight / FolderRow per ViewMode.
+Dialogs (all Material3 default sizing):
+  Copy/Move AlertDialog (L1234-1259): OutlinedTextField destPath, singleLine; Copy/Move + Cancel.
+  Delete AlertDialog (L1260-1274): Text("Delete N folder(s) ..."); Delete + Cancel.
+  Rename AlertDialog (L1275-1299): OutlinedTextField new name; Rename + Cancel.
+  New folder AlertDialog (L1300-1326): Column Text(bodySmall) + OutlinedTextField
+    fillMaxWidth singleLine; Create + Cancel.
+  ViewModeDialog (L1327-1333) — see 4.7.
+  Fields AlertDialog (L1339-1367): Column of 7 Rows (Checkbox + Text); Apply + Cancel.
+
+--- 1.6 Folder detail page — FolderDetailScreen (ui/screens/FolderDetailScreen.kt:54-413) ---
+Root Column: fillMaxSize (L99).
+Header Row (L100-103): fillMaxWidth, padding(start=4.dp,end=6.dp,top=6.dp,bottom=2.dp), CenterVertically.
+  IconButton back (ArrowBack, default 24.dp icon/48.dp button).
+  Column(weight=1f): breadcrumb Row fillMaxWidth().horizontalScroll(rememberScrollState()),
+    CenterVertically; "All files" segment; "›" Text bodyMedium onSurface@0.5f
+    padding(horizontal=3.dp); BreadcrumbSegment per path part; status Text bodySmall
+    (secondary when selection mode, else onSurface@0.6f).
+  Select/Done TextButton elementStyle("buttons"); MoreVert IconButton.
+  DropdownMenu (L151-155): frosty/liquid/else container as above; themeMenuSurface();
+    8 items: Exit/Select, Copy, Move, Delete, Rename, View mode, Select file details, Scan now.
+Empty state (L203-218): fillMaxWidth().padding(top=56.dp), Center; Icon 64.dp;
+  Text(titleMedium) padding(top=14.dp); Button Scan now padding(top=12.dp)
+  elementStyle("buttons").
+LazyColumn (L220-224): fillMaxSize; contentPadding PaddingValues(h=10.dp,v=4.dp); spacedBy(6.dp).
+viewModeItems(fileMode, items, key=id) (L225) with slot modifiers from ViewModes.kt.
+Dialogs: Copy/Move (L308-333), Delete (L334-348), Rename (L349-373),
+  ViewModeDialog (L374-380), Select-file-details (L381-412, 8 Checkbox rows).
+BreadcrumbSegment (L415-431): Text style titleMedium(last)/bodyMedium,
+  fontWeight SemiBold(last), maxLines=1, softWrap=false, Ellipsis,
+  color onSurface(last)/primary; padding(horizontal=2.dp, vertical=2.dp).
+
+--- 1.7 Music page — MusicScreen (ui/MrPlayerRoot.kt:1575-1886) ---
+Root Column: fillMaxSize (L1663).
+Header Row (L1664-1667): fillMaxWidth, padding(start=14.dp,end=6.dp,top=6.dp,bottom=2.dp), CenterVertically.
+  Text("Music (N)", titleLarge, maxLines=1, weight(1f), elementStyle("section_titles")).
+  Select/Done TextButton; MoreVert IconButton.
+  DropdownMenu (L1684-1692): same container rule; themeMenuSurface(); 5 items
+    (Select/Exit, Copy, Move, Delete, Rename, View mode).
+Play/Shuffle Row (L1728-1732): fillMaxWidth, padding(horizontal=10.dp), spacedBy(6.dp),
+  CenterVertically; two TextButtons elementStyle("buttons"), Text maxLines=1 softWrap=false.
+Folder chips LazyRow (L1755-1758): spacedBy(6.dp), contentPadding PaddingValues(h=10.dp);
+  FilterChip label Text maxLines=1 softWrap=false Ellipsis; elementStyle("chips", RoundedCornerShape(50)).
+Selection count Text (L1771-1777): bodySmall secondary, padding(start=14.dp,bottom=4.dp).
+LazyColumn (L1779-1783): fillMaxSize; contentPadding PaddingValues(h=10.dp,v=4.dp); spacedBy(6.dp).
+  Empty state (L1786-1802): padding(top=56.dp); Icon 64.dp@0.35f; Text titleMedium padding(top=14.dp).
+  SectionTitle("Favourite songs") + viewModeItems(fav); SectionTitle("All songs") + viewModeItems(all).
+Dialogs: Copy/Move, Delete, Rename, ViewModeDialog — all default sizing.
+
+--- 1.8 Video/File list view — viewModeItems (ui/components/ViewModes.kt:86-152) ---
+ViewMode enum (L52-78): 12 modes LIST, DETAILED, COMPACT, GRID2, GRID3, GRID4,
+  LARGE, SMALL, CAROUSEL, MASONRY, CINEMA, MINIMAL.
+Columns: GRID2=2, MASONRY=2, GRID3=3, GRID4=4, SMALL=4, others=1.
+LIST/DETAILED/COMPACT/MINIMAL: items with Modifier.fillMaxWidth().
+GRID2/3/4/SMALL: chunked(cols); Row fillMaxWidth spacedBy(6.dp); each item weight(1f);
+  trailing Spacer(weight(1f)) for empty cells.
+LARGE: fillMaxWidth.
+CAROUSEL: LazyRow spacedBy(8.dp), contentPadding PaddingValues(h=4.dp), card
+  Modifier.width(184.dp) FIXED; then fillMaxWidth row items.
+MASONRY: chunked(2); Row fillMaxWidth spacedBy(6.dp); item weight(1f).
+CINEMA: fillMaxWidth.
+
+--- 1.9 Settings page — SettingsScreen (ui/screens/SettingsScreen.kt:47-487) ---
+Root LazyColumn (L63-66): fillMaxSize; contentPadding PaddingValues(20.dp) ALL sides;
+  spacedBy(12.dp).
+Header item (L68-85): Text "Settings" headlineLarge elementStyle("headings") with
+  pointerInput long-press 3000 ms -> onAdminHold; Text bodyMedium elementStyle("body_text").
+Privacy & security card (L88-106): Column fillMaxWidth, then liquidCardSurface/
+  frostyCardSurface(RoundedCornerShape(20.dp)), then padding(16.dp); Text titleLarge;
+  4 SwitchRows.
+Visual engine card (L109-148): Column fillMaxWidth, surface RoundedCornerShape(20.dp),
+  padding(horizontal=16.dp) [0 top/bottom]; Text titleLarge; LazyRow spacedBy(6.dp)
+  ThemeChips; Text bodySmall padding(top=2.dp); Text "Accent color" bodyMedium
+  padding(top=8.dp); LazyRow spacedBy(6.dp) accent ThemeChips.
+Slider items (L150-162): Glass density 0f..1f; Blur strength 0f..1f; Neon intensity
+  0f..2f; Animation speed 0.25f..2.5f; UI density 0.85f..1.2f; Gesture sensitivity 0.5f..2f.
+SwitchRow "Glass effects" (L163); Button "Reset defaults" fillMaxWidth padding(top=4.dp).
+Study Shelf & Playlists card (L172-190): fillMaxWidth().padding(16.dp); titleLarge;
+  Buttons fillMaxWidth padding(top=6.dp).
+Legacy themes (L193-226): Button no modifier; Text maxLines=1 softWrap=false Ellipsis
+  bodyLarge; expanded Column of ThemePreviewRow (no padding/arrangement).
+AdvancedColorsRow (L229). 7 SwitchRows (L231-239).
+View & sort card (L241-314): fillMaxWidth().padding(16.dp); section texts bodyMedium
+  padding(top=8.dp); ChipChoiceRow/FieldToggleRow.
+Wallpaper card (L316-354): fillMaxWidth().padding(12.dp); titleMedium; bodySmall;
+  Rows spacedBy(8.dp).
+Diagnostics card (L356-375): fillMaxWidth().padding(12.dp); titleMedium; 5 Texts;
+  Buttons padding(top=6.dp) elementStyle("buttons").
+Backup/restore (L377-408): Row spacedBy(8.dp).
+Decoder mode card (L410-425): Column spacedBy(4.dp) [no fillMaxWidth/padding];
+  Text bodyLarge; Buttons AUTO/HW/SW; Button padding(top=4.dp); Text bodySmall.
+Subtitle appearance card (L427-456): fillMaxWidth().padding(12.dp); titleMedium;
+  2 SliderSettings; Text bodyMedium padding(top=6.dp); Row spacedBy(8.dp) of 5
+  Buttons (Default/White/Yellow/Cyan/Pink); SwitchRow "Subtitle outline".
+About card (L458-474): fillMaxWidth().padding(16.dp); titleLarge/bodyLarge/bodyMedium.
+DecoderManagerDialog (L477-486): see 4.8.
+
+--- 1.10 Admin page — AdminScreens.kt ---
+AdminLoginScreen (L86-217): LazyColumn fillMaxSize().padding(24.dp), spacedBy(12.dp).
+  Text "Admin login" headlineMedium elementStyle("headings"); 2 OutlinedTextFields
+  fillMaxWidth singleLine elementStyle("search_bar", RoundedCornerShape(12.dp)) radius 12.dp;
+  Buttons elementStyle("buttons"); reset block with 3 OutlinedTextFields fillMaxWidth.
+AdminScreen (L219-767): LazyColumn fillMaxSize; spacedBy(8.dp); contentPadding PaddingValues(16.dp).
+  Text "Admin Panel" headlineMedium elementStyle("admin_panel"); 3 toggle Rows;
+  7 ThemeCards; ElementEditorRows; behavior theme controls (ChoiceRow/SliderRow);
+  naughty gallery LazyRow spacedBy(8.dp) of Images size(72.dp) clip radius 10.dp;
+  per-folder rows items(folders.take(300)) padding(vertical=2.dp) with DropdownMenu
+  (no modifier/width) itemCount 1+galleryCount; Feature DropdownMenu themeMenuSurface();
+  FeatureSlots rows padding(4.dp); icon buttons spacedBy(8.dp); credential fields.
+ChoiceRow (L780-803): Column fillMaxWidth padding(vertical=4.dp); Text bodyMedium;
+  Row spacedBy(6.dp) padding(top=4.dp); Buttons maxLines=1 softWrap=false Ellipsis.
+SliderRow (L805-821): Column fillMaxWidth padding(vertical=2.dp); Text bodySmall;
+  Slider elementStyle("sliders") [plain].
+ElementEditorRow (L823-871): Column fillMaxWidth padding(vertical=4.dp)
+  .elementStyle("settings_rows", RoundedCornerShape(10.dp), extraPadding=4.dp);
+  Slider fillMaxWidth; swatch Box size(26.dp) clip radius 6.dp, border 3.dp selected / 1.dp.
+ThemeCard (L873-906): Column fillMaxWidth padding(vertical=6.dp); Text titleMedium/bodySmall;
+  Row spacedBy(8.dp) CenterVertically.
+
+--- 1.11 Other screens ---
+PlaylistsScreen (L48-281): root Column fillMaxSize; header Row fillMaxWidth
+  padding(start=4,end=6,top=6,bottom=2 dp); LazyColumn fillMaxSize contentPadding
+  PaddingValues(h=10.dp,v=4.dp) spacedBy(6.dp); playlist rows
+  elementStyle("list_rows", RoundedCornerShape(12.dp), extraPadding=3.dp) with header
+  Row padding(h=12.dp,v=10.dp); DropdownMenu themeMenuSurface() itemCount 1.
+StudyScreen (L42-154): locked Column fillMaxSize padding(24.dp) spacedBy(12.dp);
+  unlocked LazyColumn fillMaxSize contentPadding PaddingValues(16.dp) spacedBy(6.dp);
+  folder rows padding(h=12.dp,v=8.dp) elementStyle("folder_rows", RoundedCornerShape(12.dp),
+  extraPadding=4.dp) with FolderBadge(size=48.dp).
+DiagnosticsScreen (L39-128): LazyColumn fillMaxSize contentPadding PaddingValues(16.dp)
+  spacedBy(6.dp); SectionTitle titleMedium padding(top=10.dp).
+FullDiagnosisScreen (L40-163): root Column fillMaxSize padding(12.dp); 3 chip LazyRows
+  spacedBy(8.dp) with padding(vertical=6/4/4.dp); event LazyColumn fillMaxSize;
+  event row padding(8.dp), detail maxLines=2 or Int.MAX_VALUE expanded.
+PlayerScreen (ui/player/PlayerScreen.kt:97-955): root Box fillMaxSize background Black;
+  AndroidView PlayerView fillMaxSize, FrameLayout.LayoutParams(MATCH_PARENT,MATCH_PARENT);
+  HUD Column fillMaxSize().graphicsLayer(alpha).padding(8.dp); dialogs default sizing.
+PlaybackEngineLab (ui/player/PlaybackEngineLab.kt:64-200): root Column fillMaxSize
+  padding(12.dp); video Box fillMaxWidth().height(260.dp) background Black;
+  AndroidView fillMaxSize; transport Row padding(top=8.dp); LazyColumn weight(1f).
+
+--- 1.12 Drawers / sheets / dialogs ---
+No NavigationDrawer anywhere. DecoderManagerDialog is a full-screen androidx.compose.ui.window.Dialog
+  (ui/components/DecoderManagerSheet.kt:44-188): DialogProperties(usePlatformDefaultWidth=false),
+  Surface fillMaxSize colorScheme.background, Column fillMaxSize padding(h=12.dp,v=8.dp),
+  OutlinedTextField fillMaxWidth padding(top=6.dp), two chip LazyRows spacedBy(6.dp)
+  with padding(top=6.dp)/(top=4.dp), action Row spacedBy(6.dp) padding(vertical=4.dp),
+  LazyColumn fillMaxSize with rows padding(vertical=2.dp).
+All other dialogs are Material3 AlertDialog with default width/insets; none set explicit
+  modifier width/height. DropdownMenu width is M3 wrap-content except where
+  themeMenuSurface() injects 264.dp (frosty) or 216.dp (liquid).
+================================================================================
+2. HEADER & FOOTER
+================================================================================
+
+--- 2.1 Top bars (no global action bar) ---
+Window/theme: Theme.MrPlayer parent android:Theme.Material.NoActionBar
+  (res/values/themes.xml:3). Theme.MrPlayer.Player adds windowFullscreen=true (L13).
+MainActivity (L89-114): WindowCompat.setDecorFitsSystemWindows(window, false);
+  statusBarColor/navigationBarColor = TRANSPARENT; contrast enforcement off (SDK>=29);
+  WindowInsetsControllerCompat light appearance = theme.spec.light.
+No global top bar composable. Each screen implements its own header Row:
+  FoldersScreen header (MrPlayerRoot.kt:884-887): fillMaxWidth, padding(start=14.dp,
+    end=6.dp, top=6.dp, bottom=2.dp), CenterVertically; title Column weight(1f),
+    Text titleLarge maxLines=1 Ellipsis; 3 IconButtons (M3 default 48.dp hit / 24.dp icon);
+    DropdownMenu themeMenuSurface() (264.dp frosty / 216.dp liquid).
+  MusicScreen header (L1664-1667): identical padding; Text titleLarge maxLines=1 weight(1f);
+    Select/Done TextButton; MoreVert IconButton; DropdownMenu.
+  FolderDetailScreen header (L100-103): padding(start=4.dp,end=6.dp,top=6.dp,bottom=2.dp);
+    back IconButton; breadcrumb Row horizontalScroll; status Text bodySmall;
+    Select/Done TextButton; MoreVert IconButton; DropdownMenu (8 items).
+  PlaylistsScreen header (L64-67): padding(start=4.dp,end=6.dp,top=6.dp,bottom=2.dp);
+    back IconButton; Text titleLarge maxLines=1 weight(1f); "New" TextButton.
+  SettingsScreen header (L68-85): Text "Settings" headlineLarge elementStyle("headings")
+    with 3000 ms long-press -> onAdminHold; Text bodyMedium.
+  AdminLoginScreen header (L107): Text headlineMedium.
+  AdminScreen header (L269): Text "Admin Panel" headlineMedium elementStyle("admin_panel").
+  DiagnosticsScreen header (L67): Row CenterVertically with Button, IconButton,
+    Text titleLarge padding(start=4.dp).
+  FullDiagnosisScreen header (L86): Row CenterVertically; Button "Back";
+    Text "  FULL DIAGNOSIS" titleLarge.
+  PlaybackEngineLab header (L148-151): Row CenterVertically; Button "Back";
+    Text "  PLAYBACK ENGINE LAB" titleMedium.
+  PlayerScreen top Row (L457-614): CenterVertically; back IconButton Icon ArrowBack
+    tint White (M3 default 48.dp button / 24.dp icon); title Text White Bold maxLines=1
+    weight(1f) elementStyle("headings"); MoreVert IconButton; DropdownMenu with
+    ~26 items; containerColor frosty #D6EEFA@0.86f / liquid #0A3242@0.74f / else surface;
+    modifier themeMenuSurface().
+
+--- 2.2 Bottom navigation — AppBottomNav (ui/components/EngineComponents.kt:183-310) ---
+Root Column (L207), no padding/height.
+Optional LinearProgressIndicator (L209-213): fillMaxWidth().height(3.dp), primary color,
+  shown only while 3000 ms admin long-press is in progress.
+NavigationBar (L216-236): containerColor Transparent for frosty/liquid, else
+  colorScheme.surfaceContainer. Modifier: navigationBarsPadding() ALWAYS; then:
+    frosty -> height(72.dp) + frostyNavDock(RoundedCornerShape(topStart=20.dp,topEnd=20.dp))
+    liquid -> height(72.dp) + liquidNavDock(RoundedCornerShape(topStart=20.dp,topEnd=20.dp))
+    else -> elementStyle("bottom_navigation", RoundedCornerShape(topStart=20.dp,topEnd=20.dp))
+  No elevation set.
+NavigationBarItem (L243-306), one per tab:
+  iconScale animateFloatAsState: selected 1.12f, unselected 1f.
+  Settings tab pointerInput detectTapGestures onPress: hold >=3000 ms -> onAdminHold;
+    suppressClickUntil = now + 1500 ms after.
+  label Text: style labelMedium, maxLines=1, softWrap=false, overflow=TextOverflow.Ellipsis,
+    modifier elementStyle("nav_labels").
+  icon when selected && frosty/liquid: Box size(width=56.dp,height=34.dp).clip(
+    RoundedCornerShape(17.dp)).then(liquidTabIndicator()/frostyTabIndicator()),
+    contentAlignment Center; inner Icon size(26.dp) with graphicsLayer scale 1.12f/1f,
+    elementStyle("icons"), folderAnim(...).
+  icon otherwise: Icon size(28.dp) with same scale/animation, no capsule.
+
+--- 2.3 Mini-player — MiniPlayer (ui/components/MiniPlayer.kt:48-165) ---
+Early return if controller == null.
+Row root (L73-91): fillMaxWidth().height(60.dp) FIXED; then:
+    frosty -> frostyNavDock(RoundedCornerShape(topStart=18.dp,topEnd=18.dp))
+    liquid -> liquidNavDock(RoundedCornerShape(topStart=18.dp,topEnd=18.dp))
+    else -> background(colorScheme.surface)
+  clickable(onExpand); padding(horizontal=10.dp); verticalAlignment CenterVertically.
+  NO navigationBarsPadding here (it is stacked above AppBottomNav in Scaffold Column).
+Artwork Box (L92-99): size(38.dp) clip RoundedCornerShape(12.dp), background
+  White@0.22f (themed) or secondary@0.2f; Icon MusicNote size(20.dp).
+Text Column (L108-111): weight(1f).padding(horizontal=10.dp), Arrangement.Center.
+  Title Text: bodyMedium; color White/liquid, #0B2436/frosty, else onSurface;
+    maxLines=1, softWrap=false, Ellipsis.
+  "Now playing" Text: labelSmall; color #B2EBF2(liquid)/#0B2436@0.7f(frosty)/
+    onSurface@0.75f; maxLines=1, softWrap=false, Ellipsis.
+Controls: 3 IconButtons each size(40.dp) hit area with Icon size(22.dp):
+  Play/Pause, SkipNext, Close/Stop. Tint White / #0B2436 / onSurface per theme.
+No elevation.
+
+--- 2.4 Footer z-order / stacking ---
+Scaffold bottomBar Column ensures MiniPlayer is above AppBottomNav in layout order;
+  no zIndex used. The only zIndex anywhere in audited UI code is PlayerScreen
+  scrub watermark Box zIndex(10f) (PlayerScreen.kt:788).
+================================================================================
+3. LISTS & THUMBNAILS
+================================================================================
+
+--- 3.1 Folder view / folder rows — FolderRow (ui/MrPlayerRoot.kt:1405-1573) ---
+Root Row (L1455-1467): fillMaxWidth; graphicsLayer scaleX/scaleY = pressScale
+  (0.975f pressed / 1f idle via animateFloatAsState); elementStyle("folder_rows",
+  RoundedCornerShape(16.dp), extraPadding=4.dp); combinedClickable;
+  heightIn(min = 52.dp MINIMAL / 60.dp COMPACT / 72.dp else);
+  padding(horizontal=16.dp, vertical=4.dp compact|minimal / 8.dp else); CenterVertically.
+Naughty icon branch (L1469-1477): Image size(64.dp), ContentScale.Crop,
+  clip RoundedCornerShape(corner), elementStyle("folder_icons"), folderAnim.
+Else FolderBadge (L1479-1491) with badgeSize = 32.dp MINIMAL / 40.dp COMPACT / 48.dp else.
+Spacer width(14.dp) (L1493). Content Column weight(1f) (L1494).
+  Name Text (L1495-1504): fontWeight SemiBold, maxLines=2, Ellipsis,
+    style bodyLarge.copy(fontSize = 15.sp minimal|compact / 17.sp else).
+  Subtitle Text (L1525-1535): bodySmall.copy(fontSize=13.sp), maxLines=3 detailed / 2 else,
+    Ellipsis, color onSurface@0.85f.
+Frosty snowflake (L1537-1542): size 18.dp alpha 0.5f padding(horizontal=4.dp).
+Liquid droplet (L1543-1548): size 18.dp padding(horizontal=4.dp).
+Pinned star Icon size(20.dp) (L1549-1556); selected check Icon size(24.dp) (L1557-1563);
+  else chevron Icon size(22.dp) tint onSurface@0.35f (L1564-1571).
+
+--- 3.2 Folder badge / folder icon — FolderBadge (ui/MrPlayerRoot.kt:1370-1403) ---
+Signature: size: Dp = 44.dp, accent = colorScheme.secondary.
+corner = theme.cornerRadius.coerceAtMost(size/3).
+Root Box: modifier.size(size).clip(RoundedCornerShape(corner)).background(gradient),
+  Center. Frosty gradient #7FC8E8@0.55f -> #37B6D8@0.38f; else accent@0.95f -> @0.55f.
+Icon ic_nav_folder: tint White(frosty)/onSecondary; size = size * 0.55f
+  (44.dp default -> 24.2.dp; 48.dp -> 26.4.dp).
+Used at: FolderRow (32/40/48.dp), FolderTile (44/50/56.dp variant), FolderHero (64.dp),
+  FolderCinema (52.dp), FolderSpotlight (56.dp), StudyScreen (48.dp).
+
+--- 3.3 Folder view variants (ui/components/ViewModes.kt:191-335) ---
+FolderTile (L191-233): badgeSize = (44 + variant.mod(3)*6).dp = 44/50/56.dp;
+  Column padding(3.dp).elementStyle("folder_rows",RoundedCornerShape(16.dp),extraPadding=3.dp)
+  .padding(h=8.dp,v=12.dp), CenterHorizontally => effective h=11.dp, v=15.dp
+  (+16.dp frosty top clearance); pinned star Icon size(14.dp) TopEnd;
+  name Text bodySmall.copy(fontSize=13.sp), SemiBold, maxLines=2, Ellipsis,
+  textAlign Center, padding(top=8.dp); count Text labelSmall onSurface@0.6f maxLines=1.
+FolderHero (L235-268): Row padding(vertical=3.dp).elementStyle("folder_rows",
+  RoundedCornerShape(18.dp),extraPadding=4.dp).padding(h=16.dp,v=14.dp),
+  CenterVertically => effective h=20.dp, v=18.dp (+16 frosty top);
+  FolderBadge 64.dp; Spacer 14.dp; Column weight(1f):
+  name Text bodyLarge.copy(fontSize=18.sp) SemiBold maxLines=2 Ellipsis;
+  metadata Text bodySmall.copy(fontSize=13.sp) onSurface@0.65f maxLines=1 Ellipsis;
+  chevron Icon size(22.dp) onSurface@0.35f.
+FolderCinema (L270-308): Box padding(vertical=3.dp).height(104.dp) FIXED
+  clip RoundedCornerShape(18.dp).elementStyle("cards",RoundedCornerShape(18.dp))
+  .background(horizontalGradient secondary@0.35f -> surface -> background);
+  Row fillMaxSize padding(horizontal=16.dp) CenterVertically;
+  FolderBadge 52.dp; Spacer 14.dp; name Text titleMedium SemiBold maxLines=2 Ellipsis;
+  metadata Text bodySmall onSurface@0.65f maxLines=1.
+FolderSpotlight (L310-335): Column padding(4.dp).elementStyle("folder_rows",
+  RoundedCornerShape(18.dp),extraPadding=3.dp).padding(12.dp) => effective 19.dp all sides
+  (+16 frosty top); FolderBadge 56.dp; name Text bodyMedium SemiBold maxLines=2 Ellipsis
+  Center padding(top=8.dp); count Text labelSmall onSurface@0.6f.
+
+--- 3.4 Video thumbnail view — MediaThumbnail (ui/MrPlayerRoot.kt:604-675) ---
+Root Box: modifier.background(colorScheme.surface).then(
+    liquid -> liquidAlbumFrame(); frosty -> frostyAlbumFrame(); else Modifier).
+Bitmap branch: Image ContentScale.Crop, fillMaxSize.
+Fallback Box: fillMaxSize, background linearGradient(surface -> secondary@0.14f), Center;
+  Icon MusicNote(AUDIO)/PlayArrow size(36.dp), tint onSurface@0.55f.
+Duration badge (if showDuration && durationMs>0): Text labelSmall,
+  align BottomEnd, padding(4.dp), background(surface@0.85f,
+  RoundedCornerShape(cornerRadius.coerceIn(8.dp,24.dp))), padding(h=4.dp,v=1.dp).
+Thumbnail decode: candidate frames 1s/5s/15s (+ duration/4 if >20s), downscale
+  to max width 320 px (L592-595) — runtime bitmap processing, not layout measurement.
+MediaCard (L696-749): Column padding(8.dp); Card elementStyle("cards",
+  RoundedCornerShape(cornerRadius.coerceIn(10.dp,24.dp))).folderAnim(...);
+  MediaThumbnail fillMaxWidth().aspectRatio(16f/9f); selected check Icon size(32.dp)
+  TopEnd; title Text bodyMedium.copy(fontSize=14.sp) maxLines=2 Ellipsis padding(top=6.dp).
+MediaCinemaCard (ui/components/ViewModes.kt:372-412): Box padding(vertical=3.dp)
+  .height(128.dp) FIXED clip RoundedCornerShape(16.dp); MediaThumbnail fillMaxSize;
+  scrim Box fillMaxSize background verticalGradient(Transparent -> Black@0.78f);
+  Column align BottomStart padding(12.dp): title Text titleMedium White maxLines=1
+  Ellipsis; metadata Text labelSmall White@0.85f maxLines=1.
+
+--- 3.5 Music / track rows — MediaRow (ui/MrPlayerRoot.kt:751-847) ---
+Root Row: fillMaxWidth.elementStyle("list_rows",RoundedCornerShape(corner),
+  extraPadding=4.dp).combinedClickable(...).heightIn(min = 64.dp COMPACT / 78.dp else)
+  .padding(h=14.dp, v=8.dp), CenterVertically; corner = cornerRadius.coerceIn(10.dp,24.dp).
+Checkbox (selection mode): M3 default (~48.dp), no size override.
+MediaThumbnail: size(56.dp COMPACT / 72.dp else).clip(RoundedCornerShape(corner))
+  .elementStyle("thumbnails", RoundedCornerShape(corner)).
+Spacer width(12.dp). Content Column weight(1f).
+  Title Text: bodyMedium / bodyLarge.copy(fontSize=16.sp), fontWeight SemiBold,
+    maxLines=1 compact / 2 else, Ellipsis.
+  Subtitle Text: bodySmall.copy(fontSize=13.sp), maxLines=3 DETAILED / 1 else,
+    Ellipsis, color onSurface@0.65f.
+Selected check Icon size(28.dp).
+MusicScreen uses MediaRow for COMPACT/DETAILED/default and MediaCard for
+  GRID/SMALL/LARGE/CAROUSEL/MASONRY, MediaCinemaCard for CINEMA,
+  MediaMinimalRow for MINIMAL.
+MediaMinimalRow (ViewModes.kt:341-370): Row padding(h=14.dp,v=8.dp) CenterVertically;
+  Icon size(18.dp); Spacer 8.dp; title Text bodyMedium maxLines=1 Ellipsis weight(1f);
+  duration Text labelSmall onSurface@0.55f.
+
+--- 3.6 Album-frame edge mapping (theme/FrostyGlass.kt, theme/LiquidGloss.kt) ---
+frostyAlbumFrame() = frostOverlay(frame_album_snow_icicle, SLICE_FRAME) using
+  drawFillExact(): measured content box x[120,904] y[110,890] maps EXACTLY to bounds.
+liquidAlbumFrame() = liquidUniform(frame_album_liquid_gloss, LIQ_FRAME, onTop=true)
+  using drawFillExact(): measured content box x[146,878] y[146,878] maps EXACTLY.
+Both thumbnail and frame share the caller's clip shape (MediaRow/MediaCard clip).
+================================================================================
+4. CONTROLS & OVERLAYS
+================================================================================
+
+--- 4.1 Buttons / TextButtons ---
+Material3 defaults everywhere (no explicit width/height except where noted):
+- SettingsScreen "Reset defaults" fillMaxWidth padding(top=4.dp) elementStyle("buttons").
+- Study/Playlists buttons fillMaxWidth padding(top=6.dp) elementStyle("buttons").
+- Diagnostics buttons padding(top=6.dp) elementStyle("buttons").
+- FullDiagnosis action buttons: 5 in LazyRow spacedBy(8.dp), padding(vertical=4.dp),
+  inner Text maxLines=1 softWrap=false.
+- Admin ChoiceRow buttons: elementStyle("buttons"), Text maxLines=1 softWrap=false Ellipsis.
+- PlayerScreen Retry/Next/Audio only TextButtons: Row spacedBy(8.dp); Text White.
+- PlayerScreen speed sheet: LazyRow spacedBy(4.dp) of TextButtons ("0.5x".."2x"),
+  plus "-0.1x"/"+0.1x" TextButtons; speed coerced 0.1f..4f.
+- PlaybackEngineLab transport Buttons default size; "Select audio"/"Pause"/"Stop"
+  each padding(start=8.dp).
+
+--- 4.2 Filter chips / pills ---
+ThemeChip (EngineComponents.kt:76-116): FilterChip; label Text maxLines=1,
+  softWrap=false, Ellipsis; swatch Box size(14.dp) clip RoundedCornerShape(4.dp);
+  modifier elementStyle("chips", RoundedCornerShape(50)) (pill radius 50%); when
+  selected: frostyPillSurface(RoundedCornerShape(50)) or liquidPillSurface(...).
+HomeScreen chips (MrPlayerRoot.kt:348-355): radius 44, label maxLines=1 softWrap=false Ellipsis.
+MusicScreen folder chips (L1755-1768): radius 50, contentPadding PaddingValues(h=10.dp),
+  label Text("$name ($count)") maxLines=1 softWrap=false Ellipsis.
+ChipChoiceRow / FieldToggleRow (SettingsScreen.kt:614-655): LazyRow spacedBy(6.dp),
+  padding(vertical=4.dp), FilterChip modifier elementStyle("chips", RoundedCornerShape(44)).
+AdvancedColorsRow chips (L530-574): LazyRow spacedBy(6.dp), FilterChip radius 50.
+ViewModeDialog chips (ViewModes.kt:155-185): 3 per Row, row & column gaps 6.dp,
+  FilterChip radius 50, Text maxLines=1 softWrap=false Ellipsis.
+FullDiagnosisScreen chips: 6 filter chips + 14 category chips, LazyRow spacedBy(8.dp),
+  Text maxLines=1 softWrap=false.
+DecoderManagerSheet chips: quick-mode and category LazyRows spacedBy(6.dp),
+  padding(top=6.dp)/(top=4.dp), FilterChip radius 50.
+
+--- 4.3 Sliders / SeekBars ---
+AccentSlider (EngineComponents.kt:122-176): Column fillMaxWidth padding(vertical=4.dp);
+  Text "$label: value" style bodyMedium; Slider valueRange=range,
+  modifier fillMaxWidth().elementStyle("sliders") [PLAIN id -> no surface].
+  Colors: frosty thumb White / activeTrack #00E5FF / inactive White@0.25f;
+    liquid thumb #E0F7FA / activeTrack #14E3EA / inactive White@0.22f;
+    ticks Transparent. No explicit track/thumb dp (M3 defaults).
+SliderSetting (SettingsScreen.kt:576-589): Column fillMaxWidth padding(vertical=4.dp)
+  .elementStyle("settings_rows",RoundedCornerShape(10.dp),extraPadding=3.dp) -> PLAIN:
+  effective padding top/bottom=7.dp, left/right=3.dp; corner NOT applied.
+  Ranges: Glass density 0..1, Blur 0..1, Neon 0..2, Animation speed 0.25..2.5,
+  UI density 0.85..1.2, Gesture sensitivity 0.5..2, Subtitle size 0..2,
+  Subtitle background opacity 0..1.
+SwitchRow (SettingsScreen.kt:591-612): Row fillMaxWidth padding(vertical=4.dp)
+  .elementStyle("settings_rows",RoundedCornerShape(10.dp),extraPadding=3.dp) -> PLAIN.
+  Text weight(1f) elementStyle("body_text") -> PLAIN. Switch elementStyle("switches")
+  -> PLAIN. Frosty switch colors: checkedTrack #37B6D8@0.85f, thumb White,
+  uncheckedTrack White@0.22f, uncheckedThumb White@0.75f. No explicit sizes.
+Admin SliderRow (AdminScreens.kt:805-821): Column fillMaxWidth padding(vertical=2.dp);
+  Slider elementStyle("sliders"); ranges 0..2, 0.2..4, 0.2..3, 1..galleryCount.
+ElementEditorRow intensity Slider (AdminScreens.kt:844-849): fillMaxWidth, 0..2.
+PlaybackEngineLab seek Slider (L181-189): 0f..1f; speed Slider (L192-193):
+  weight(1f), 0.25f..4f.
+PlayerScreen GlowSeekBar (PlayerScreen.kt:962-1054): Canvas with
+  modifier.fillMaxWidth().height(32.dp).elementStyle("player_seekbar") [PLAIN].
+  Runtime measurement: w = size.width (L981); valueAt(x)=x/w; cy=size.height/2 (L999).
+  track stroke = 2.dp.toPx(); base thumbR = 5.5.dp.toPx(); x = progress*size.width.
+  inactive line White@0.22f; active line gradient primary->accent; 4 glow rings
+  radius = thumbR + i*4.dp (i=4..1) accent@0.10f.
+  Frosty thumb: crop x[394,629] y[300,720], drawn 20.dp x 28.dp centered on x,cy.
+  Liquid thumb: crop x[620,760] y[430,590], drawn 30.dp diameter centered on x,cy.
+  Default dot: accent@0.55f radius thumbR*1.5, primary radius thumbR,
+  White@0.75f radius thumbR*0.35.
+PlayerScreen gesture HUD track (L660-668): Box fillMaxWidth height(6.dp)
+  RoundedCornerShape(3.dp) White@0.2f, fill Box fillMaxWidth(value) height(6.dp) radius 3.dp.
+PlayerScreen seek delta Text padding(bottom=4.dp) style labelMedium accent color.
+Settings decorative HUD (L654-656): Column fillMaxWidth padding(h=24.dp,v=6.dp) Center.
+
+--- 4.4 Progress bars / indicators ---
+LinearProgressIndicator in AppBottomNav: fillMaxWidth height(3.dp) primary, only
+  during 3-second admin hold (EngineComponents.kt:209-213).
+GlowSeekBar active/inactive lines described above (2.dp stroke).
+MediaCinemaCard bottom scrim: verticalGradient Transparent -> Black@0.78f.
+ThemeBackdrop wallpaper scrim: #59000000 (ThemeEffects.kt:133).
+NaughtyBackdrop scrim: #88000000 (L181).
+FrostyGlassOverlay alpha 0.10f (L142); LiquidGlossDepthOverlay alpha 0.10f (L149).
+
+--- 4.5 Selections / toggles ---
+Checkbox in MediaRow / folder selection / dialogs: M3 default (~48.dp), no size override.
+Switch in SwitchRow / Admin toggles / DecoderManager rows: M3 default, no size override;
+  colors overridden for frosty as listed in 4.3.
+Selected check icons: MediaRow 28.dp; MediaCard 32.dp; FolderRow 24.dp;
+  ThemePreviewRow 18.dp.
+Press feedback: FolderRow graphicsLayer scale 0.975f pressed (animateFloatAsState);
+  nav icon scale 1.12f selected; ripple colors in MrPlayerTheme (frosty/liquid White@0.30f,
+  neon/custom accent@0.45f, else accent@0.25f).
+
+--- 4.6 Popups / menus / context menus ---
+DropdownMenu containerColor: frosty #D6EEFA@0.86f; liquid #0A3242@0.74f;
+  else colorScheme.surface. modifier themeMenuSurface() injects width 264.dp (frosty)
+  or 216.dp (liquid); shape RoundedCornerShape(16.dp frosty / 18.dp liquid).
+  Menus found:
+  - FoldersScreen (MrPlayerRoot.kt:935-943): 13 items.
+  - MusicScreen (L1684-1692): 5 items.
+  - Second menu in MusicScreen (L1668-1692 area): themeMenuSurface().
+  - FolderDetailScreen (L151-155): 8 items.
+  - PlaylistsScreen (L139-150): 1 item.
+  - AdminScreens Feature menu (L660-668): FeatureCatalog.ALL.size items.
+  - AdminScreens per-folder menu (L597-611): NO modifier, NO width/color:
+    itemCount = 1 + galleryCount.
+  - PlayerScreen (L470-612): ~26 items.
+  M3 default maxHeight (~4 item heights) => scrolling for long menus; no explicit height.
+AlertDialogs: all default width/insets; no explicit modifier sizes anywhere.
+Full-screen Dialog: DecoderManagerDialog, usePlatformDefaultWidth=false, Surface fillMaxSize.
+ModalBottomSheet: NONE in the codebase.
+NavigationDrawer: NONE in the codebase.
+
+--- 4.7 ViewModeDialog (ViewModes.kt:155-185) ---
+AlertDialog default size; text = Column spacedBy(6.dp) with ViewMode.ALL.chunked(3)
+  rows, each Row spacedBy(6.dp); FilterChip radius 50, label Text maxLines=1
+  softWrap=false Ellipsis; confirm TextButton "Done"; no dismissButton.
+
+--- 4.8 DecoderManagerDialog (DecoderManagerSheet.kt:44-188) ---
+Full-screen Dialog, Surface fillMaxSize, Column fillMaxSize padding(h=12.dp,v=8.dp);
+  OutlinedTextField fillMaxWidth padding(top=6.dp) singleLine label "Search DEC_0001...";
+  quick/category chip LazyRows spacedBy(6.dp); action Row spacedBy(6.dp)
+  padding(vertical=4.dp); LazyColumn fillMaxSize; profile Row fillMaxWidth
+  padding(vertical=2.dp) with Column weight(1f) and Switch (M3 default).
+  NOTE: "Enable all 1000" and "Reset (All On)" both call onEnableAll (L154).
+  NOTE: SettingsScreen sets glassDensity(1.2f)/blur(1.2f) for glass_frosty_custom
+  although sliders are 0..1 (L217 vs L150-151).
+================================================================================
+5. THEME / GLOBAL DIMENSION TOKENS
+================================================================================
+
+--- 5.1 Corner radius by visual engine (theme/ThemeModels.kt:202-210) ---
+OBSIDIAN_CLEAN 8.dp; FROSTED_GLASS 18.dp; LIQUID_GLOSS 22.dp; NEON_GLOW 14.dp;
+SOFT_MATTE 20.dp; CUSTOM_LIVE 16.dp; legacy/null 12.dp. ResolvedTheme default 12.dp (L66).
+
+--- 5.2 Shape scale (ui/theme/MrPlayerTheme.kt:57-63) ---
+extraSmall = RoundedCornerShape(max(corner*0.5f, 4.dp));
+small = corner; medium = corner+4.dp; large = corner+8.dp; extraLarge = corner+14.dp.
+Density factor = theme.density.coerceIn(0.75f, 1.5f) applied to system density (L160-168).
+
+--- 5.3 Typography (MrPlayerTheme.kt:33-54) ---
+No explicit font sizes; M3 defaults inherited: headlineLarge 32sp, headlineMedium 28sp,
+titleLarge 22sp, titleMedium 16sp, bodyLarge 16sp, bodyMedium 14sp, bodySmall 12sp,
+labelLarge 14sp, labelMedium 12sp, labelSmall 11sp. Only letterSpacing overrides:
+headlineLarge -0.5sp, headlineMedium -0.4sp, titleLarge -0.2sp, titleMedium 0.1sp,
+bodyLarge 0.1sp, bodyMedium 0.15sp, bodySmall 0.2sp, labelMedium 0.4sp.
+Explicit sp in UI code: 14.sp (MediaCard title), 16.sp (MediaRow title),
+13.sp (MediaRow/FolderRow/FolderHero/FolderTile subtitles), 15.sp/17.sp (FolderRow name),
+18.sp (FolderHero name).
+
+--- 5.4 elementStyle (theme/ElementStyles.kt:411-518) ---
+Default shape RoundedCornerShape(theme.cornerRadius.coerceIn(8.dp,28.dp)) (L442-443).
+extraPadding default 0.dp. PLAIN_ELEMENTS (L223-231) = body_text, folder_names,
+headings, section_titles, nav_labels, admin_panel, icons, folder_icons, thumbnails,
+checkboxes, sliders, switches, player_seekbar, settings_rows — these get ONLY
+padding(extraPadding), no shape/background/glow.
+Frosty top clearance padding(top=16.dp) for list_rows/folder_rows/cards (L458-460).
+Glass alpha = ((0.03f+0.09f*i)*blurK) capped 0.26f; blurK = 0.6+0.4*blurStrength.
+signatureEdge strokes: NEON halo (3+2*i).dp + tube 1.4.dp + white 0.7.dp;
+GLOW 2.2.dp + 1.0.dp; FROSTY 1.0.dp. frostIcicles: clip radius 28.dp,
+count = (w/46.dp).toInt() coerceIn(3,14), length (7+(k%3)*4+4*i).dp.
+frostyCardBorder: corner 18.dp, strokes 2.5.dp #BFE6F7@0.35f + 1.dp White@0.75f.
+makeTextureBitmap 96 px, dot radius 0.4..2.0 px.
+
+--- 5.5 Frosty 9-slice dst dp (theme/FrostyGlass.kt:202-230) ---
+SLICE_CARD dst 18/22/18/10 dp; SLICE_PILL 18/10/18/8; SLICE_MENU 20/20/20/20;
+SLICE_DOCK 26/12/26/10; SLICE_TAB 17/17/17/17. Menu width 264.dp, corner 16.dp,
+veil 0.10f. FrostySnowflake default size 16.dp alpha 0.55f; frostyTopClearance 16.dp.
+FrostAccent #00E5FF; FrostIce #E4F6FC.
+
+--- 5.6 Liquid 9-slice dst dp (theme/LiquidGloss.kt:96-124) ---
+LIQ_CARD 22/22/22/22; LIQ_PILL 18/18/18/18; LIQ_MENU 18/18/18/18;
+LIQ_DOCK 24/12/24/12; LIQ_TAB 17/17/17/17. Menu width 216.dp, corner 18.dp,
+veil 0.06f; container #0A3242@0.74f. LiquidDroplet default size 18.dp.
+LiquidCyan #14E3EA, LiquidBright #00E5FF, LiquidText White,
+LiquidSubText #B2EBF2, LiquidSubBright #E0F7FA.
+
+--- 5.7 Backdrop / animation dp (theme/VisualEngine.kt:128-240, ThemeEffects.kt) ---
+OBSIDIAN gradient #050608/#020304.
+FROSTY engine Canvas: 3 ovals 320x120.dp, bob 30.dp, white alpha 0.05+0.05*glass.
+NEON: 3 circles radius 180/240/300.dp, bob 40.dp, line 1.dp, spacing 48.dp.
+SOFT_MATTE: circles radius 0.9w / w.
+CUSTOM_LIVE: 4 circles radius 150/190/230/270.dp, bob 36.dp, sheen band ±120.dp
+  (240.dp tall).
+LIQUID_GLOSS engine Canvas branch = Unit (PNG backdrop used instead).
+AnimationShowcase (ThemeEffects.kt:191-305): particle count (46*density) coerceIn(12,170);
+  RAIN lengths (26+size*6).dp; SNOW sway 26.dp; SPARKS sway 18.dp;
+  BOKEH radius (28+size*14).dp stroke 2.dp; LIGHT_SHOW 5 arcs, beam h*1.1 len, 3.dp;
+  FIREFLY drift 44.dp/30.dp.
+TouchReactiveLayer (L346-475): count (40*density) coerceIn(10,150); interaction
+  radius 340.dp; ripple ring r=life*200.dp stroke (2.5+glow).dp; water droplet
+  dy -life*40.dp radius 3.5.dp; flame rise (70..130).dp; meteor travel 320.dp
+  tail 90.dp line 3.dp; glass ring r=life*160.dp stroke (5+glow*3).dp;
+  firefly travel (60..130).dp radius 12.dp/3.5.dp.
+folderAnim (L314-339): PULSE 1±0.08; SPIN 360; BOUNCE translationY -8.dp;
+  GLOW alpha 0.72..1 scale ±0.04; BREATH 0.94..1.04.
+AmbianceLayer (L482-507): circles radius (150+i*40).dp, sway 40.dp.
+
+--- 5.8 Window / system UI ---
+themes.xml: windowBackground black; statusBarColor transparent; navigationBarColor
+transparent; windowDrawsSystemBarBackgrounds true; windowLayoutInDisplayCutoutMode
+shortEdges; windowLightStatusBar false; Player theme windowFullscreen true.
+MainActivity L91-103: decorFitsSystemWindows=false; bars transparent; contrast
+enforcement off (SDK>=29); light icon appearance = theme.spec.light.
+navigationBarsPadding() applied ONLY in AppBottomNav NavigationBar
+(EngineComponents.kt:221). No statusBarsPadding() anywhere.
+
+--- 5.9 Vector drawable viewports (res/drawable/*.xml) ---
+Launcher icons: ic_launcher_default/glass/neon width=height=48dp viewport 48x48;
+  ic_launcher_foreground 108dp viewport 108x108.
+Navigation icons ic_nav_home/folder/music/playlist/settings/file: width=height=28dp,
+  viewport 24x24 (scale 1.167), fill #FFFFFFFF.
+ic_folder_small: 24dp viewport 24x24, fill #FFFFFFFF.
+
+--- 5.10 Runtime measurement actually present in code (no dumpsys available) ---
+- GlowSeekBar: Canvas size.width/size.height, dp.toPx for 2/5.5/4/20/28/30 dp.
+- PlayerScreen AndroidView gestures: scaledTouchSlop, displayMetrics.widthPixels/2,
+  drag divisor 200f px, seek gain 80f px->ms.
+- SettingsScreen/AppBottomNav: wall-clock long-press 3000 ms via currentTimeMillis.
+- loadMediaThumbnail: 32x32 near-black pixel sampling, step 4; downscale to 320 px.
+- produceState thumbnail loading; graphicsLayer press scale; LazyList layout (standard).
+NO onSizeChanged / onGloballyPositioned / BoxWithConstraints / custom MeasurePolicy
+anywhere in the audited UI code.
+================================================================================
+6. RAW DIMENSION DECLARATION INDEX (grep file:line, read-only)
+================================================================================
+app/src/main/java/com/sajanrana/mrplayer/MainActivity.kt:101:                    isAppearanceLightStatusBars = theme.spec.light
+app/src/main/java/com/sajanrana/mrplayer/MainActivity.kt:102:                    isAppearanceLightNavigationBars = theme.spec.light
+app/src/main/java/com/sajanrana/mrplayer/data/repository/SettingsRepository.kt:112:        val parts = raw.split(',')
+app/src/main/java/com/sajanrana/mrplayer/data/repository/AdminAuthRepository.kt:14:import javax.crypto.spec.PBEKeySpec
+app/src/main/java/com/sajanrana/mrplayer/data/repository/FeaturePlacement.kt:20:            val parts = raw.split("|")
+app/src/main/java/com/sajanrana/mrplayer/data/repository/FeatureStateRepository.kt:54:                ordered.split("\n").filter { it.isNotEmpty() }
+app/src/main/java/com/sajanrana/mrplayer/data/repository/FeatureStateRepository.kt:69:                ?.split("\n")?.filter { it.isNotEmpty() }
+app/src/main/java/com/sajanrana/mrplayer/data/scanner/MediaScanRules.kt:29:            .split('/')
+app/src/main/java/com/sajanrana/mrplayer/data/scanner/MediaScanRules.kt:69:        return path.replace('\\', '/').split('/')
+app/src/main/java/com/sajanrana/mrplayer/ui/theme/MrPlayerTheme.kt:5:import androidx.compose.foundation.layout.fillMaxSize
+app/src/main/java/com/sajanrana/mrplayer/ui/theme/MrPlayerTheme.kt:7:import androidx.compose.foundation.shape.RoundedCornerShape
+app/src/main/java/com/sajanrana/mrplayer/ui/theme/MrPlayerTheme.kt:20:import androidx.compose.ui.unit.dp
+app/src/main/java/com/sajanrana/mrplayer/ui/theme/MrPlayerTheme.kt:21:import androidx.compose.ui.unit.sp
+app/src/main/java/com/sajanrana/mrplayer/ui/theme/MrPlayerTheme.kt:37:            fontWeight = FontWeight.SemiBold, letterSpacing = (-0.5).sp
+app/src/main/java/com/sajanrana/mrplayer/ui/theme/MrPlayerTheme.kt:40:            fontWeight = FontWeight.SemiBold, letterSpacing = (-0.4).sp
+app/src/main/java/com/sajanrana/mrplayer/ui/theme/MrPlayerTheme.kt:43:            fontWeight = FontWeight.SemiBold, letterSpacing = (-0.2).sp
+app/src/main/java/com/sajanrana/mrplayer/ui/theme/MrPlayerTheme.kt:46:            fontWeight = FontWeight.Medium, letterSpacing = 0.1.sp
+app/src/main/java/com/sajanrana/mrplayer/ui/theme/MrPlayerTheme.kt:48:        bodyLarge = base.bodyLarge.copy(letterSpacing = 0.1.sp),
+app/src/main/java/com/sajanrana/mrplayer/ui/theme/MrPlayerTheme.kt:49:        bodyMedium = base.bodyMedium.copy(letterSpacing = 0.15.sp),
+app/src/main/java/com/sajanrana/mrplayer/ui/theme/MrPlayerTheme.kt:50:        bodySmall = base.bodySmall.copy(letterSpacing = 0.2.sp),
+app/src/main/java/com/sajanrana/mrplayer/ui/theme/MrPlayerTheme.kt:52:        labelMedium = base.labelMedium.copy(letterSpacing = 0.4.sp)
+app/src/main/java/com/sajanrana/mrplayer/ui/theme/MrPlayerTheme.kt:58:    extraSmall = RoundedCornerShape((corner * 0.5f).coerceAtLeast(4.dp)),
+app/src/main/java/com/sajanrana/mrplayer/ui/theme/MrPlayerTheme.kt:59:    small = RoundedCornerShape(corner),
+app/src/main/java/com/sajanrana/mrplayer/ui/theme/MrPlayerTheme.kt:60:    medium = RoundedCornerShape(corner + 4.dp),
+app/src/main/java/com/sajanrana/mrplayer/ui/theme/MrPlayerTheme.kt:61:    large = RoundedCornerShape(corner + 8.dp),
+app/src/main/java/com/sajanrana/mrplayer/ui/theme/MrPlayerTheme.kt:62:    extraLarge = RoundedCornerShape(corner + 14.dp)
+app/src/main/java/com/sajanrana/mrplayer/ui/theme/MrPlayerTheme.kt:141:    } else if (theme.spec.light) colors.copy(
+app/src/main/java/com/sajanrana/mrplayer/ui/theme/MrPlayerTheme.kt:187:            Box(Modifier.fillMaxSize()) {
+app/src/main/java/com/sajanrana/mrplayer/ui/MrPlayerRoot.kt:23:import androidx.compose.foundation.layout.fillMaxSize
+app/src/main/java/com/sajanrana/mrplayer/ui/MrPlayerRoot.kt:24:import androidx.compose.foundation.layout.fillMaxWidth
+app/src/main/java/com/sajanrana/mrplayer/ui/MrPlayerRoot.kt:46:import androidx.compose.foundation.shape.RoundedCornerShape
+app/src/main/java/com/sajanrana/mrplayer/ui/MrPlayerRoot.kt:74:import androidx.compose.ui.text.style.TextOverflow
+app/src/main/java/com/sajanrana/mrplayer/ui/MrPlayerRoot.kt:75:import androidx.compose.ui.unit.dp
+app/src/main/java/com/sajanrana/mrplayer/ui/MrPlayerRoot.kt:76:import androidx.compose.ui.unit.sp
+app/src/main/java/com/sajanrana/mrplayer/ui/MrPlayerRoot.kt:187:    Box(Modifier.fillMaxSize()) {
+app/src/main/java/com/sajanrana/mrplayer/ui/MrPlayerRoot.kt:228:            Modifier.padding(padding).fillMaxSize()
+app/src/main/java/com/sajanrana/mrplayer/ui/MrPlayerRoot.kt:231:            NavHost(nav, startDestination = Routes.FOLDERS, Modifier.fillMaxSize()) {
+app/src/main/java/com/sajanrana/mrplayer/ui/MrPlayerRoot.kt:341:    Box(Modifier.fillMaxSize()) {
+app/src/main/java/com/sajanrana/mrplayer/ui/MrPlayerRoot.kt:343:        modifier = Modifier.fillMaxSize(),
+app/src/main/java/com/sajanrana/mrplayer/ui/MrPlayerRoot.kt:344:        contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 16.dp),
+app/src/main/java/com/sajanrana/mrplayer/ui/MrPlayerRoot.kt:345:        verticalArrangement = Arrangement.spacedBy(12.dp)
+app/src/main/java/com/sajanrana/mrplayer/ui/MrPlayerRoot.kt:348:            androidx.compose.foundation.lazy.LazyRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+app/src/main/java/com/sajanrana/mrplayer/ui/MrPlayerRoot.kt:353:                        label = { Text(chip, maxLines = 1, softWrap = false, overflow = TextOverflow.Ellipsis) },
+app/src/main/java/com/sajanrana/mrplayer/ui/MrPlayerRoot.kt:354:                        modifier = Modifier.elementStyle("chips", RoundedCornerShape(44))
+app/src/main/java/com/sajanrana/mrplayer/ui/MrPlayerRoot.kt:364:                modifier = Modifier.fillMaxWidth().elementStyle("search_bar", RoundedCornerShape(16.dp)),
+app/src/main/java/com/sajanrana/mrplayer/ui/MrPlayerRoot.kt:377:            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
+app/src/main/java/com/sajanrana/mrplayer/ui/MrPlayerRoot.kt:392:                Column(Modifier.fillMaxWidth().padding(24.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+app/src/main/java/com/sajanrana/mrplayer/ui/MrPlayerRoot.kt:400:                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+app/src/main/java/com/sajanrana/mrplayer/ui/MrPlayerRoot.kt:404:                            modifier = Modifier.weight(1f),
+app/src/main/java/com/sajanrana/mrplayer/ui/MrPlayerRoot.kt:421:                    if (rowItems.size == 1) Spacer(Modifier.weight(1f))
+app/src/main/java/com/sajanrana/mrplayer/ui/MrPlayerRoot.kt:455:            Modifier.fillMaxWidth().padding(10.dp)
+app/src/main/java/com/sajanrana/mrplayer/ui/MrPlayerRoot.kt:456:                .elementStyle("selection_bar", RoundedCornerShape(16.dp), extraPadding = 8.dp)
+app/src/main/java/com/sajanrana/mrplayer/ui/MrPlayerRoot.kt:459:            Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+app/src/main/java/com/sajanrana/mrplayer/ui/MrPlayerRoot.kt:463:                }) { Text("Favorite", maxLines = 1, softWrap = false) }
+app/src/main/java/com/sajanrana/mrplayer/ui/MrPlayerRoot.kt:474:                }) { Text("Playlist", maxLines = 1, softWrap = false) }
+app/src/main/java/com/sajanrana/mrplayer/ui/MrPlayerRoot.kt:476:                    Text("Rename", maxLines = 1, softWrap = false)
+app/src/main/java/com/sajanrana/mrplayer/ui/MrPlayerRoot.kt:479:                    Text("Done", maxLines = 1, softWrap = false)
+app/src/main/java/com/sajanrana/mrplayer/ui/MrPlayerRoot.kt:498:                        modifier = Modifier.fillMaxWidth()
+app/src/main/java/com/sajanrana/mrplayer/ui/MrPlayerRoot.kt:519:        modifier = Modifier.padding(vertical = 8.dp).elementStyle("section_titles"))
+app/src/main/java/com/sajanrana/mrplayer/ui/MrPlayerRoot.kt:529:    androidx.compose.foundation.lazy.LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+app/src/main/java/com/sajanrana/mrplayer/ui/MrPlayerRoot.kt:530:        items(items, key = { it.id }) { MediaCard(it, Modifier.width(168.dp)) }
+app/src/main/java/com/sajanrana/mrplayer/ui/MrPlayerRoot.kt:638:                modifier = Modifier.fillMaxSize()
+app/src/main/java/com/sajanrana/mrplayer/ui/MrPlayerRoot.kt:642:                Modifier.fillMaxSize().background(
+app/src/main/java/com/sajanrana/mrplayer/ui/MrPlayerRoot.kt:657:                    modifier = Modifier.size(36.dp)
+app/src/main/java/com/sajanrana/mrplayer/ui/MrPlayerRoot.kt:669:                    .padding(4.dp)
+app/src/main/java/com/sajanrana/mrplayer/ui/MrPlayerRoot.kt:670:                    .background(badgeTheme.surface.copy(alpha = 0.85f), RoundedCornerShape(badgeTheme.cornerRadius.coerceIn(8.dp, 24.dp)))
+app/src/main/java/com/sajanrana/mrplayer/ui/MrPlayerRoot.kt:671:                    .padding(horizontal = 4.dp, vertical = 1.dp)
+app/src/main/java/com/sajanrana/mrplayer/ui/MrPlayerRoot.kt:709:    var animKind = if (theme.spec.id == "animation_showcase") {
+app/src/main/java/com/sajanrana/mrplayer/ui/MrPlayerRoot.kt:716:            .padding(8.dp)
+app/src/main/java/com/sajanrana/mrplayer/ui/MrPlayerRoot.kt:727:                    "cards", RoundedCornerShape(theme.cornerRadius.coerceIn(10.dp, 24.dp))
+app/src/main/java/com/sajanrana/mrplayer/ui/MrPlayerRoot.kt:733:                    modifier = Modifier.fillMaxWidth().aspectRatio(16f / 9f)
+app/src/main/java/com/sajanrana/mrplayer/ui/MrPlayerRoot.kt:741:                    modifier = Modifier.align(Alignment.TopEnd).size(32.dp)
+app/src/main/java/com/sajanrana/mrplayer/ui/MrPlayerRoot.kt:745:        Text(item.title, maxLines = 2, overflow = TextOverflow.Ellipsis,
+app/src/main/java/com/sajanrana/mrplayer/ui/MrPlayerRoot.kt:746:            style = MaterialTheme.typography.bodyMedium.copy(fontSize = 14.sp),
+app/src/main/java/com/sajanrana/mrplayer/ui/MrPlayerRoot.kt:747:            modifier = Modifier.padding(top = 6.dp))
+app/src/main/java/com/sajanrana/mrplayer/ui/MrPlayerRoot.kt:770:        .coerceIn(10.dp, 24.dp)
+app/src/main/java/com/sajanrana/mrplayer/ui/MrPlayerRoot.kt:771:    val thumbSize = if (compact) 56.dp else 72.dp
+app/src/main/java/com/sajanrana/mrplayer/ui/MrPlayerRoot.kt:772:    val rowMinHeight = if (compact) 64.dp else 78.dp
+app/src/main/java/com/sajanrana/mrplayer/ui/MrPlayerRoot.kt:799:            .fillMaxWidth()
+app/src/main/java/com/sajanrana/mrplayer/ui/MrPlayerRoot.kt:800:            .elementStyle("list_rows", RoundedCornerShape(corner), extraPadding = 4.dp)
+app/src/main/java/com/sajanrana/mrplayer/ui/MrPlayerRoot.kt:803:            .padding(horizontal = 14.dp, vertical = 8.dp),
+app/src/main/java/com/sajanrana/mrplayer/ui/MrPlayerRoot.kt:812:            modifier = Modifier.size(if (compact) 56.dp else 72.dp)
+app/src/main/java/com/sajanrana/mrplayer/ui/MrPlayerRoot.kt:813:                .clip(RoundedCornerShape(corner))
+app/src/main/java/com/sajanrana/mrplayer/ui/MrPlayerRoot.kt:814:                .elementStyle("thumbnails", RoundedCornerShape(corner))
+app/src/main/java/com/sajanrana/mrplayer/ui/MrPlayerRoot.kt:816:        Spacer(Modifier.width(12.dp))
+app/src/main/java/com/sajanrana/mrplayer/ui/MrPlayerRoot.kt:817:        Column(Modifier.weight(1f)) {
+app/src/main/java/com/sajanrana/mrplayer/ui/MrPlayerRoot.kt:821:                else MaterialTheme.typography.bodyLarge.copy(fontSize = 16.sp),
+app/src/main/java/com/sajanrana/mrplayer/ui/MrPlayerRoot.kt:823:                maxLines = if (compact) 1 else 2,
+app/src/main/java/com/sajanrana/mrplayer/ui/MrPlayerRoot.kt:824:                overflow = TextOverflow.Ellipsis,
+app/src/main/java/com/sajanrana/mrplayer/ui/MrPlayerRoot.kt:830:                    style = MaterialTheme.typography.bodySmall.copy(fontSize = 13.sp),
+app/src/main/java/com/sajanrana/mrplayer/ui/MrPlayerRoot.kt:831:                    maxLines = if (detailed) 3 else 1,
+app/src/main/java/com/sajanrana/mrplayer/ui/MrPlayerRoot.kt:832:                    overflow = TextOverflow.Ellipsis,
+app/src/main/java/com/sajanrana/mrplayer/ui/MrPlayerRoot.kt:843:                modifier = Modifier.size(28.dp)
+app/src/main/java/com/sajanrana/mrplayer/ui/MrPlayerRoot.kt:882:    Column(Modifier.fillMaxSize()) {
+app/src/main/java/com/sajanrana/mrplayer/ui/MrPlayerRoot.kt:885:            Modifier.fillMaxWidth().padding(start = 14.dp, end = 6.dp, top = 6.dp, bottom = 2.dp),
+app/src/main/java/com/sajanrana/mrplayer/ui/MrPlayerRoot.kt:888:            Column(Modifier.weight(1f)) {
+app/src/main/java/com/sajanrana/mrplayer/ui/MrPlayerRoot.kt:892:                    maxLines = 1,
+app/src/main/java/com/sajanrana/mrplayer/ui/MrPlayerRoot.kt:893:                    overflow = TextOverflow.Ellipsis,
+app/src/main/java/com/sajanrana/mrplayer/ui/MrPlayerRoot.kt:899:                    maxLines = 1,
+app/src/main/java/com/sajanrana/mrplayer/ui/MrPlayerRoot.kt:907:                Text(if (selectionMode) "Done" else "Select", maxLines = 1, softWrap = false)
+app/src/main/java/com/sajanrana/mrplayer/ui/MrPlayerRoot.kt:1070:                modifier = Modifier.padding(start = 14.dp, bottom = 4.dp)
+app/src/main/java/com/sajanrana/mrplayer/ui/MrPlayerRoot.kt:1075:            Modifier.fillMaxSize(),
+app/src/main/java/com/sajanrana/mrplayer/ui/MrPlayerRoot.kt:1076:            contentPadding = PaddingValues(horizontal = 8.dp, vertical = 4.dp),
+app/src/main/java/com/sajanrana/mrplayer/ui/MrPlayerRoot.kt:1077:            verticalArrangement = Arrangement.spacedBy(6.dp)
+app/src/main/java/com/sajanrana/mrplayer/ui/MrPlayerRoot.kt:1081:                    androidx.compose.foundation.lazy.LazyRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+app/src/main/java/com/sajanrana/mrplayer/ui/MrPlayerRoot.kt:1098:                        Modifier.fillMaxWidth().padding(top = 56.dp),
+app/src/main/java/com/sajanrana/mrplayer/ui/MrPlayerRoot.kt:1104:                            modifier = Modifier.size(64.dp),
+app/src/main/java/com/sajanrana/mrplayer/ui/MrPlayerRoot.kt:1110:                            modifier = Modifier.padding(top = 14.dp)
+app/src/main/java/com/sajanrana/mrplayer/ui/MrPlayerRoot.kt:1126:                    Column(Modifier.fillMaxWidth().padding(16.dp)) {
+app/src/main/java/com/sajanrana/mrplayer/ui/MrPlayerRoot.kt:1135:                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp),
+app/src/main/java/com/sajanrana/mrplayer/ui/MrPlayerRoot.kt:1136:                            modifier = Modifier.padding(top = 8.dp)) {
+app/src/main/java/com/sajanrana/mrplayer/ui/MrPlayerRoot.kt:1313:                        modifier = Modifier.fillMaxWidth()
+app/src/main/java/com/sajanrana/mrplayer/ui/MrPlayerRoot.kt:1374:    size: androidx.compose.ui.unit.Dp = 44.dp,
+app/src/main/java/com/sajanrana/mrplayer/ui/MrPlayerRoot.kt:1382:            .clip(RoundedCornerShape(corner)).background(
+app/src/main/java/com/sajanrana/mrplayer/ui/MrPlayerRoot.kt:1428:    val corner = theme.cornerRadius.coerceIn(10.dp, 24.dp)
+app/src/main/java/com/sajanrana/mrplayer/ui/MrPlayerRoot.kt:1429:    val naughtyActive = theme.spec.id == "naughty_custom"
+app/src/main/java/com/sajanrana/mrplayer/ui/MrPlayerRoot.kt:1430:    var animKind = if (theme.spec.id == "animation_showcase") {
+app/src/main/java/com/sajanrana/mrplayer/ui/MrPlayerRoot.kt:1451:        minimalRow -> 32.dp
+app/src/main/java/com/sajanrana/mrplayer/ui/MrPlayerRoot.kt:1452:        compactRow -> 40.dp
+app/src/main/java/com/sajanrana/mrplayer/ui/MrPlayerRoot.kt:1453:        else -> 48.dp
+app/src/main/java/com/sajanrana/mrplayer/ui/MrPlayerRoot.kt:1456:        modifier.fillMaxWidth()
+app/src/main/java/com/sajanrana/mrplayer/ui/MrPlayerRoot.kt:1458:            .elementStyle("folder_rows", RoundedCornerShape(16.dp), extraPadding = 4.dp)
+app/src/main/java/com/sajanrana/mrplayer/ui/MrPlayerRoot.kt:1465:            .heightIn(min = if (minimalRow) 52.dp else if (compactRow) 60.dp else 72.dp)
+app/src/main/java/com/sajanrana/mrplayer/ui/MrPlayerRoot.kt:1466:            .padding(horizontal = 16.dp, vertical = if (compactRow || minimalRow) 4.dp else 8.dp),
+app/src/main/java/com/sajanrana/mrplayer/ui/MrPlayerRoot.kt:1474:                modifier = Modifier.size(64.dp).clip(RoundedCornerShape(corner))
+app/src/main/java/com/sajanrana/mrplayer/ui/MrPlayerRoot.kt:1475:                    .elementStyle("folder_icons", RoundedCornerShape(corner))
+app/src/main/java/com/sajanrana/mrplayer/ui/MrPlayerRoot.kt:1479:            val iconTint = if (theme.spec.id == "folder") {
+app/src/main/java/com/sajanrana/mrplayer/ui/MrPlayerRoot.kt:1493:        Spacer(Modifier.width(14.dp))
+app/src/main/java/com/sajanrana/mrplayer/ui/MrPlayerRoot.kt:1494:        Column(Modifier.weight(1f)) {
+app/src/main/java/com/sajanrana/mrplayer/ui/MrPlayerRoot.kt:1498:                maxLines = 2,
+app/src/main/java/com/sajanrana/mrplayer/ui/MrPlayerRoot.kt:1499:                overflow = TextOverflow.Ellipsis,
+app/src/main/java/com/sajanrana/mrplayer/ui/MrPlayerRoot.kt:1501:                    fontSize = if (minimalRow || compactRow) 15.sp else 17.sp
+app/src/main/java/com/sajanrana/mrplayer/ui/MrPlayerRoot.kt:1528:                        fontSize = 13.sp
+app/src/main/java/com/sajanrana/mrplayer/ui/MrPlayerRoot.kt:1530:                    maxLines = if (detailed) 3 else 2,
+app/src/main/java/com/sajanrana/mrplayer/ui/MrPlayerRoot.kt:1531:                    overflow = TextOverflow.Ellipsis,
+app/src/main/java/com/sajanrana/mrplayer/ui/MrPlayerRoot.kt:1539:                size = 18.dp, alpha = 0.5f,
+app/src/main/java/com/sajanrana/mrplayer/ui/MrPlayerRoot.kt:1540:                modifier = Modifier.padding(horizontal = 4.dp)
+app/src/main/java/com/sajanrana/mrplayer/ui/MrPlayerRoot.kt:1545:                size = 18.dp,
+app/src/main/java/com/sajanrana/mrplayer/ui/MrPlayerRoot.kt:1546:                modifier = Modifier.padding(horizontal = 4.dp)
+app/src/main/java/com/sajanrana/mrplayer/ui/MrPlayerRoot.kt:1554:                modifier = Modifier.size(20.dp)
+app/src/main/java/com/sajanrana/mrplayer/ui/MrPlayerRoot.kt:1562:                modifier = Modifier.size(24.dp)
+app/src/main/java/com/sajanrana/mrplayer/ui/MrPlayerRoot.kt:1569:                modifier = Modifier.size(22.dp)
+app/src/main/java/com/sajanrana/mrplayer/ui/MrPlayerRoot.kt:1663:    Column(Modifier.fillMaxSize()) {
+app/src/main/java/com/sajanrana/mrplayer/ui/MrPlayerRoot.kt:1665:            Modifier.fillMaxWidth().padding(start = 14.dp, end = 6.dp, top = 6.dp, bottom = 2.dp),
+app/src/main/java/com/sajanrana/mrplayer/ui/MrPlayerRoot.kt:1671:                maxLines = 1,
+app/src/main/java/com/sajanrana/mrplayer/ui/MrPlayerRoot.kt:1672:                modifier = Modifier.weight(1f).elementStyle("section_titles")
+app/src/main/java/com/sajanrana/mrplayer/ui/MrPlayerRoot.kt:1729:            Modifier.fillMaxWidth().padding(horizontal = 10.dp),
+app/src/main/java/com/sajanrana/mrplayer/ui/MrPlayerRoot.kt:1730:            horizontalArrangement = Arrangement.spacedBy(6.dp),
+app/src/main/java/com/sajanrana/mrplayer/ui/MrPlayerRoot.kt:1740:            ) { Text("Play all", maxLines = 1, softWrap = false) }
+app/src/main/java/com/sajanrana/mrplayer/ui/MrPlayerRoot.kt:1749:            ) { Text("Shuffle", maxLines = 1, softWrap = false) }
+app/src/main/java/com/sajanrana/mrplayer/ui/MrPlayerRoot.kt:1756:            horizontalArrangement = Arrangement.spacedBy(6.dp),
+app/src/main/java/com/sajanrana/mrplayer/ui/MrPlayerRoot.kt:1757:            contentPadding = PaddingValues(horizontal = 10.dp)
+app/src/main/java/com/sajanrana/mrplayer/ui/MrPlayerRoot.kt:1764:                        Text("$name ($count)", maxLines = 1, softWrap = false,
+app/src/main/java/com/sajanrana/mrplayer/ui/MrPlayerRoot.kt:1765:                            overflow = TextOverflow.Ellipsis)
+app/src/main/java/com/sajanrana/mrplayer/ui/MrPlayerRoot.kt:1767:                    modifier = Modifier.elementStyle("chips", RoundedCornerShape(50))
+app/src/main/java/com/sajanrana/mrplayer/ui/MrPlayerRoot.kt:1776:                modifier = Modifier.padding(start = 14.dp, bottom = 4.dp)
+app/src/main/java/com/sajanrana/mrplayer/ui/MrPlayerRoot.kt:1780:            Modifier.fillMaxSize(),
+app/src/main/java/com/sajanrana/mrplayer/ui/MrPlayerRoot.kt:1781:            contentPadding = PaddingValues(horizontal = 10.dp, vertical = 4.dp),
+app/src/main/java/com/sajanrana/mrplayer/ui/MrPlayerRoot.kt:1782:            verticalArrangement = Arrangement.spacedBy(6.dp)
+app/src/main/java/com/sajanrana/mrplayer/ui/MrPlayerRoot.kt:1787:                        Modifier.fillMaxWidth().padding(top = 56.dp),
+app/src/main/java/com/sajanrana/mrplayer/ui/MrPlayerRoot.kt:1793:                            modifier = Modifier.size(64.dp),
+app/src/main/java/com/sajanrana/mrplayer/ui/MrPlayerRoot.kt:1797:                            modifier = Modifier.padding(top = 14.dp))
+app/src/main/java/com/sajanrana/mrplayer/ui/player/PlayerScreen.kt:28:import androidx.compose.foundation.layout.fillMaxSize
+app/src/main/java/com/sajanrana/mrplayer/ui/player/PlayerScreen.kt:29:import androidx.compose.foundation.layout.fillMaxWidth
+app/src/main/java/com/sajanrana/mrplayer/ui/player/PlayerScreen.kt:33:import androidx.compose.ui.zIndex
+app/src/main/java/com/sajanrana/mrplayer/ui/player/PlayerScreen.kt:36:import androidx.compose.foundation.shape.RoundedCornerShape
+app/src/main/java/com/sajanrana/mrplayer/ui/player/PlayerScreen.kt:83:import androidx.compose.ui.unit.dp
+app/src/main/java/com/sajanrana/mrplayer/ui/player/PlayerScreen.kt:84:import androidx.compose.ui.unit.sp
+app/src/main/java/com/sajanrana/mrplayer/ui/player/PlayerScreen.kt:325:    Box(Modifier.fillMaxSize().background(androidx.compose.ui.graphics.Color.Black)) {
+app/src/main/java/com/sajanrana/mrplayer/ui/player/PlayerScreen.kt:333:                modifier = Modifier.fillMaxSize()
+app/src/main/java/com/sajanrana/mrplayer/ui/player/PlayerScreen.kt:453:                .fillMaxSize()
+app/src/main/java/com/sajanrana/mrplayer/ui/player/PlayerScreen.kt:455:                .padding(8.dp)
+app/src/main/java/com/sajanrana/mrplayer/ui/player/PlayerScreen.kt:463:                    fontWeight = FontWeight.Bold, maxLines = 1,
+app/src/main/java/com/sajanrana/mrplayer/ui/player/PlayerScreen.kt:464:                    modifier = Modifier.weight(1f).elementStyle("headings"))
+app/src/main/java/com/sajanrana/mrplayer/ui/player/PlayerScreen.kt:616:            Spacer(Modifier.weight(1f))
+app/src/main/java/com/sajanrana/mrplayer/ui/player/PlayerScreen.kt:619:                Column(Modifier.fillMaxWidth().padding(8.dp)) {
+app/src/main/java/com/sajanrana/mrplayer/ui/player/PlayerScreen.kt:621:                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+app/src/main/java/com/sajanrana/mrplayer/ui/player/PlayerScreen.kt:641:                Column(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 4.dp)) {
+app/src/main/java/com/sajanrana/mrplayer/ui/player/PlayerScreen.kt:655:                    Modifier.fillMaxWidth().padding(horizontal = 24.dp, vertical = 6.dp),
+app/src/main/java/com/sajanrana/mrplayer/ui/player/PlayerScreen.kt:661:                        Modifier.fillMaxWidth().height(6.dp)
+app/src/main/java/com/sajanrana/mrplayer/ui/player/PlayerScreen.kt:663:                                RoundedCornerShape(3.dp))
+app/src/main/java/com/sajanrana/mrplayer/ui/player/PlayerScreen.kt:666:                            Modifier.fillMaxWidth(value.coerceIn(0f, 1f)).height(6.dp)
+app/src/main/java/com/sajanrana/mrplayer/ui/player/PlayerScreen.kt:667:                                .background(LocalResolvedTheme.current.accent, RoundedCornerShape(3.dp))
+app/src/main/java/com/sajanrana/mrplayer/ui/player/PlayerScreen.kt:672:            Column(Modifier.fillMaxWidth().padding(8.dp)) {
+app/src/main/java/com/sajanrana/mrplayer/ui/player/PlayerScreen.kt:684:                        modifier = Modifier.padding(bottom = 4.dp)
+app/src/main/java/com/sajanrana/mrplayer/ui/player/PlayerScreen.kt:710:                        .fillMaxWidth()
+app/src/main/java/com/sajanrana/mrplayer/ui/player/PlayerScreen.kt:711:                        .height(32.dp)
+app/src/main/java/com/sajanrana/mrplayer/ui/player/PlayerScreen.kt:714:                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+app/src/main/java/com/sajanrana/mrplayer/ui/player/PlayerScreen.kt:728:                    modifier = Modifier.fillMaxWidth()
+app/src/main/java/com/sajanrana/mrplayer/ui/player/PlayerScreen.kt:732:                            tint = androidx.compose.ui.graphics.Color.White, modifier = Modifier.size(36.dp))
+app/src/main/java/com/sajanrana/mrplayer/ui/player/PlayerScreen.kt:743:                            modifier = Modifier.size(44.dp)
+app/src/main/java/com/sajanrana/mrplayer/ui/player/PlayerScreen.kt:748:                            tint = androidx.compose.ui.graphics.Color.White, modifier = Modifier.size(36.dp))
+app/src/main/java/com/sajanrana/mrplayer/ui/player/PlayerScreen.kt:752:                            tint = androidx.compose.ui.graphics.Color.White, modifier = Modifier.size(32.dp))
+app/src/main/java/com/sajanrana/mrplayer/ui/player/PlayerScreen.kt:757:                    LazyRow(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+app/src/main/java/com/sajanrana/mrplayer/ui/player/PlayerScreen.kt:788:                    .zIndex(10f)
+app/src/main/java/com/sajanrana/mrplayer/ui/player/PlayerScreen.kt:789:                    .background(androidx.compose.ui.graphics.Color(0xDD000000), RoundedCornerShape(12.dp))
+app/src/main/java/com/sajanrana/mrplayer/ui/player/PlayerScreen.kt:790:                    .padding(horizontal = 20.dp, vertical = 12.dp)
+app/src/main/java/com/sajanrana/mrplayer/ui/player/PlayerScreen.kt:850:                        Row(horizontalArrangement = Arrangement.spacedBy(2.dp)) {
+app/src/main/java/com/sajanrana/mrplayer/ui/player/PlayerScreen.kt:862:                                }) { Text(name, maxLines = 1, softWrap = false) }
+app/src/main/java/com/sajanrana/mrplayer/ui/player/PlayerScreen.kt:901:                    .fillMaxSize()
+app/src/main/java/com/sajanrana/mrplayer/ui/player/PlayerScreen.kt:1000:        val track = 2.dp.toPx()
+app/src/main/java/com/sajanrana/mrplayer/ui/player/PlayerScreen.kt:1001:        val thumbR = 5.5.dp.toPx()
+app/src/main/java/com/sajanrana/mrplayer/ui/player/PlayerScreen.kt:1022:                radius = thumbR + i * 4.dp.toPx(),
+app/src/main/java/com/sajanrana/mrplayer/ui/player/PlayerScreen.kt:1031:            drawLiquidThumb(liquidThumbImage, x, cy, 30.dp.toPx())
+app/src/main/java/com/sajanrana/mrplayer/ui/player/PlayerScreen.kt:1036:            val tw = 20.dp.toPx()
+app/src/main/java/com/sajanrana/mrplayer/ui/player/PlayerScreen.kt:1037:            val th = 28.dp.toPx()
+app/src/main/java/com/sajanrana/mrplayer/ui/player/PlaybackEngineLab.kt:11:import androidx.compose.foundation.layout.fillMaxSize
+app/src/main/java/com/sajanrana/mrplayer/ui/player/PlaybackEngineLab.kt:12:import androidx.compose.foundation.layout.fillMaxWidth
+app/src/main/java/com/sajanrana/mrplayer/ui/player/PlaybackEngineLab.kt:35:import androidx.compose.ui.unit.dp
+app/src/main/java/com/sajanrana/mrplayer/ui/player/PlaybackEngineLab.kt:147:    Column(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background).padding(12.dp)) {
+app/src/main/java/com/sajanrana/mrplayer/ui/player/PlaybackEngineLab.kt:153:            Modifier.fillMaxWidth().height(260.dp)
+app/src/main/java/com/sajanrana/mrplayer/ui/player/PlaybackEngineLab.kt:168:                modifier = Modifier.fillMaxSize()
+app/src/main/java/com/sajanrana/mrplayer/ui/player/PlaybackEngineLab.kt:171:        Row(Modifier.fillMaxWidth().padding(top = 8.dp)) {
+app/src/main/java/com/sajanrana/mrplayer/ui/player/PlaybackEngineLab.kt:173:            Button(onClick = { picker.launch("audio/*") }, Modifier.padding(start = 8.dp)) { Text("Select audio") }
+app/src/main/java/com/sajanrana/mrplayer/ui/player/PlaybackEngineLab.kt:175:                Modifier.padding(start = 8.dp)) { Text(if (isPlaying) "Pause" else "Play") }
+app/src/main/java/com/sajanrana/mrplayer/ui/player/PlaybackEngineLab.kt:176:            Button(onClick = { player.stop(); player.prepare() }, Modifier.padding(start = 8.dp)) { Text("Stop") }
+app/src/main/java/com/sajanrana/mrplayer/ui/player/PlaybackEngineLab.kt:179:        Text("URI=${currentUri ?: "none"}", maxLines = 1)
+app/src/main/java/com/sajanrana/mrplayer/ui/player/PlaybackEngineLab.kt:193:                valueRange = 0.25f..4f, modifier = Modifier.weight(1f))
+app/src/main/java/com/sajanrana/mrplayer/ui/player/PlaybackEngineLab.kt:196:        LazyColumn(Modifier.weight(1f).fillMaxWidth()) {
+app/src/main/java/com/sajanrana/mrplayer/ui/screens/AdminScreens.kt:15:import androidx.compose.foundation.layout.fillMaxSize
+app/src/main/java/com/sajanrana/mrplayer/ui/screens/AdminScreens.kt:16:import androidx.compose.foundation.layout.fillMaxWidth
+app/src/main/java/com/sajanrana/mrplayer/ui/screens/AdminScreens.kt:23:import androidx.compose.foundation.shape.RoundedCornerShape
+app/src/main/java/com/sajanrana/mrplayer/ui/screens/AdminScreens.kt:45:import androidx.compose.ui.unit.dp
+app/src/main/java/com/sajanrana/mrplayer/ui/screens/AdminScreens.kt:103:        Modifier.fillMaxSize().padding(24.dp),
+app/src/main/java/com/sajanrana/mrplayer/ui/screens/AdminScreens.kt:104:        verticalArrangement = Arrangement.spacedBy(12.dp)
+app/src/main/java/com/sajanrana/mrplayer/ui/screens/AdminScreens.kt:117:                modifier = Modifier.fillMaxWidth().elementStyle("search_bar", RoundedCornerShape(12.dp))
+app/src/main/java/com/sajanrana/mrplayer/ui/screens/AdminScreens.kt:124:                modifier = Modifier.fillMaxWidth().elementStyle("search_bar", RoundedCornerShape(12.dp))
+app/src/main/java/com/sajanrana/mrplayer/ui/screens/AdminScreens.kt:174:                    modifier = Modifier.fillMaxWidth()
+app/src/main/java/com/sajanrana/mrplayer/ui/screens/AdminScreens.kt:181:                    singleLine = true, modifier = Modifier.fillMaxWidth()
+app/src/main/java/com/sajanrana/mrplayer/ui/screens/AdminScreens.kt:188:                    singleLine = true, modifier = Modifier.fillMaxWidth()
+app/src/main/java/com/sajanrana/mrplayer/ui/screens/AdminScreens.kt:264:        Modifier.fillMaxSize(),
+app/src/main/java/com/sajanrana/mrplayer/ui/screens/AdminScreens.kt:265:        verticalArrangement = Arrangement.spacedBy(8.dp),
+app/src/main/java/com/sajanrana/mrplayer/ui/screens/AdminScreens.kt:266:        contentPadding = androidx.compose.foundation.layout.PaddingValues(16.dp)
+app/src/main/java/com/sajanrana/mrplayer/ui/screens/AdminScreens.kt:277:                Text("Hidden folders globally", Modifier.weight(1f).elementStyle("body_text"))
+app/src/main/java/com/sajanrana/mrplayer/ui/screens/AdminScreens.kt:283:                Text("Dynamic ambiance", Modifier.weight(1f).elementStyle("body_text"))
+app/src/main/java/com/sajanrana/mrplayer/ui/screens/AdminScreens.kt:289:                Text("Reduce motion", Modifier.weight(1f).elementStyle("body_text"))
+app/src/main/java/com/sajanrana/mrplayer/ui/screens/AdminScreens.kt:399:                            Text("Animated page background", Modifier.weight(1f).elementStyle("body_text"))
+app/src/main/java/com/sajanrana/mrplayer/ui/screens/AdminScreens.kt:431:                            Text("Animated page background", Modifier.weight(1f).elementStyle("body_text"))
+app/src/main/java/com/sajanrana/mrplayer/ui/screens/AdminScreens.kt:468:                            Text("Animated page background", Modifier.weight(1f).elementStyle("body_text"))
+app/src/main/java/com/sajanrana/mrplayer/ui/screens/AdminScreens.kt:505:                            Text("Pulse glow with the music", Modifier.weight(1f).elementStyle("body_text"))
+app/src/main/java/com/sajanrana/mrplayer/ui/screens/AdminScreens.kt:523:                    Text("Page backgrounds (different image per page)", Modifier.weight(1f).elementStyle("body_text"))
+app/src/main/java/com/sajanrana/mrplayer/ui/screens/AdminScreens.kt:529:                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+app/src/main/java/com/sajanrana/mrplayer/ui/screens/AdminScreens.kt:551:                    LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+app/src/main/java/com/sajanrana/mrplayer/ui/screens/AdminScreens.kt:562:                                        .size(72.dp)
+app/src/main/java/com/sajanrana/mrplayer/ui/screens/AdminScreens.kt:563:                                        .clip(RoundedCornerShape(10.dp))
+app/src/main/java/com/sajanrana/mrplayer/ui/screens/AdminScreens.kt:564:                                        .elementStyle("thumbnails", RoundedCornerShape(10.dp))
+app/src/main/java/com/sajanrana/mrplayer/ui/screens/AdminScreens.kt:589:                    Modifier.fillMaxWidth().padding(vertical = 2.dp),
+app/src/main/java/com/sajanrana/mrplayer/ui/screens/AdminScreens.kt:592:                    Text(folder.name, Modifier.weight(1f), maxLines = 1, style = MaterialTheme.typography.bodyMedium)
+app/src/main/java/com/sajanrana/mrplayer/ui/screens/AdminScreens.kt:637:                Text("Neon accent enabled", Modifier.weight(1f))
+app/src/main/java/com/sajanrana/mrplayer/ui/screens/AdminScreens.kt:643:                Text("Glass effect enabled", Modifier.weight(1f))
+app/src/main/java/com/sajanrana/mrplayer/ui/screens/AdminScreens.kt:649:                Text("Folder flicker / animated icons", Modifier.weight(1f))
+app/src/main/java/com/sajanrana/mrplayer/ui/screens/AdminScreens.kt:658:                Text("Feature: $selected", Modifier.weight(1f))
+app/src/main/java/com/sajanrana/mrplayer/ui/screens/AdminScreens.kt:673:            Row(Modifier.fillMaxWidth().padding(4.dp), verticalAlignment = Alignment.CenterVertically) {
+app/src/main/java/com/sajanrana/mrplayer/ui/screens/AdminScreens.kt:674:                Text(slot, Modifier.weight(1f))
+app/src/main/java/com/sajanrana/mrplayer/ui/screens/AdminScreens.kt:696:            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+app/src/main/java/com/sajanrana/mrplayer/ui/screens/AdminScreens.kt:713:                modifier = Modifier.fillMaxWidth()
+app/src/main/java/com/sajanrana/mrplayer/ui/screens/AdminScreens.kt:715:            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+app/src/main/java/com/sajanrana/mrplayer/ui/screens/AdminScreens.kt:736:                modifier = Modifier.fillMaxWidth()
+app/src/main/java/com/sajanrana/mrplayer/ui/screens/AdminScreens.kt:741:                modifier = Modifier.fillMaxWidth()
+app/src/main/java/com/sajanrana/mrplayer/ui/screens/AdminScreens.kt:746:                modifier = Modifier.fillMaxWidth()
+app/src/main/java/com/sajanrana/mrplayer/ui/screens/AdminScreens.kt:787:    Column(Modifier.fillMaxWidth().padding(vertical = 4.dp)) {
+app/src/main/java/com/sajanrana/mrplayer/ui/screens/AdminScreens.kt:790:            horizontalArrangement = Arrangement.spacedBy(6.dp),
+app/src/main/java/com/sajanrana/mrplayer/ui/screens/AdminScreens.kt:791:            modifier = Modifier.padding(top = 4.dp)
+app/src/main/java/com/sajanrana/mrplayer/ui/screens/AdminScreens.kt:798:                ) { Text(opt, maxLines = 1, softWrap = false,
+app/src/main/java/com/sajanrana/mrplayer/ui/screens/AdminScreens.kt:799:                    overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis) }
+app/src/main/java/com/sajanrana/mrplayer/ui/screens/AdminScreens.kt:812:    Column(Modifier.fillMaxWidth().padding(vertical = 2.dp)) {
+app/src/main/java/com/sajanrana/mrplayer/ui/screens/AdminScreens.kt:831:            .fillMaxWidth()
+app/src/main/java/com/sajanrana/mrplayer/ui/screens/AdminScreens.kt:832:            .padding(vertical = 4.dp)
+app/src/main/java/com/sajanrana/mrplayer/ui/screens/AdminScreens.kt:833:            .elementStyle("settings_rows", RoundedCornerShape(10.dp), extraPadding = 4.dp)
+app/src/main/java/com/sajanrana/mrplayer/ui/screens/AdminScreens.kt:836:            Text(label, Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium)
+app/src/main/java/com/sajanrana/mrplayer/ui/screens/AdminScreens.kt:848:                modifier = Modifier.fillMaxWidth()
+app/src/main/java/com/sajanrana/mrplayer/ui/screens/AdminScreens.kt:850:            Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
+app/src/main/java/com/sajanrana/mrplayer/ui/screens/AdminScreens.kt:857:                            .size(26.dp)
+app/src/main/java/com/sajanrana/mrplayer/ui/screens/AdminScreens.kt:858:                            .clip(RoundedCornerShape(6.dp))
+app/src/main/java/com/sajanrana/mrplayer/ui/screens/AdminScreens.kt:861:                                width = if (selected) 3.dp else 1.dp,
+app/src/main/java/com/sajanrana/mrplayer/ui/screens/AdminScreens.kt:863:                                shape = RoundedCornerShape(6.dp)
+app/src/main/java/com/sajanrana/mrplayer/ui/screens/AdminScreens.kt:881:    Column(Modifier.fillMaxWidth().padding(vertical = 6.dp)) {
+app/src/main/java/com/sajanrana/mrplayer/ui/screens/AdminScreens.kt:884:        Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+app/src/main/java/com/sajanrana/mrplayer/ui/screens/SettingsScreen.kt:10:import androidx.compose.foundation.layout.fillMaxSize
+app/src/main/java/com/sajanrana/mrplayer/ui/screens/SettingsScreen.kt:11:import androidx.compose.foundation.layout.fillMaxWidth
+app/src/main/java/com/sajanrana/mrplayer/ui/screens/SettingsScreen.kt:16:import androidx.compose.foundation.shape.RoundedCornerShape
+app/src/main/java/com/sajanrana/mrplayer/ui/screens/SettingsScreen.kt:37:import androidx.compose.ui.unit.dp
+app/src/main/java/com/sajanrana/mrplayer/ui/screens/SettingsScreen.kt:64:        Modifier.fillMaxSize(),
+app/src/main/java/com/sajanrana/mrplayer/ui/screens/SettingsScreen.kt:65:        contentPadding = androidx.compose.foundation.layout.PaddingValues(20.dp),
+app/src/main/java/com/sajanrana/mrplayer/ui/screens/SettingsScreen.kt:66:        verticalArrangement = Arrangement.spacedBy(12.dp)
+app/src/main/java/com/sajanrana/mrplayer/ui/screens/SettingsScreen.kt:89:            Column(Modifier.fillMaxWidth()
+app/src/main/java/com/sajanrana/mrplayer/ui/screens/SettingsScreen.kt:93:                            Modifier.liquidCardSurface(RoundedCornerShape(20.dp))
+app/src/main/java/com/sajanrana/mrplayer/ui/screens/SettingsScreen.kt:95:                            Modifier.frostyCardSurface(RoundedCornerShape(20.dp))
+app/src/main/java/com/sajanrana/mrplayer/ui/screens/SettingsScreen.kt:99:                .padding(16.dp)) {
+app/src/main/java/com/sajanrana/mrplayer/ui/screens/SettingsScreen.kt:110:            Column(Modifier.fillMaxWidth()
+app/src/main/java/com/sajanrana/mrplayer/ui/screens/SettingsScreen.kt:114:                            Modifier.liquidCardSurface(RoundedCornerShape(20.dp))
+app/src/main/java/com/sajanrana/mrplayer/ui/screens/SettingsScreen.kt:116:                            Modifier.frostyCardSurface(RoundedCornerShape(20.dp))
+app/src/main/java/com/sajanrana/mrplayer/ui/screens/SettingsScreen.kt:120:                .padding(horizontal = 16.dp)) {
+app/src/main/java/com/sajanrana/mrplayer/ui/screens/SettingsScreen.kt:124:                androidx.compose.foundation.lazy.LazyRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+app/src/main/java/com/sajanrana/mrplayer/ui/screens/SettingsScreen.kt:134:                    modifier = Modifier.padding(top = 2.dp))
+app/src/main/java/com/sajanrana/mrplayer/ui/screens/SettingsScreen.kt:136:                    modifier = Modifier.padding(top = 8.dp))
+app/src/main/java/com/sajanrana/mrplayer/ui/screens/SettingsScreen.kt:137:                androidx.compose.foundation.lazy.LazyRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+app/src/main/java/com/sajanrana/mrplayer/ui/screens/SettingsScreen.kt:167:                modifier = Modifier.fillMaxWidth().padding(top = 4.dp).elementStyle("buttons")
+app/src/main/java/com/sajanrana/mrplayer/ui/screens/SettingsScreen.kt:173:            Column(Modifier.fillMaxWidth().padding(16.dp)) {
+app/src/main/java/com/sajanrana/mrplayer/ui/screens/SettingsScreen.kt:177:                        modifier = Modifier.fillMaxWidth().padding(top = 6.dp).elementStyle("buttons")) {
+app/src/main/java/com/sajanrana/mrplayer/ui/screens/SettingsScreen.kt:183:                        modifier = Modifier.fillMaxWidth().padding(top = 6.dp).elementStyle("buttons")) {
+app/src/main/java/com/sajanrana/mrplayer/ui/screens/SettingsScreen.kt:197:                    maxLines = 1, softWrap = false,
+app/src/main/java/com/sajanrana/mrplayer/ui/screens/SettingsScreen.kt:198:                    overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
+app/src/main/java/com/sajanrana/mrplayer/ui/screens/SettingsScreen.kt:242:            Column(Modifier.fillMaxWidth().padding(16.dp)) {
+app/src/main/java/com/sajanrana/mrplayer/ui/screens/SettingsScreen.kt:245:                    modifier = Modifier.padding(top = 8.dp))
+app/src/main/java/com/sajanrana/mrplayer/ui/screens/SettingsScreen.kt:252:                    modifier = Modifier.padding(top = 8.dp))
+app/src/main/java/com/sajanrana/mrplayer/ui/screens/SettingsScreen.kt:259:                    modifier = Modifier.padding(top = 8.dp))
+app/src/main/java/com/sajanrana/mrplayer/ui/screens/SettingsScreen.kt:276:                    modifier = Modifier.padding(top = 8.dp))
+app/src/main/java/com/sajanrana/mrplayer/ui/screens/SettingsScreen.kt:295:                    modifier = Modifier.padding(top = 8.dp))
+app/src/main/java/com/sajanrana/mrplayer/ui/screens/SettingsScreen.kt:332:            Column(Modifier.fillMaxWidth().padding(12.dp)) {
+app/src/main/java/com/sajanrana/mrplayer/ui/screens/SettingsScreen.kt:338:                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+app/src/main/java/com/sajanrana/mrplayer/ui/screens/SettingsScreen.kt:345:                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+app/src/main/java/com/sajanrana/mrplayer/ui/screens/SettingsScreen.kt:357:            Column(Modifier.fillMaxWidth().padding(12.dp)) {
+app/src/main/java/com/sajanrana/mrplayer/ui/screens/SettingsScreen.kt:368:                    modifier = Modifier.padding(top = 6.dp).elementStyle("buttons")
+app/src/main/java/com/sajanrana/mrplayer/ui/screens/SettingsScreen.kt:372:                    modifier = Modifier.padding(top = 6.dp).elementStyle("buttons")
+app/src/main/java/com/sajanrana/mrplayer/ui/screens/SettingsScreen.kt:404:            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+app/src/main/java/com/sajanrana/mrplayer/ui/screens/SettingsScreen.kt:411:            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+app/src/main/java/com/sajanrana/mrplayer/ui/screens/SettingsScreen.kt:418:                    modifier = Modifier.padding(top = 4.dp).elementStyle("buttons")
+app/src/main/java/com/sajanrana/mrplayer/ui/screens/SettingsScreen.kt:428:            Column(Modifier.fillMaxWidth().padding(12.dp)) {
+app/src/main/java/com/sajanrana/mrplayer/ui/screens/SettingsScreen.kt:439:                    modifier = Modifier.padding(top = 6.dp))
+app/src/main/java/com/sajanrana/mrplayer/ui/screens/SettingsScreen.kt:440:                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+app/src/main/java/com/sajanrana/mrplayer/ui/screens/SettingsScreen.kt:465:            Column(Modifier.fillMaxWidth().padding(16.dp)) {
+app/src/main/java/com/sajanrana/mrplayer/ui/screens/SettingsScreen.kt:497:        Modifier.fillMaxWidth()
+app/src/main/java/com/sajanrana/mrplayer/ui/screens/SettingsScreen.kt:499:            .padding(horizontal = 12.dp, vertical = 10.dp)
+app/src/main/java/com/sajanrana/mrplayer/ui/screens/SettingsScreen.kt:500:            .elementStyle("settings_rows", RoundedCornerShape(12.dp), extraPadding = 3.dp),
+app/src/main/java/com/sajanrana/mrplayer/ui/screens/SettingsScreen.kt:503:        androidx.compose.foundation.layout.Row(horizontalArrangement = Arrangement.spacedBy(3.dp)) {
+app/src/main/java/com/sajanrana/mrplayer/ui/screens/SettingsScreen.kt:506:                    Modifier.size(14.dp)
+app/src/main/java/com/sajanrana/mrplayer/ui/screens/SettingsScreen.kt:507:                        .clip(RoundedCornerShape(4.dp))
+app/src/main/java/com/sajanrana/mrplayer/ui/screens/SettingsScreen.kt:514:            Modifier.weight(1f).padding(start = 10.dp),
+app/src/main/java/com/sajanrana/mrplayer/ui/screens/SettingsScreen.kt:515:            maxLines = 1,
+app/src/main/java/com/sajanrana/mrplayer/ui/screens/SettingsScreen.kt:517:            overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis
+app/src/main/java/com/sajanrana/mrplayer/ui/screens/SettingsScreen.kt:524:                modifier = Modifier.size(18.dp)
+app/src/main/java/com/sajanrana/mrplayer/ui/screens/SettingsScreen.kt:536:    Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp)) {
+app/src/main/java/com/sajanrana/mrplayer/ui/screens/SettingsScreen.kt:553:                    horizontalArrangement = Arrangement.spacedBy(6.dp)
+app/src/main/java/com/sajanrana/mrplayer/ui/screens/SettingsScreen.kt:564:                                Text(label, maxLines = 1, softWrap = false,
+app/src/main/java/com/sajanrana/mrplayer/ui/screens/SettingsScreen.kt:565:                                    overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
+app/src/main/java/com/sajanrana/mrplayer/ui/screens/SettingsScreen.kt:567:                            modifier = Modifier.elementStyle("chips", RoundedCornerShape(50))
+app/src/main/java/com/sajanrana/mrplayer/ui/screens/SettingsScreen.kt:579:        Modifier.fillMaxWidth().padding(vertical = 4.dp)
+app/src/main/java/com/sajanrana/mrplayer/ui/screens/SettingsScreen.kt:580:            .elementStyle("settings_rows", RoundedCornerShape(10.dp), extraPadding = 3.dp)
+app/src/main/java/com/sajanrana/mrplayer/ui/screens/SettingsScreen.kt:594:        Modifier.fillMaxWidth().padding(vertical = 4.dp)
+app/src/main/java/com/sajanrana/mrplayer/ui/screens/SettingsScreen.kt:595:            .elementStyle("settings_rows", RoundedCornerShape(10.dp), extraPadding = 3.dp),
+app/src/main/java/com/sajanrana/mrplayer/ui/screens/SettingsScreen.kt:598:        Text(label, Modifier.weight(1f).elementStyle("body_text"))
+app/src/main/java/com/sajanrana/mrplayer/ui/screens/SettingsScreen.kt:622:        horizontalArrangement = Arrangement.spacedBy(6.dp),
+app/src/main/java/com/sajanrana/mrplayer/ui/screens/SettingsScreen.kt:623:        modifier = Modifier.padding(vertical = 4.dp)
+app/src/main/java/com/sajanrana/mrplayer/ui/screens/SettingsScreen.kt:629:                label = { Text(labels[opt] ?: opt.lowercase().replaceFirstChar { c -> c.uppercase() }, maxLines = 1, softWrap = false, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis) },
+app/src/main/java/com/sajanrana/mrplayer/ui/screens/SettingsScreen.kt:630:                modifier = Modifier.elementStyle("chips", RoundedCornerShape(44))
+app/src/main/java/com/sajanrana/mrplayer/ui/screens/SettingsScreen.kt:643:        horizontalArrangement = Arrangement.spacedBy(6.dp),
+app/src/main/java/com/sajanrana/mrplayer/ui/screens/SettingsScreen.kt:644:        modifier = Modifier.padding(vertical = 4.dp)
+app/src/main/java/com/sajanrana/mrplayer/ui/screens/SettingsScreen.kt:650:                label = { Text(label, maxLines = 1, softWrap = false, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis) },
+app/src/main/java/com/sajanrana/mrplayer/ui/screens/SettingsScreen.kt:651:                modifier = Modifier.elementStyle("chips", RoundedCornerShape(44))
+app/src/main/java/com/sajanrana/mrplayer/ui/screens/StudyScreen.kt:8:import androidx.compose.foundation.layout.fillMaxSize
+app/src/main/java/com/sajanrana/mrplayer/ui/screens/StudyScreen.kt:9:import androidx.compose.foundation.layout.fillMaxWidth
+app/src/main/java/com/sajanrana/mrplayer/ui/screens/StudyScreen.kt:28:import androidx.compose.ui.unit.dp
+app/src/main/java/com/sajanrana/mrplayer/ui/screens/StudyScreen.kt:59:        Column(Modifier.fillMaxSize().padding(24.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+app/src/main/java/com/sajanrana/mrplayer/ui/screens/StudyScreen.kt:94:        Modifier.fillMaxSize(),
+app/src/main/java/com/sajanrana/mrplayer/ui/screens/StudyScreen.kt:95:        contentPadding = PaddingValues(16.dp),
+app/src/main/java/com/sajanrana/mrplayer/ui/screens/StudyScreen.kt:96:        verticalArrangement = Arrangement.spacedBy(6.dp)
+app/src/main/java/com/sajanrana/mrplayer/ui/screens/StudyScreen.kt:105:                    modifier = Modifier.padding(8.dp)
+app/src/main/java/com/sajanrana/mrplayer/ui/screens/StudyScreen.kt:111:                Modifier.fillMaxWidth()
+app/src/main/java/com/sajanrana/mrplayer/ui/screens/StudyScreen.kt:113:                    .padding(horizontal = 12.dp, vertical = 8.dp)
+app/src/main/java/com/sajanrana/mrplayer/ui/screens/StudyScreen.kt:114:                    .elementStyle("folder_rows", androidx.compose.foundation.shape.RoundedCornerShape(12.dp), extraPadding = 4.dp),
+app/src/main/java/com/sajanrana/mrplayer/ui/screens/StudyScreen.kt:118:                    size = 48.dp,
+app/src/main/java/com/sajanrana/mrplayer/ui/screens/StudyScreen.kt:121:                Column(Modifier.padding(start = 12.dp)) {
+app/src/main/java/com/sajanrana/mrplayer/ui/screens/StudyScreen.kt:122:                    Text(folder.name, style = MaterialTheme.typography.bodyLarge, maxLines = 1,
+app/src/main/java/com/sajanrana/mrplayer/ui/screens/StudyScreen.kt:130:            modifier = Modifier.padding(top = 10.dp).elementStyle("section_titles")) }
+app/src/main/java/com/sajanrana/mrplayer/ui/screens/StudyScreen.kt:136:                    modifier = Modifier.padding(8.dp)
+app/src/main/java/com/sajanrana/mrplayer/ui/screens/FolderDetailScreen.kt:13:import androidx.compose.foundation.layout.fillMaxSize
+app/src/main/java/com/sajanrana/mrplayer/ui/screens/FolderDetailScreen.kt:14:import androidx.compose.foundation.layout.fillMaxWidth
+app/src/main/java/com/sajanrana/mrplayer/ui/screens/FolderDetailScreen.kt:38:import androidx.compose.ui.unit.dp
+app/src/main/java/com/sajanrana/mrplayer/ui/screens/FolderDetailScreen.kt:78:        .trim('/').split('/').filter { it.isNotEmpty() }
+app/src/main/java/com/sajanrana/mrplayer/ui/screens/FolderDetailScreen.kt:99:    Column(Modifier.fillMaxSize()) {
+app/src/main/java/com/sajanrana/mrplayer/ui/screens/FolderDetailScreen.kt:101:            Modifier.fillMaxWidth().padding(start = 4.dp, end = 6.dp, top = 6.dp, bottom = 2.dp),
+app/src/main/java/com/sajanrana/mrplayer/ui/screens/FolderDetailScreen.kt:107:            Column(Modifier.weight(1f)) {
+app/src/main/java/com/sajanrana/mrplayer/ui/screens/FolderDetailScreen.kt:109:                    Modifier.fillMaxWidth()
+app/src/main/java/com/sajanrana/mrplayer/ui/screens/FolderDetailScreen.kt:119:                            modifier = Modifier.padding(horizontal = 3.dp)
+app/src/main/java/com/sajanrana/mrplayer/ui/screens/FolderDetailScreen.kt:205:                Modifier.fillMaxWidth().padding(top = 56.dp),
+app/src/main/java/com/sajanrana/mrplayer/ui/screens/FolderDetailScreen.kt:216:                    modifier = Modifier.padding(top = 12.dp).elementStyle("buttons")
+app/src/main/java/com/sajanrana/mrplayer/ui/screens/FolderDetailScreen.kt:221:                Modifier.fillMaxSize(),
+app/src/main/java/com/sajanrana/mrplayer/ui/screens/FolderDetailScreen.kt:222:                contentPadding = PaddingValues(horizontal = 10.dp, vertical = 4.dp),
+app/src/main/java/com/sajanrana/mrplayer/ui/screens/FolderDetailScreen.kt:223:                verticalArrangement = Arrangement.spacedBy(6.dp)
+app/src/main/java/com/sajanrana/mrplayer/ui/screens/FolderDetailScreen.kt:422:        maxLines = 1,
+app/src/main/java/com/sajanrana/mrplayer/ui/screens/FolderDetailScreen.kt:424:        overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
+app/src/main/java/com/sajanrana/mrplayer/ui/screens/FolderDetailScreen.kt:429:            .padding(horizontal = 2.dp, vertical = 2.dp)
+app/src/main/java/com/sajanrana/mrplayer/ui/screens/PlaylistsScreen.kt:13:import androidx.compose.foundation.layout.fillMaxSize
+app/src/main/java/com/sajanrana/mrplayer/ui/screens/PlaylistsScreen.kt:14:import androidx.compose.foundation.layout.fillMaxWidth
+app/src/main/java/com/sajanrana/mrplayer/ui/screens/PlaylistsScreen.kt:38:import androidx.compose.ui.unit.dp
+app/src/main/java/com/sajanrana/mrplayer/ui/screens/PlaylistsScreen.kt:63:    Column(Modifier.fillMaxSize()) {
+app/src/main/java/com/sajanrana/mrplayer/ui/screens/PlaylistsScreen.kt:65:            Modifier.fillMaxWidth().padding(start = 4.dp, end = 6.dp, top = 6.dp, bottom = 2.dp),
+app/src/main/java/com/sajanrana/mrplayer/ui/screens/PlaylistsScreen.kt:74:                maxLines = 1,
+app/src/main/java/com/sajanrana/mrplayer/ui/screens/PlaylistsScreen.kt:75:                modifier = Modifier.weight(1f).elementStyle("section_titles")
+app/src/main/java/com/sajanrana/mrplayer/ui/screens/PlaylistsScreen.kt:84:            Modifier.fillMaxSize(),
+app/src/main/java/com/sajanrana/mrplayer/ui/screens/PlaylistsScreen.kt:85:            contentPadding = PaddingValues(horizontal = 10.dp, vertical = 4.dp),
+app/src/main/java/com/sajanrana/mrplayer/ui/screens/PlaylistsScreen.kt:86:            verticalArrangement = Arrangement.spacedBy(6.dp)
+app/src/main/java/com/sajanrana/mrplayer/ui/screens/PlaylistsScreen.kt:91:                        Modifier.fillMaxWidth().padding(top = 24.dp),
+app/src/main/java/com/sajanrana/mrplayer/ui/screens/PlaylistsScreen.kt:99:                            modifier = Modifier.padding(top = 6.dp)
+app/src/main/java/com/sajanrana/mrplayer/ui/screens/PlaylistsScreen.kt:114:                    Modifier.fillMaxWidth()
+app/src/main/java/com/sajanrana/mrplayer/ui/screens/PlaylistsScreen.kt:115:                        .elementStyle("list_rows", androidx.compose.foundation.shape.RoundedCornerShape(12.dp), extraPadding = 3.dp)
+app/src/main/java/com/sajanrana/mrplayer/ui/screens/PlaylistsScreen.kt:118:                        Modifier.fillMaxWidth()
+app/src/main/java/com/sajanrana/mrplayer/ui/screens/PlaylistsScreen.kt:120:                            .padding(horizontal = 12.dp, vertical = 10.dp),
+app/src/main/java/com/sajanrana/mrplayer/ui/screens/PlaylistsScreen.kt:123:                        Column(Modifier.weight(1f)) {
+app/src/main/java/com/sajanrana/mrplayer/ui/screens/PlaylistsScreen.kt:127:                                maxLines = 1,
+app/src/main/java/com/sajanrana/mrplayer/ui/screens/PlaylistsScreen.kt:165:                                modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp)
+app/src/main/java/com/sajanrana/mrplayer/ui/screens/PlaylistsScreen.kt:170:                                    Modifier.fillMaxWidth().padding(start = 8.dp, end = 4.dp),
+app/src/main/java/com/sajanrana/mrplayer/ui/screens/PlaylistsScreen.kt:175:                                        modifier = Modifier.weight(1f),
+app/src/main/java/com/sajanrana/mrplayer/ui/screens/PlaylistsScreen.kt:202:                    modifier = Modifier.padding(top = 14.dp, bottom = 2.dp).elementStyle("section_titles"))
+app/src/main/java/com/sajanrana/mrplayer/ui/screens/PlaylistsScreen.kt:209:                        modifier = Modifier.padding(8.dp)
+app/src/main/java/com/sajanrana/mrplayer/ui/screens/PlaylistsScreen.kt:218:                    Modifier.fillMaxWidth()
+app/src/main/java/com/sajanrana/mrplayer/ui/screens/PlaylistsScreen.kt:226:                        .padding(horizontal = 10.dp, vertical = 6.dp)
+app/src/main/java/com/sajanrana/mrplayer/ui/screens/PlaylistsScreen.kt:227:                        .elementStyle("list_rows", androidx.compose.foundation.shape.RoundedCornerShape(12.dp), extraPadding = 3.dp),
+app/src/main/java/com/sajanrana/mrplayer/ui/screens/PlaylistsScreen.kt:230:                    Column(Modifier.weight(1f)) {
+app/src/main/java/com/sajanrana/mrplayer/ui/screens/PlaylistsScreen.kt:231:                        Text(bookmark.mediaTitle, style = MaterialTheme.typography.bodyMedium, maxLines = 1)
+app/src/main/java/com/sajanrana/mrplayer/ui/screens/DiagnosticsScreen.kt:10:import androidx.compose.foundation.layout.fillMaxSize
+app/src/main/java/com/sajanrana/mrplayer/ui/screens/DiagnosticsScreen.kt:11:import androidx.compose.foundation.layout.fillMaxWidth
+app/src/main/java/com/sajanrana/mrplayer/ui/screens/DiagnosticsScreen.kt:27:import androidx.compose.ui.unit.dp
+app/src/main/java/com/sajanrana/mrplayer/ui/screens/DiagnosticsScreen.kt:62:        Modifier.fillMaxSize(),
+app/src/main/java/com/sajanrana/mrplayer/ui/screens/DiagnosticsScreen.kt:63:        contentPadding = PaddingValues(16.dp),
+app/src/main/java/com/sajanrana/mrplayer/ui/screens/DiagnosticsScreen.kt:64:        verticalArrangement = Arrangement.spacedBy(6.dp)
+app/src/main/java/com/sajanrana/mrplayer/ui/screens/DiagnosticsScreen.kt:75:                    modifier = Modifier.padding(start = 4.dp)
+app/src/main/java/com/sajanrana/mrplayer/ui/screens/DiagnosticsScreen.kt:124:                modifier = Modifier.padding(top = 8.dp)
+app/src/main/java/com/sajanrana/mrplayer/ui/screens/DiagnosticsScreen.kt:135:        Text(" $label", modifier = Modifier.padding(start = 2.dp))
+app/src/main/java/com/sajanrana/mrplayer/ui/screens/DiagnosticsScreen.kt:144:        modifier = Modifier.padding(top = 10.dp)
+app/src/main/java/com/sajanrana/mrplayer/ui/screens/FullDiagnosisScreen.kt:11:import androidx.compose.foundation.layout.fillMaxSize
+app/src/main/java/com/sajanrana/mrplayer/ui/screens/FullDiagnosisScreen.kt:12:import androidx.compose.foundation.layout.fillMaxWidth
+app/src/main/java/com/sajanrana/mrplayer/ui/screens/FullDiagnosisScreen.kt:27:import androidx.compose.ui.unit.dp
+app/src/main/java/com/sajanrana/mrplayer/ui/screens/FullDiagnosisScreen.kt:85:    Column(Modifier.fillMaxSize().padding(12.dp)) {
+app/src/main/java/com/sajanrana/mrplayer/ui/screens/FullDiagnosisScreen.kt:95:            horizontalArrangement = Arrangement.spacedBy(8.dp),
+app/src/main/java/com/sajanrana/mrplayer/ui/screens/FullDiagnosisScreen.kt:96:            modifier = Modifier.fillMaxWidth().padding(vertical = 6.dp)
+app/src/main/java/com/sajanrana/mrplayer/ui/screens/FullDiagnosisScreen.kt:102:                    label = { Text(label, maxLines = 1, softWrap = false) }
+app/src/main/java/com/sajanrana/mrplayer/ui/screens/FullDiagnosisScreen.kt:107:            horizontalArrangement = Arrangement.spacedBy(8.dp),
+app/src/main/java/com/sajanrana/mrplayer/ui/screens/FullDiagnosisScreen.kt:108:            modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp)
+app/src/main/java/com/sajanrana/mrplayer/ui/screens/FullDiagnosisScreen.kt:114:                    label = { Text(c, maxLines = 1, softWrap = false) }
+app/src/main/java/com/sajanrana/mrplayer/ui/screens/FullDiagnosisScreen.kt:119:            horizontalArrangement = Arrangement.spacedBy(8.dp),
+app/src/main/java/com/sajanrana/mrplayer/ui/screens/FullDiagnosisScreen.kt:120:            modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp)
+app/src/main/java/com/sajanrana/mrplayer/ui/screens/FullDiagnosisScreen.kt:124:                    Text("Copy full diagnosis", maxLines = 1, softWrap = false)
+app/src/main/java/com/sajanrana/mrplayer/ui/screens/FullDiagnosisScreen.kt:130:                ) { Text("Copy errors", maxLines = 1, softWrap = false) }
+app/src/main/java/com/sajanrana/mrplayer/ui/screens/FullDiagnosisScreen.kt:134:                    Text("TXT", maxLines = 1, softWrap = false)
+app/src/main/java/com/sajanrana/mrplayer/ui/screens/FullDiagnosisScreen.kt:139:                    Text("JSON", maxLines = 1, softWrap = false)
+app/src/main/java/com/sajanrana/mrplayer/ui/screens/FullDiagnosisScreen.kt:144:                    Text("CSV", maxLines = 1, softWrap = false)
+app/src/main/java/com/sajanrana/mrplayer/ui/screens/FullDiagnosisScreen.kt:148:        LazyColumn(Modifier.fillMaxSize()) {
+app/src/main/java/com/sajanrana/mrplayer/ui/screens/FullDiagnosisScreen.kt:150:                Column(Modifier.fillMaxWidth().clickable { expanded = if (expanded == e.id) null else e.id }
+app/src/main/java/com/sajanrana/mrplayer/ui/screens/FullDiagnosisScreen.kt:151:                    .padding(8.dp)) {
+app/src/main/java/com/sajanrana/mrplayer/ui/screens/FullDiagnosisScreen.kt:155:                    Text(e.detail, maxLines = if (expanded == e.id) Int.MAX_VALUE else 2,
+app/src/main/java/com/sajanrana/mrplayer/ui/components/EngineComponents.kt:11:import androidx.compose.foundation.layout.fillMaxWidth
+app/src/main/java/com/sajanrana/mrplayer/ui/components/EngineComponents.kt:13:import androidx.compose.foundation.layout.navigationBarsPadding
+app/src/main/java/com/sajanrana/mrplayer/ui/components/EngineComponents.kt:16:import androidx.compose.foundation.shape.RoundedCornerShape
+app/src/main/java/com/sajanrana/mrplayer/ui/components/EngineComponents.kt:40:import androidx.compose.ui.text.style.TextOverflow
+app/src/main/java/com/sajanrana/mrplayer/ui/components/EngineComponents.kt:42:import androidx.compose.ui.unit.dp
+app/src/main/java/com/sajanrana/mrplayer/ui/components/EngineComponents.kt:62:    shape: androidx.compose.ui.graphics.Shape = RoundedCornerShape(16.dp),
+app/src/main/java/com/sajanrana/mrplayer/ui/components/EngineComponents.kt:63:    contentPadding: Dp = 12.dp,
+app/src/main/java/com/sajanrana/mrplayer/ui/components/EngineComponents.kt:90:                maxLines = 1,
+app/src/main/java/com/sajanrana/mrplayer/ui/components/EngineComponents.kt:92:                overflow = TextOverflow.Ellipsis
+app/src/main/java/com/sajanrana/mrplayer/ui/components/EngineComponents.kt:99:                        .size(14.dp)
+app/src/main/java/com/sajanrana/mrplayer/ui/components/EngineComponents.kt:100:                        .clip(RoundedCornerShape(4.dp))
+app/src/main/java/com/sajanrana/mrplayer/ui/components/EngineComponents.kt:105:        modifier = modifier.elementStyle("chips", RoundedCornerShape(50))
+app/src/main/java/com/sajanrana/mrplayer/ui/components/EngineComponents.kt:109:                        Modifier.frostyPillSurface(androidx.compose.foundation.shape.RoundedCornerShape(50))
+app/src/main/java/com/sajanrana/mrplayer/ui/components/EngineComponents.kt:111:                        Modifier.liquidPillSurface(androidx.compose.foundation.shape.RoundedCornerShape(50))
+app/src/main/java/com/sajanrana/mrplayer/ui/components/EngineComponents.kt:137:    Column(Modifier.fillMaxWidth().padding(vertical = 4.dp)) {
+app/src/main/java/com/sajanrana/mrplayer/ui/components/EngineComponents.kt:173:            modifier = modifier.fillMaxWidth().elementStyle("sliders")
+app/src/main/java/com/sajanrana/mrplayer/ui/components/EngineComponents.kt:211:                modifier = Modifier.fillMaxWidth().height(3.dp),
+app/src/main/java/com/sajanrana/mrplayer/ui/components/EngineComponents.kt:221:                .navigationBarsPadding()
+app/src/main/java/com/sajanrana/mrplayer/ui/components/EngineComponents.kt:225:                            .height(72.dp)
+app/src/main/java/com/sajanrana/mrplayer/ui/components/EngineComponents.kt:226:                            .frostyNavDock(RoundedCornerShape(topStart = 20.dp, topEnd = 20.dp))
+app/src/main/java/com/sajanrana/mrplayer/ui/components/EngineComponents.kt:228:                            .height(72.dp)
+app/src/main/java/com/sajanrana/mrplayer/ui/components/EngineComponents.kt:229:                            .liquidNavDock(RoundedCornerShape(topStart = 20.dp, topEnd = 20.dp))
+app/src/main/java/com/sajanrana/mrplayer/ui/components/EngineComponents.kt:232:                            RoundedCornerShape(topStart = 20.dp, topEnd = 20.dp)
+app/src/main/java/com/sajanrana/mrplayer/ui/components/EngineComponents.kt:270:                            maxLines = 1,
+app/src/main/java/com/sajanrana/mrplayer/ui/components/EngineComponents.kt:272:                            overflow = TextOverflow.Ellipsis,
+app/src/main/java/com/sajanrana/mrplayer/ui/components/EngineComponents.kt:280:                                Modifier.size(width = 56.dp, height = 34.dp)
+app/src/main/java/com/sajanrana/mrplayer/ui/components/EngineComponents.kt:281:                                    .clip(RoundedCornerShape(17.dp))
+app/src/main/java/com/sajanrana/mrplayer/ui/components/EngineComponents.kt:289:                                    modifier = Modifier.size(26.dp)
+app/src/main/java/com/sajanrana/mrplayer/ui/components/EngineComponents.kt:299:                                modifier = Modifier.size(28.dp)
+app/src/main/java/com/sajanrana/mrplayer/ui/components/DecoderManagerSheet.kt:6:import androidx.compose.foundation.layout.fillMaxSize
+app/src/main/java/com/sajanrana/mrplayer/ui/components/DecoderManagerSheet.kt:7:import androidx.compose.foundation.layout.fillMaxWidth
+app/src/main/java/com/sajanrana/mrplayer/ui/components/DecoderManagerSheet.kt:12:import androidx.compose.foundation.shape.RoundedCornerShape
+app/src/main/java/com/sajanrana/mrplayer/ui/components/DecoderManagerSheet.kt:31:import androidx.compose.ui.unit.dp
+app/src/main/java/com/sajanrana/mrplayer/ui/components/DecoderManagerSheet.kt:80:            modifier = Modifier.fillMaxSize(),
+app/src/main/java/com/sajanrana/mrplayer/ui/components/DecoderManagerSheet.kt:83:            Column(Modifier.fillMaxSize().padding(horizontal = 12.dp, vertical = 8.dp)) {
+app/src/main/java/com/sajanrana/mrplayer/ui/components/DecoderManagerSheet.kt:88:                        modifier = Modifier.weight(1f).elementStyle("headings")
+app/src/main/java/com/sajanrana/mrplayer/ui/components/DecoderManagerSheet.kt:105:                    modifier = Modifier.fillMaxWidth().padding(top = 6.dp)
+app/src/main/java/com/sajanrana/mrplayer/ui/components/DecoderManagerSheet.kt:108:                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+app/src/main/java/com/sajanrana/mrplayer/ui/components/DecoderManagerSheet.kt:109:                    modifier = Modifier.padding(top = 6.dp)
+app/src/main/java/com/sajanrana/mrplayer/ui/components/DecoderManagerSheet.kt:117:                                    mode.label, maxLines = 1, softWrap = false,
+app/src/main/java/com/sajanrana/mrplayer/ui/components/DecoderManagerSheet.kt:118:                                    overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis
+app/src/main/java/com/sajanrana/mrplayer/ui/components/DecoderManagerSheet.kt:121:                            modifier = Modifier.elementStyle("chips", RoundedCornerShape(50))
+app/src/main/java/com/sajanrana/mrplayer/ui/components/DecoderManagerSheet.kt:132:                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+app/src/main/java/com/sajanrana/mrplayer/ui/components/DecoderManagerSheet.kt:133:                    modifier = Modifier.padding(top = 4.dp)
+app/src/main/java/com/sajanrana/mrplayer/ui/components/DecoderManagerSheet.kt:141:                                    cat, maxLines = 1, softWrap = false,
+app/src/main/java/com/sajanrana/mrplayer/ui/components/DecoderManagerSheet.kt:142:                                    overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis
+app/src/main/java/com/sajanrana/mrplayer/ui/components/DecoderManagerSheet.kt:145:                            modifier = Modifier.elementStyle("chips", RoundedCornerShape(50))
+app/src/main/java/com/sajanrana/mrplayer/ui/components/DecoderManagerSheet.kt:150:                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+app/src/main/java/com/sajanrana/mrplayer/ui/components/DecoderManagerSheet.kt:151:                    modifier = Modifier.padding(vertical = 4.dp)
+app/src/main/java/com/sajanrana/mrplayer/ui/components/DecoderManagerSheet.kt:157:                LazyColumn(Modifier.fillMaxSize()) {
+app/src/main/java/com/sajanrana/mrplayer/ui/components/DecoderManagerSheet.kt:160:                            Modifier.fillMaxWidth().padding(vertical = 2.dp),
+app/src/main/java/com/sajanrana/mrplayer/ui/components/DecoderManagerSheet.kt:163:                            Column(Modifier.weight(1f)) {
+app/src/main/java/com/sajanrana/mrplayer/ui/components/DecoderManagerSheet.kt:167:                                    maxLines = 1,
+app/src/main/java/com/sajanrana/mrplayer/ui/components/DecoderManagerSheet.kt:168:                                    overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis
+app/src/main/java/com/sajanrana/mrplayer/ui/components/DecoderManagerSheet.kt:173:                                    maxLines = 1,
+app/src/main/java/com/sajanrana/mrplayer/ui/components/DecoderManagerSheet.kt:175:                                    overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis
+app/src/main/java/com/sajanrana/mrplayer/ui/components/ViewModes.kt:10:import androidx.compose.foundation.layout.fillMaxSize
+app/src/main/java/com/sajanrana/mrplayer/ui/components/ViewModes.kt:11:import androidx.compose.foundation.layout.fillMaxWidth
+app/src/main/java/com/sajanrana/mrplayer/ui/components/ViewModes.kt:19:import androidx.compose.foundation.shape.RoundedCornerShape
+app/src/main/java/com/sajanrana/mrplayer/ui/components/ViewModes.kt:39:import androidx.compose.ui.text.style.TextOverflow
+app/src/main/java/com/sajanrana/mrplayer/ui/components/ViewModes.kt:40:import androidx.compose.ui.unit.dp
+app/src/main/java/com/sajanrana/mrplayer/ui/components/ViewModes.kt:41:import androidx.compose.ui.unit.sp
+app/src/main/java/com/sajanrana/mrplayer/ui/components/ViewModes.kt:96:                content(it, mode, Modifier.fillMaxWidth())
+app/src/main/java/com/sajanrana/mrplayer/ui/components/ViewModes.kt:106:                    Modifier.fillMaxWidth(),
+app/src/main/java/com/sajanrana/mrplayer/ui/components/ViewModes.kt:107:                    horizontalArrangement = Arrangement.spacedBy(6.dp)
+app/src/main/java/com/sajanrana/mrplayer/ui/components/ViewModes.kt:109:                    chunk.forEach { content(it, mode, Modifier.weight(1f)) }
+app/src/main/java/com/sajanrana/mrplayer/ui/components/ViewModes.kt:110:                    repeat(cols - chunk.size) { Spacer(Modifier.weight(1f)) }
+app/src/main/java/com/sajanrana/mrplayer/ui/components/ViewModes.kt:116:                content(it, mode, Modifier.fillMaxWidth())
+app/src/main/java/com/sajanrana/mrplayer/ui/components/ViewModes.kt:121:                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+app/src/main/java/com/sajanrana/mrplayer/ui/components/ViewModes.kt:122:                    contentPadding = PaddingValues(horizontal = 4.dp)
+app/src/main/java/com/sajanrana/mrplayer/ui/components/ViewModes.kt:125:                        content(it, ViewMode.CAROUSEL, Modifier.width(184.dp))
+app/src/main/java/com/sajanrana/mrplayer/ui/components/ViewModes.kt:130:                content(it, ViewMode.LIST, Modifier.fillMaxWidth())
+app/src/main/java/com/sajanrana/mrplayer/ui/components/ViewModes.kt:140:                    Modifier.fillMaxWidth(),
+app/src/main/java/com/sajanrana/mrplayer/ui/components/ViewModes.kt:141:                    horizontalArrangement = Arrangement.spacedBy(6.dp)
+app/src/main/java/com/sajanrana/mrplayer/ui/components/ViewModes.kt:143:                    chunk.forEach { content(it, mode, Modifier.weight(1f)) }
+app/src/main/java/com/sajanrana/mrplayer/ui/components/ViewModes.kt:144:                    if (chunk.size == 1) Spacer(Modifier.weight(1f))
+app/src/main/java/com/sajanrana/mrplayer/ui/components/ViewModes.kt:149:                content(it, mode, Modifier.fillMaxWidth())
+app/src/main/java/com/sajanrana/mrplayer/ui/components/ViewModes.kt:161:            Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+app/src/main/java/com/sajanrana/mrplayer/ui/components/ViewModes.kt:163:                    Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+app/src/main/java/com/sajanrana/mrplayer/ui/components/ViewModes.kt:170:                                        mode.label, maxLines = 1, softWrap = false,
+app/src/main/java/com/sajanrana/mrplayer/ui/components/ViewModes.kt:171:                                        overflow = TextOverflow.Ellipsis
+app/src/main/java/com/sajanrana/mrplayer/ui/components/ViewModes.kt:175:                                    "chips", RoundedCornerShape(50)
+app/src/main/java/com/sajanrana/mrplayer/ui/components/ViewModes.kt:199:    val badgeSize = (44 + variant.mod(3) * 6).dp
+app/src/main/java/com/sajanrana/mrplayer/ui/components/ViewModes.kt:202:            .padding(3.dp)
+app/src/main/java/com/sajanrana/mrplayer/ui/components/ViewModes.kt:203:            .elementStyle("folder_rows", RoundedCornerShape(16.dp), extraPadding = 3.dp)
+app/src/main/java/com/sajanrana/mrplayer/ui/components/ViewModes.kt:204:            .padding(horizontal = 8.dp, vertical = 12.dp),
+app/src/main/java/com/sajanrana/mrplayer/ui/components/ViewModes.kt:213:                    modifier = Modifier.align(Alignment.TopEnd).size(14.dp)
+app/src/main/java/com/sajanrana/mrplayer/ui/components/ViewModes.kt:219:            style = MaterialTheme.typography.bodySmall.copy(fontSize = 13.sp),
+app/src/main/java/com/sajanrana/mrplayer/ui/components/ViewModes.kt:221:            maxLines = 2,
+app/src/main/java/com/sajanrana/mrplayer/ui/components/ViewModes.kt:222:            overflow = TextOverflow.Ellipsis,
+app/src/main/java/com/sajanrana/mrplayer/ui/components/ViewModes.kt:224:            modifier = Modifier.padding(top = 8.dp)
+app/src/main/java/com/sajanrana/mrplayer/ui/components/ViewModes.kt:230:            maxLines = 1
+app/src/main/java/com/sajanrana/mrplayer/ui/components/ViewModes.kt:240:            .padding(vertical = 3.dp)
+app/src/main/java/com/sajanrana/mrplayer/ui/components/ViewModes.kt:241:            .elementStyle("folder_rows", RoundedCornerShape(18.dp), extraPadding = 4.dp)
+app/src/main/java/com/sajanrana/mrplayer/ui/components/ViewModes.kt:242:            .padding(horizontal = 16.dp, vertical = 14.dp),
+app/src/main/java/com/sajanrana/mrplayer/ui/components/ViewModes.kt:245:        FolderBadge(size = 64.dp)
+app/src/main/java/com/sajanrana/mrplayer/ui/components/ViewModes.kt:246:        Spacer(Modifier.width(14.dp))
+app/src/main/java/com/sajanrana/mrplayer/ui/components/ViewModes.kt:247:        Column(Modifier.weight(1f)) {
+app/src/main/java/com/sajanrana/mrplayer/ui/components/ViewModes.kt:250:                style = MaterialTheme.typography.bodyLarge.copy(fontSize = 18.sp),
+app/src/main/java/com/sajanrana/mrplayer/ui/components/ViewModes.kt:252:                maxLines = 2,
+app/src/main/java/com/sajanrana/mrplayer/ui/components/ViewModes.kt:253:                overflow = TextOverflow.Ellipsis
+app/src/main/java/com/sajanrana/mrplayer/ui/components/ViewModes.kt:257:                style = MaterialTheme.typography.bodySmall.copy(fontSize = 13.sp),
+app/src/main/java/com/sajanrana/mrplayer/ui/components/ViewModes.kt:259:                maxLines = 1,
+app/src/main/java/com/sajanrana/mrplayer/ui/components/ViewModes.kt:260:                overflow = TextOverflow.Ellipsis
+app/src/main/java/com/sajanrana/mrplayer/ui/components/ViewModes.kt:265:            tint = color.onSurface.copy(alpha = 0.35f), modifier = Modifier.size(22.dp)
+app/src/main/java/com/sajanrana/mrplayer/ui/components/ViewModes.kt:275:            .padding(vertical = 3.dp)
+app/src/main/java/com/sajanrana/mrplayer/ui/components/ViewModes.kt:276:            .height(104.dp)
+app/src/main/java/com/sajanrana/mrplayer/ui/components/ViewModes.kt:277:            .clip(RoundedCornerShape(18.dp))
+app/src/main/java/com/sajanrana/mrplayer/ui/components/ViewModes.kt:278:            .elementStyle("cards", RoundedCornerShape(18.dp))
+app/src/main/java/com/sajanrana/mrplayer/ui/components/ViewModes.kt:286:            Modifier.fillMaxSize().padding(horizontal = 16.dp),
+app/src/main/java/com/sajanrana/mrplayer/ui/components/ViewModes.kt:289:            FolderBadge(size = 52.dp)
+app/src/main/java/com/sajanrana/mrplayer/ui/components/ViewModes.kt:290:            Spacer(Modifier.width(14.dp))
+app/src/main/java/com/sajanrana/mrplayer/ui/components/ViewModes.kt:291:            Column(Modifier.weight(1f)) {
+app/src/main/java/com/sajanrana/mrplayer/ui/components/ViewModes.kt:296:                    maxLines = 2,
+app/src/main/java/com/sajanrana/mrplayer/ui/components/ViewModes.kt:297:                    overflow = TextOverflow.Ellipsis
+app/src/main/java/com/sajanrana/mrplayer/ui/components/ViewModes.kt:303:                    maxLines = 1
+app/src/main/java/com/sajanrana/mrplayer/ui/components/ViewModes.kt:314:            .padding(4.dp)
+app/src/main/java/com/sajanrana/mrplayer/ui/components/ViewModes.kt:315:            .elementStyle("folder_rows", RoundedCornerShape(18.dp), extraPadding = 3.dp)
+app/src/main/java/com/sajanrana/mrplayer/ui/components/ViewModes.kt:316:            .padding(12.dp),
+app/src/main/java/com/sajanrana/mrplayer/ui/components/ViewModes.kt:319:        FolderBadge(size = 56.dp)
+app/src/main/java/com/sajanrana/mrplayer/ui/components/ViewModes.kt:324:            maxLines = 2,
+app/src/main/java/com/sajanrana/mrplayer/ui/components/ViewModes.kt:325:            overflow = TextOverflow.Ellipsis,
+app/src/main/java/com/sajanrana/mrplayer/ui/components/ViewModes.kt:327:            modifier = Modifier.padding(top = 8.dp)
+app/src/main/java/com/sajanrana/mrplayer/ui/components/ViewModes.kt:344:        modifier.padding(horizontal = 14.dp, vertical = 8.dp),
+app/src/main/java/com/sajanrana/mrplayer/ui/components/ViewModes.kt:352:            modifier = Modifier.size(18.dp)
+app/src/main/java/com/sajanrana/mrplayer/ui/components/ViewModes.kt:354:        Spacer(Modifier.width(8.dp))
+app/src/main/java/com/sajanrana/mrplayer/ui/components/ViewModes.kt:358:            maxLines = 1,
+app/src/main/java/com/sajanrana/mrplayer/ui/components/ViewModes.kt:359:            overflow = TextOverflow.Ellipsis,
+app/src/main/java/com/sajanrana/mrplayer/ui/components/ViewModes.kt:360:            modifier = Modifier.weight(1f)
+app/src/main/java/com/sajanrana/mrplayer/ui/components/ViewModes.kt:376:            .padding(vertical = 3.dp)
+app/src/main/java/com/sajanrana/mrplayer/ui/components/ViewModes.kt:377:            .height(128.dp)
+app/src/main/java/com/sajanrana/mrplayer/ui/components/ViewModes.kt:378:            .clip(RoundedCornerShape(16.dp))
+app/src/main/java/com/sajanrana/mrplayer/ui/components/ViewModes.kt:380:        MediaThumbnail(item = item, modifier = Modifier.fillMaxSize())
+app/src/main/java/com/sajanrana/mrplayer/ui/components/ViewModes.kt:382:            Modifier.fillMaxSize().background(
+app/src/main/java/com/sajanrana/mrplayer/ui/components/ViewModes.kt:386:        Column(Modifier.align(Alignment.BottomStart).padding(12.dp)) {
+app/src/main/java/com/sajanrana/mrplayer/ui/components/ViewModes.kt:391:                maxLines = 1,
+app/src/main/java/com/sajanrana/mrplayer/ui/components/ViewModes.kt:392:                overflow = TextOverflow.Ellipsis
+app/src/main/java/com/sajanrana/mrplayer/ui/components/ViewModes.kt:408:                maxLines = 1
+app/src/main/java/com/sajanrana/mrplayer/ui/components/MiniPlayer.kt:13:import androidx.compose.foundation.layout.fillMaxWidth
+app/src/main/java/com/sajanrana/mrplayer/ui/components/MiniPlayer.kt:17:import androidx.compose.foundation.shape.RoundedCornerShape
+app/src/main/java/com/sajanrana/mrplayer/ui/components/MiniPlayer.kt:37:import androidx.compose.ui.text.style.TextOverflow
+app/src/main/java/com/sajanrana/mrplayer/ui/components/MiniPlayer.kt:38:import androidx.compose.ui.unit.dp
+app/src/main/java/com/sajanrana/mrplayer/ui/components/MiniPlayer.kt:75:            .fillMaxWidth()
+app/src/main/java/com/sajanrana/mrplayer/ui/components/MiniPlayer.kt:76:            .height(60.dp)
+app/src/main/java/com/sajanrana/mrplayer/ui/components/MiniPlayer.kt:80:                        RoundedCornerShape(topStart = 18.dp, topEnd = 18.dp)
+app/src/main/java/com/sajanrana/mrplayer/ui/components/MiniPlayer.kt:83:                        RoundedCornerShape(topStart = 18.dp, topEnd = 18.dp)
+app/src/main/java/com/sajanrana/mrplayer/ui/components/MiniPlayer.kt:89:            .padding(horizontal = 10.dp),
+app/src/main/java/com/sajanrana/mrplayer/ui/components/MiniPlayer.kt:93:            Modifier.size(38.dp).clip(RoundedCornerShape(12.dp))
+app/src/main/java/com/sajanrana/mrplayer/ui/components/MiniPlayer.kt:105:                modifier = Modifier.size(20.dp)
+app/src/main/java/com/sajanrana/mrplayer/ui/components/MiniPlayer.kt:109:            Modifier.weight(1f).padding(horizontal = 10.dp),
+app/src/main/java/com/sajanrana/mrplayer/ui/components/MiniPlayer.kt:118:                maxLines = 1,
+app/src/main/java/com/sajanrana/mrplayer/ui/components/MiniPlayer.kt:120:                overflow = TextOverflow.Ellipsis
+app/src/main/java/com/sajanrana/mrplayer/ui/components/MiniPlayer.kt:124:                maxLines = 1,
+app/src/main/java/com/sajanrana/mrplayer/ui/components/MiniPlayer.kt:126:                overflow = TextOverflow.Ellipsis,
+app/src/main/java/com/sajanrana/mrplayer/ui/components/MiniPlayer.kt:135:            modifier = Modifier.size(40.dp)
+app/src/main/java/com/sajanrana/mrplayer/ui/components/MiniPlayer.kt:140:                modifier = Modifier.size(22.dp),
+app/src/main/java/com/sajanrana/mrplayer/ui/components/MiniPlayer.kt:146:        IconButton(onClick = { controller.seekToNext() }, modifier = Modifier.size(40.dp)) {
+app/src/main/java/com/sajanrana/mrplayer/ui/components/MiniPlayer.kt:149:                modifier = Modifier.size(22.dp),
+app/src/main/java/com/sajanrana/mrplayer/ui/components/MiniPlayer.kt:155:        IconButton(onClick = { controller.stop() }, modifier = Modifier.size(40.dp)) {
+app/src/main/java/com/sajanrana/mrplayer/ui/components/MiniPlayer.kt:158:                modifier = Modifier.size(22.dp),
+app/src/main/java/com/sajanrana/mrplayer/theme/ThemeModels.kt:4:import androidx.compose.ui.unit.dp
+app/src/main/java/com/sajanrana/mrplayer/theme/ThemeModels.kt:66:    val cornerRadius: androidx.compose.ui.unit.Dp = 12.dp
+app/src/main/java/com/sajanrana/mrplayer/theme/ThemeModels.kt:203:            VisualEngine.OBSIDIAN_CLEAN -> 8.dp
+app/src/main/java/com/sajanrana/mrplayer/theme/ThemeModels.kt:204:            VisualEngine.FROSTED_GLASS -> 18.dp
+app/src/main/java/com/sajanrana/mrplayer/theme/ThemeModels.kt:205:            VisualEngine.LIQUID_GLOSS -> 22.dp
+app/src/main/java/com/sajanrana/mrplayer/theme/ThemeModels.kt:206:            VisualEngine.NEON_GLOW -> 14.dp
+app/src/main/java/com/sajanrana/mrplayer/theme/ThemeModels.kt:207:            VisualEngine.SOFT_MATTE -> 20.dp
+app/src/main/java/com/sajanrana/mrplayer/theme/ThemeModels.kt:208:            VisualEngine.CUSTOM_LIVE -> 16.dp
+app/src/main/java/com/sajanrana/mrplayer/theme/ThemeModels.kt:209:            null -> 12.dp
+app/src/main/java/com/sajanrana/mrplayer/theme/ElementStyles.kt:28:import androidx.compose.ui.unit.dp
+app/src/main/java/com/sajanrana/mrplayer/theme/ElementStyles.kt:235: * Modifier.shadow(clip = false), this never paints a dark rectangular box
+app/src/main/java/com/sajanrana/mrplayer/theme/ElementStyles.kt:299:                        cornerRadius = androidx.compose.ui.geometry.CornerRadius(12.dp.toPx())
+app/src/main/java/com/sajanrana/mrplayer/theme/ElementStyles.kt:310:                stroke(color.copy(alpha = (0.10f + 0.10f * i).coerceAtMost(0.38f)), (3f + 2f * i).dp)
+app/src/main/java/com/sajanrana/mrplayer/theme/ElementStyles.kt:311:                stroke(color.copy(alpha = (0.45f + 0.25f * i).coerceAtMost(0.95f)), 1.4.dp)
+app/src/main/java/com/sajanrana/mrplayer/theme/ElementStyles.kt:312:                stroke(Color.White.copy(alpha = 0.25f), 0.7.dp)
+app/src/main/java/com/sajanrana/mrplayer/theme/ElementStyles.kt:315:                stroke(color.copy(alpha = (0.14f + 0.12f * i).coerceAtMost(0.42f)), 2.2.dp)
+app/src/main/java/com/sajanrana/mrplayer/theme/ElementStyles.kt:316:                stroke(color.copy(alpha = (0.35f + 0.2f * i).coerceAtMost(0.8f)), 1.0.dp)
+app/src/main/java/com/sajanrana/mrplayer/theme/ElementStyles.kt:319:                stroke(Color.White.copy(alpha = (0.20f + 0.12f * i).coerceAtMost(0.45f)), 1.0.dp)
+app/src/main/java/com/sajanrana/mrplayer/theme/ElementStyles.kt:329:    this.clip(shape = androidx.compose.foundation.shape.RoundedCornerShape(28.dp)).drawBehind {
+app/src/main/java/com/sajanrana/mrplayer/theme/ElementStyles.kt:330:        val count = (size.width / 46.dp.toPx()).toInt().coerceIn(3, 14)
+app/src/main/java/com/sajanrana/mrplayer/theme/ElementStyles.kt:335:            val len = (7f + (k % 3) * 4f + 4f * i).dp.toPx()
+app/src/main/java/com/sajanrana/mrplayer/theme/ElementStyles.kt:358:                    cornerRadius = androidx.compose.ui.geometry.CornerRadius(18.dp.toPx())
+app/src/main/java/com/sajanrana/mrplayer/theme/ElementStyles.kt:366:        stroke(Color(0xFFBFE6F7).copy(alpha = 0.35f), 2.5.dp)
+app/src/main/java/com/sajanrana/mrplayer/theme/ElementStyles.kt:367:        stroke(Color.White.copy(alpha = 0.75f), 1.dp)
+app/src/main/java/com/sajanrana/mrplayer/theme/ElementStyles.kt:414:    extraPadding: Dp = 0.dp
+app/src/main/java/com/sajanrana/mrplayer/theme/ElementStyles.kt:417:        return@composed if (extraPadding > 0.dp) this.padding(extraPadding) else this
+app/src/main/java/com/sajanrana/mrplayer/theme/ElementStyles.kt:420:    val texture = remember(theme.spec.id) { makeTextureBitmap().asImageBitmap() }
+app/src/main/java/com/sajanrana/mrplayer/theme/ElementStyles.kt:438:        return@composed if (extraPadding > 0.dp) this.padding(extraPadding) else this
+app/src/main/java/com/sajanrana/mrplayer/theme/ElementStyles.kt:442:    val sh: Shape = shape ?: androidx.compose.foundation.shape.RoundedCornerShape(
+app/src/main/java/com/sajanrana/mrplayer/theme/ElementStyles.kt:443:        theme.cornerRadius.coerceIn(8.dp, 28.dp)
+app/src/main/java/com/sajanrana/mrplayer/theme/ElementStyles.kt:447:    val base = if (extraPadding > 0.dp) Modifier.padding(extraPadding) else Modifier
+app/src/main/java/com/sajanrana/mrplayer/theme/ElementStyles.kt:448:    val isGlassLike = theme.spec.id == "glass_frosty_custom" ||
+app/src/main/java/com/sajanrana/mrplayer/theme/ElementStyles.kt:449:        theme.spec.family == ThemeFamily.GLASS || theme.spec.family == ThemeFamily.LIQUID
+app/src/main/java/com/sajanrana/mrplayer/theme/ElementStyles.kt:459:                Modifier.padding(top = 16.dp)
+app/src/main/java/com/sajanrana/mrplayer/theme/ElementStyles.kt:466:        isGlassLike && theme.spec.id != "watery_glass" -> {
+app/src/main/java/com/sajanrana/mrplayer/theme/ThemeEffects.kt:14:import androidx.compose.foundation.layout.fillMaxSize
+app/src/main/java/com/sajanrana/mrplayer/theme/ThemeEffects.kt:28:import androidx.compose.ui.unit.dp
+app/src/main/java/com/sajanrana/mrplayer/theme/ThemeEffects.kt:131:            modifier = modifier.fillMaxSize()
+app/src/main/java/com/sajanrana/mrplayer/theme/ThemeEffects.kt:133:        Box(modifier.fillMaxSize().background(Color(0x59000000)))
+app/src/main/java/com/sajanrana/mrplayer/theme/ThemeEffects.kt:152:    when (theme.spec.id) {
+app/src/main/java/com/sajanrana/mrplayer/theme/ThemeEffects.kt:177:            modifier = modifier.fillMaxSize()
+app/src/main/java/com/sajanrana/mrplayer/theme/ThemeEffects.kt:180:            modifier.fillMaxSize()
+app/src/main/java/com/sajanrana/mrplayer/theme/ThemeEffects.kt:223:                drawCircle(c.copy(alpha = tw), radius = pt.size.dp.toPx() * 0.6f, center = Offset(x, y))
+app/src/main/java/com/sajanrana/mrplayer/theme/ThemeEffects.kt:225:                    val r = pt.size.dp.toPx() * 2.4f * tw
+app/src/main/java/com/sajanrana/mrplayer/theme/ThemeEffects.kt:226:                    drawLine(c.copy(alpha = tw * 0.6f), Offset(x - r, y), Offset(x + r, y), 1.2.dp.toPx())
+app/src/main/java/com/sajanrana/mrplayer/theme/ThemeEffects.kt:227:                    drawLine(c.copy(alpha = tw * 0.6f), Offset(x, y - r), Offset(x, y + r), 1.2.dp.toPx())
+app/src/main/java/com/sajanrana/mrplayer/theme/ThemeEffects.kt:231:                val y = wrap(pt.y * h + p * h * 1.4f * pt.speed, h)
+app/src/main/java/com/sajanrana/mrplayer/theme/ThemeEffects.kt:233:                val len = (26 + pt.size * 6).dp.toPx()
+app/src/main/java/com/sajanrana/mrplayer/theme/ThemeEffects.kt:236:                    Offset(x, y), Offset(x - 6.dp.toPx(), y + len), 1.6.dp.toPx()
+app/src/main/java/com/sajanrana/mrplayer/theme/ThemeEffects.kt:240:                val y = wrap(pt.y * h + p * h * 0.45f * pt.speed, h)
+app/src/main/java/com/sajanrana/mrplayer/theme/ThemeEffects.kt:241:                val x = wrap(pt.x * w + phase(p, 1.5f, pt.phase) * 26.dp.toPx(), w)
+app/src/main/java/com/sajanrana/mrplayer/theme/ThemeEffects.kt:242:                drawCircle(Color.White.copy(alpha = 0.45f + pt.phase * 0.5f), radius = pt.size.dp.toPx() * 0.7f, center = Offset(x, y))
+app/src/main/java/com/sajanrana/mrplayer/theme/ThemeEffects.kt:245:                val rise = wrap(pt.y * h + p * h * 0.9f * pt.speed, h)
+app/src/main/java/com/sajanrana/mrplayer/theme/ThemeEffects.kt:247:                val x = wrap(pt.x * w + phase(p, 1f, pt.phase) * 18.dp.toPx(), w)
+app/src/main/java/com/sajanrana/mrplayer/theme/ThemeEffects.kt:250:                drawCircle(c.copy(alpha = fade * 0.9f), radius = pt.size.dp.toPx() * 0.8f, center = Offset(x, y))
+app/src/main/java/com/sajanrana/mrplayer/theme/ThemeEffects.kt:251:                drawCircle(c.copy(alpha = fade * 0.25f), radius = pt.size.dp.toPx() * 2.6f, center = Offset(x, y))
+app/src/main/java/com/sajanrana/mrplayer/theme/ThemeEffects.kt:254:                val y = wrap(pt.y * h + p * h * 0.35f * pt.speed, h)
+app/src/main/java/com/sajanrana/mrplayer/theme/ThemeEffects.kt:255:                val x = wrap(pt.x * w + phase(p, 0.6f, pt.phase) * 40.dp.toPx(), w)
+app/src/main/java/com/sajanrana/mrplayer/theme/ThemeEffects.kt:256:                val r = (28 + pt.size * 14).dp.toPx()
+app/src/main/java/com/sajanrana/mrplayer/theme/ThemeEffects.kt:259:                drawCircle(c.copy(alpha = 0.22f), radius = r, center = Offset(x, y), style = androidx.compose.ui.graphics.drawscope.Stroke(2.dp.toPx()))
+app/src/main/java/com/sajanrana/mrplayer/theme/ThemeEffects.kt:282:                        3.dp.toPx()
+app/src/main/java/com/sajanrana/mrplayer/theme/ThemeEffects.kt:289:                    drawCircle(Color.White.copy(alpha = tw * 0.7f), radius = pt.size.dp.toPx() * 0.5f, center = Offset(x, y))
+app/src/main/java/com/sajanrana/mrplayer/theme/ThemeEffects.kt:294:                    val x = wrap(pt.x * w + phase(p, 1f, pt.phase) * 44.dp.toPx(), w)
+app/src/main/java/com/sajanrana/mrplayer/theme/ThemeEffects.kt:295:                    val y = wrap(pt.y * h - p * h * 0.12f * pt.speed + phase(p, 0.7f, pt.phase + 0.3f) * 30.dp.toPx(), h)
+app/src/main/java/com/sajanrana/mrplayer/theme/ThemeEffects.kt:298:                    drawCircle(c.copy(alpha = glow * 0.18f), radius = pt.size.dp.toPx() * 4f, center = Offset(x, y))
+app/src/main/java/com/sajanrana/mrplayer/theme/ThemeEffects.kt:299:                    drawCircle(c.copy(alpha = glow * 0.5f), radius = pt.size.dp.toPx() * 1.8f, center = Offset(x, y))
+app/src/main/java/com/sajanrana/mrplayer/theme/ThemeEffects.kt:300:                    drawCircle(c.copy(alpha = glow), radius = pt.size.dp.toPx() * 0.7f, center = Offset(x, y))
+app/src/main/java/com/sajanrana/mrplayer/theme/ThemeEffects.kt:327:            "BOUNCE" -> translationY = -8.dp.toPx() * abs(phase(t, 1f, 0f))
+app/src/main/java/com/sajanrana/mrplayer/theme/ThemeEffects.kt:370:            var x = wrap(pt.x * w + phase(tick, 1f, pt.phase) * 34.dp.toPx(), w)
+app/src/main/java/com/sajanrana/mrplayer/theme/ThemeEffects.kt:371:            var y = wrap(pt.y * h + phase(tick, 0.6f, pt.phase + 0.4f) * 26.dp.toPx(), h)
+app/src/main/java/com/sajanrana/mrplayer/theme/ThemeEffects.kt:378:                if (d < 340.dp.toPx()) {
+app/src/main/java/com/sajanrana/mrplayer/theme/ThemeEffects.kt:379:                    val fall = 1f - d / (340.dp.toPx())
+app/src/main/java/com/sajanrana/mrplayer/theme/ThemeEffects.kt:381:                    val step = fall * fall * fade * 70.dp.toPx() * (if (force == "FLEE") -1f else 1f)
+app/src/main/java/com/sajanrana/mrplayer/theme/ThemeEffects.kt:388:            drawCircle(c.copy(alpha = tw * (0.35f + glow * 0.25f)), radius = pt.size.dp.toPx() * (2f + glow), center = Offset(x, y))
+app/src/main/java/com/sajanrana/mrplayer/theme/ThemeEffects.kt:389:            drawCircle(c.copy(alpha = tw), radius = pt.size.dp.toPx() * 0.7f, center = Offset(x, y))
+app/src/main/java/com/sajanrana/mrplayer/theme/ThemeEffects.kt:404:                        val r = local * 200.dp.toPx() * (1f + glow * 0.2f)
+app/src/main/java/com/sajanrana/mrplayer/theme/ThemeEffects.kt:408:                            style = androidx.compose.ui.graphics.drawscope.Stroke((2.5f + glow).dp.toPx())
+app/src/main/java/com/sajanrana/mrplayer/theme/ThemeEffects.kt:414:                            val d = life * 90.dp.toPx()
+app/src/main/java/com/sajanrana/mrplayer/theme/ThemeEffects.kt:416:                            val dy = sin(a) * d - life * 40.dp.toPx()
+app/src/main/java/com/sajanrana/mrplayer/theme/ThemeEffects.kt:418:                                radius = 3.5.dp.toPx(), center = Offset(touch.x + dx, touch.y + dy))
+app/src/main/java/com/sajanrana/mrplayer/theme/ThemeEffects.kt:425:                        val rise = life * (70 + (a * 37f % 60f)).dp.toPx()
+app/src/main/java/com/sajanrana/mrplayer/theme/ThemeEffects.kt:426:                        val dx = sin(a + life * 3f) * 26.dp.toPx() * (0.4f + seed)
+app/src/main/java/com/sajanrana/mrplayer/theme/ThemeEffects.kt:431:                        drawCircle(c.copy(alpha = alpha * 0.35f), radius = (10 + i % 4 * 4).dp.toPx(), center = Offset(x, y))
+app/src/main/java/com/sajanrana/mrplayer/theme/ThemeEffects.kt:432:                        drawCircle(c.copy(alpha = alpha), radius = 4.5.dp.toPx(), center = Offset(x, y))
+app/src/main/java/com/sajanrana/mrplayer/theme/ThemeEffects.kt:437:                    val travel = life * 320.dp.toPx()
+app/src/main/java/com/sajanrana/mrplayer/theme/ThemeEffects.kt:440:                    val tail = 90.dp.toPx()
+app/src/main/java/com/sajanrana/mrplayer/theme/ThemeEffects.kt:442:                        Offset(mx, my), Offset(mx - dirX * tail, my - tail * 0.45f), 3.dp.toPx())
+app/src/main/java/com/sajanrana/mrplayer/theme/ThemeEffects.kt:443:                    drawCircle(Color(0xFFFFF3B0).copy(alpha = (1f - life)), radius = 7.dp.toPx(), center = Offset(mx, my))
+app/src/main/java/com/sajanrana/mrplayer/theme/ThemeEffects.kt:444:                    drawCircle(Color(0xFFFFD166).copy(alpha = (1f - life) * 0.35f), radius = 20.dp.toPx(), center = Offset(mx, my))
+app/src/main/java/com/sajanrana/mrplayer/theme/ThemeEffects.kt:447:                    val r = life * 160.dp.toPx() * (1f + glow * 0.25f)
+app/src/main/java/com/sajanrana/mrplayer/theme/ThemeEffects.kt:450:                        style = androidx.compose.ui.graphics.drawscope.Stroke((5f + glow * 3f).dp.toPx()))
+app/src/main/java/com/sajanrana/mrplayer/theme/ThemeEffects.kt:458:                            Offset(touch.x + cos(a) * rr, touch.y + sin(a) * rr), 1.5.dp.toPx())
+app/src/main/java/com/sajanrana/mrplayer/theme/ThemeEffects.kt:464:                        val d = (0.3f + life) * (60 + (i * 13 % 70)).dp.toPx()
+app/src/main/java/com/sajanrana/mrplayer/theme/ThemeEffects.kt:465:                        val x = touch.x + cos(a) * d + phase(life, 1f, i * 0.1f) * 14.dp.toPx()
+app/src/main/java/com/sajanrana/mrplayer/theme/ThemeEffects.kt:466:                        val y = touch.y + sin(a) * d + phase(life, 1f, i * 0.13f + 0.5f) * 14.dp.toPx()
+app/src/main/java/com/sajanrana/mrplayer/theme/ThemeEffects.kt:468:                        drawCircle(Color(0xFFEFFF7A).copy(alpha = alpha * 0.3f), radius = 12.dp.toPx(), center = Offset(x, y))
+app/src/main/java/com/sajanrana/mrplayer/theme/ThemeEffects.kt:469:                        drawCircle(Color(0xFFEFFF7A).copy(alpha = alpha), radius = 3.5.dp.toPx(), center = Offset(x, y))
+app/src/main/java/com/sajanrana/mrplayer/theme/ThemeEffects.kt:497:            val px = wrap(i * w * 0.27f + tick * w * (0.5f + i * 0.15f), w + 240.dp.toPx()) - 120.dp.toPx()
+app/src/main/java/com/sajanrana/mrplayer/theme/ThemeEffects.kt:498:            val py = h * (0.15f + (i % 4) * 0.22f) + phase(tick, 1f, i * 0.25f) * 40.dp.toPx()
+app/src/main/java/com/sajanrana/mrplayer/theme/ThemeEffects.kt:500:            drawCircle(c.copy(alpha = 0.14f), radius = (150 + i * 40).dp.toPx(), center = Offset(px, py))
+app/src/main/java/com/sajanrana/mrplayer/theme/VisualEngine.kt:10:import androidx.compose.ui.unit.dp
+app/src/main/java/com/sajanrana/mrplayer/theme/VisualEngine.kt:156:                    val py = h * (0.18f + i * 0.26f) + sin(2.0 * PI * (tick + i * 0.2)).toFloat() * 30.dp.toPx()
+app/src/main/java/com/sajanrana/mrplayer/theme/VisualEngine.kt:159:                        topLeft = Offset(px - 160.dp.toPx(), py - 60.dp.toPx()),
+app/src/main/java/com/sajanrana/mrplayer/theme/VisualEngine.kt:160:                        size = Size(320.dp.toPx(), 120.dp.toPx())
+app/src/main/java/com/sajanrana/mrplayer/theme/VisualEngine.kt:174:                    val cx = w * (0.2f + 0.3f * i) + sin(2.0 * PI * (tick + i * 0.3)).toFloat() * 40.dp.toPx()
+app/src/main/java/com/sajanrana/mrplayer/theme/VisualEngine.kt:178:                        radius = (180 + i * 60).dp.toPx(),
+app/src/main/java/com/sajanrana/mrplayer/theme/VisualEngine.kt:186:                        Offset(0f, y), Offset(w, y), 1.dp.toPx()
+app/src/main/java/com/sajanrana/mrplayer/theme/VisualEngine.kt:188:                    y += 48.dp.toPx()
+app/src/main/java/com/sajanrana/mrplayer/theme/VisualEngine.kt:221:                        sin(2.0 * PI * (tick + i * 0.25)).toFloat() * 36.dp.toPx()
+app/src/main/java/com/sajanrana/mrplayer/theme/VisualEngine.kt:224:                        radius = (150 + i * 40).dp.toPx(),
+app/src/main/java/com/sajanrana/mrplayer/theme/VisualEngine.kt:232:                        startY = sheenY - 120.dp.toPx(), endY = sheenY + 120.dp.toPx()
+app/src/main/java/com/sajanrana/mrplayer/theme/VisualEngine.kt:234:                    topLeft = Offset(0f, sheenY - 120.dp.toPx()),
+app/src/main/java/com/sajanrana/mrplayer/theme/VisualEngine.kt:235:                    size = Size(w, 240.dp.toPx())
+app/src/main/java/com/sajanrana/mrplayer/theme/ThemeBackdrop.kt:12:import androidx.compose.foundation.layout.fillMaxSize
+app/src/main/java/com/sajanrana/mrplayer/theme/ThemeBackdrop.kt:57:    Box(modifier.fillMaxSize().drawBehind {
+app/src/main/java/com/sajanrana/mrplayer/theme/ThemeIdentity.kt:10:import androidx.compose.foundation.layout.fillMaxSize
+app/src/main/java/com/sajanrana/mrplayer/theme/ThemeIdentity.kt:19:import androidx.compose.ui.unit.dp
+app/src/main/java/com/sajanrana/mrplayer/theme/ThemeIdentity.kt:31:    if (theme.spec.id == "animation_showcase") return ThemeArchetype.ANIMATION
+app/src/main/java/com/sajanrana/mrplayer/theme/ThemeIdentity.kt:32:    val engine = theme.visualEngine ?: VisualEngine.fromTheme(theme.spec.id)
+app/src/main/java/com/sajanrana/mrplayer/theme/ThemeIdentity.kt:40:            theme.spec.id == "ambiance_match" || theme.spec.family == ThemeFamily.AMBIANCE ->
+app/src/main/java/com/sajanrana/mrplayer/theme/ThemeIdentity.kt:42:            theme.spec.id == "animation_showcase" -> ThemeArchetype.ANIMATION
+app/src/main/java/com/sajanrana/mrplayer/theme/ThemeIdentity.kt:43:            else -> if (theme.spec.family == ThemeFamily.NEON) ThemeArchetype.GLOW
+app/src/main/java/com/sajanrana/mrplayer/theme/ThemeIdentity.kt:65:    val arch = remember(theme.spec.id, theme.visualEngine) { archetypeOf(theme) }
+app/src/main/java/com/sajanrana/mrplayer/theme/ThemeIdentity.kt:75:    Canvas(modifier.fillMaxSize()) {
+app/src/main/java/com/sajanrana/mrplayer/theme/ThemeIdentity.kt:93:        val cx = size.width * (0.2f + 0.3f * i) + sin(2.0 * PI * (tick + i * 0.3)).toFloat() * 40.dp.toPx()
+app/src/main/java/com/sajanrana/mrplayer/theme/ThemeIdentity.kt:96:            radius = (180 + i * 60).dp.toPx(), center = Offset(cx, cy))
+app/src/main/java/com/sajanrana/mrplayer/theme/ThemeIdentity.kt:100:        drawLine(accent.copy(alpha = 0.05f), Offset(0f, y), Offset(size.width, y), 1.dp.toPx())
+app/src/main/java/com/sajanrana/mrplayer/theme/ThemeIdentity.kt:101:        y += 48.dp.toPx()
+app/src/main/java/com/sajanrana/mrplayer/theme/ThemeIdentity.kt:112:            radius = (190 + i * 55).dp.toPx(), center = Offset(cx, cy))
+app/src/main/java/com/sajanrana/mrplayer/theme/ThemeIdentity.kt:122:            startY = bandY - 170.dp.toPx(), endY = bandY + 170.dp.toPx()
+app/src/main/java/com/sajanrana/mrplayer/theme/ThemeIdentity.kt:124:        topLeft = Offset(0f, bandY - 170.dp.toPx()),
+app/src/main/java/com/sajanrana/mrplayer/theme/ThemeIdentity.kt:125:        size = Size(size.width, 340.dp.toPx())
+app/src/main/java/com/sajanrana/mrplayer/theme/ThemeIdentity.kt:130:            sin(2.0 * PI * (tick + i * 0.25)).toFloat() * 36.dp.toPx()
+app/src/main/java/com/sajanrana/mrplayer/theme/ThemeIdentity.kt:132:            radius = (150 + i * 40).dp.toPx(), center = Offset(px, py))
+app/src/main/java/com/sajanrana/mrplayer/theme/ThemeIdentity.kt:142:            startY = bandY - 160.dp.toPx(), endY = bandY + 160.dp.toPx()
+app/src/main/java/com/sajanrana/mrplayer/theme/ThemeIdentity.kt:144:        topLeft = Offset(0f, bandY - 160.dp.toPx()),
+app/src/main/java/com/sajanrana/mrplayer/theme/ThemeIdentity.kt:145:        size = Size(size.width, 320.dp.toPx())
+app/src/main/java/com/sajanrana/mrplayer/theme/FrostyGlass.kt:4:import androidx.compose.foundation.layout.fillMaxSize
+app/src/main/java/com/sajanrana/mrplayer/theme/FrostyGlass.kt:25:import androidx.compose.ui.unit.dp
+app/src/main/java/com/sajanrana/mrplayer/theme/FrostyGlass.kt:82:        modifier = modifier.fillMaxSize()
+app/src/main/java/com/sajanrana/mrplayer/theme/FrostyGlass.kt:94:        modifier = modifier.fillMaxSize()
+app/src/main/java/com/sajanrana/mrplayer/theme/FrostyGlass.kt:205:    dstLeft = 18.dp, dstTop = 22.dp, dstRight = 18.dp, dstBottom = 10.dp
+app/src/main/java/com/sajanrana/mrplayer/theme/FrostyGlass.kt:210:    dstLeft = 18.dp, dstTop = 10.dp, dstRight = 18.dp, dstBottom = 8.dp
+app/src/main/java/com/sajanrana/mrplayer/theme/FrostyGlass.kt:215:    dstLeft = 20.dp, dstTop = 20.dp, dstRight = 20.dp, dstBottom = 20.dp
+app/src/main/java/com/sajanrana/mrplayer/theme/FrostyGlass.kt:220:    dstLeft = 26.dp, dstTop = 12.dp, dstRight = 26.dp, dstBottom = 10.dp
+app/src/main/java/com/sajanrana/mrplayer/theme/FrostyGlass.kt:225:    dstLeft = 17.dp, dstTop = 17.dp, dstRight = 17.dp, dstBottom = 17.dp
+app/src/main/java/com/sajanrana/mrplayer/theme/FrostyGlass.kt:228:internal val SLICE_THUMB = FrostSlice(394, 300, 629, 720, 0, 0, 0, 0, 0.dp, 0.dp, 0.dp, 0.dp)
+app/src/main/java/com/sajanrana/mrplayer/theme/FrostyGlass.kt:229:internal val SLICE_FRAME = FrostSlice(120, 110, 904, 890, 0, 0, 0, 0, 0.dp, 0.dp, 0.dp, 0.dp)
+app/src/main/java/com/sajanrana/mrplayer/theme/FrostyGlass.kt:230:internal val SLICE_SNOWFLAKE = FrostSlice(110, 50, 914, 974, 0, 0, 0, 0, 0.dp, 0.dp, 0.dp, 0.dp)
+app/src/main/java/com/sajanrana/mrplayer/theme/FrostyGlass.kt:282:    shape: Shape = androidx.compose.foundation.shape.RoundedCornerShape(16.dp)
+app/src/main/java/com/sajanrana/mrplayer/theme/FrostyGlass.kt:284:    .width(264.dp)
+app/src/main/java/com/sajanrana/mrplayer/theme/FrostyGlass.kt:294:    androidx.compose.foundation.shape.RoundedCornerShape(50),
+app/src/main/java/com/sajanrana/mrplayer/theme/FrostyGlass.kt:309:fun FrostySnowflake(size: Dp = 16.dp, alpha: Float = 0.55f, modifier: Modifier = Modifier) {
+app/src/main/java/com/sajanrana/mrplayer/theme/FrostyGlass.kt:319:fun Modifier.frostyTopClearance(): Modifier = this.padding(top = 16.dp)
+app/src/main/java/com/sajanrana/mrplayer/theme/LiquidGloss.kt:4:import androidx.compose.foundation.layout.fillMaxSize
+app/src/main/java/com/sajanrana/mrplayer/theme/LiquidGloss.kt:22:import androidx.compose.ui.unit.dp
+app/src/main/java/com/sajanrana/mrplayer/theme/LiquidGloss.kt:76:        modifier = modifier.fillMaxSize()
+app/src/main/java/com/sajanrana/mrplayer/theme/LiquidGloss.kt:88:        modifier = modifier.fillMaxSize()
+app/src/main/java/com/sajanrana/mrplayer/theme/LiquidGloss.kt:99:    dstLeft = 22.dp, dstTop = 22.dp, dstRight = 22.dp, dstBottom = 22.dp
+app/src/main/java/com/sajanrana/mrplayer/theme/LiquidGloss.kt:104:    dstLeft = 18.dp, dstTop = 18.dp, dstRight = 18.dp, dstBottom = 18.dp
+app/src/main/java/com/sajanrana/mrplayer/theme/LiquidGloss.kt:109:    dstLeft = 18.dp, dstTop = 18.dp, dstRight = 18.dp, dstBottom = 18.dp
+app/src/main/java/com/sajanrana/mrplayer/theme/LiquidGloss.kt:114:    dstLeft = 24.dp, dstTop = 12.dp, dstRight = 24.dp, dstBottom = 12.dp
+app/src/main/java/com/sajanrana/mrplayer/theme/LiquidGloss.kt:119:    dstLeft = 17.dp, dstTop = 17.dp, dstRight = 17.dp, dstBottom = 17.dp
+app/src/main/java/com/sajanrana/mrplayer/theme/LiquidGloss.kt:122:private val LIQ_THUMB = FrostSlice(620, 430, 760, 590, 0, 0, 0, 0, 0.dp, 0.dp, 0.dp, 0.dp)
+app/src/main/java/com/sajanrana/mrplayer/theme/LiquidGloss.kt:123:private val LIQ_FRAME = FrostSlice(146, 146, 878, 878, 0, 0, 0, 0, 0.dp, 0.dp, 0.dp, 0.dp)
+app/src/main/java/com/sajanrana/mrplayer/theme/LiquidGloss.kt:124:private val LIQ_DROPLET = FrostSlice(251, 126, 821, 904, 0, 0, 0, 0, 0.dp, 0.dp, 0.dp, 0.dp)
+app/src/main/java/com/sajanrana/mrplayer/theme/LiquidGloss.kt:168:    shape: Shape = androidx.compose.foundation.shape.RoundedCornerShape(18.dp)
+app/src/main/java/com/sajanrana/mrplayer/theme/LiquidGloss.kt:170:    .width(216.dp)
+app/src/main/java/com/sajanrana/mrplayer/theme/LiquidGloss.kt:180:    androidx.compose.foundation.shape.RoundedCornerShape(50),
+app/src/main/java/com/sajanrana/mrplayer/theme/LiquidGloss.kt:207:fun LiquidDroplet(size: Dp = 18.dp, modifier: Modifier = Modifier) {
+
+================================================================================
+END OF REPORT — no app source files were modified during this audit.
+================================================================================
