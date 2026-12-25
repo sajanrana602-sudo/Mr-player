@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mr Player — Real Liquid Glass Reference</title>
+  <style>
+    :root{--bg:#07131d;--a:#8be7ff;--b:#7c8cff;--p:#ff8bd5;--g:#9bffcc}
+    html,body{height:100%;margin:0;background:radial-gradient(1200px 800px at 20% 20%, #1a4763 0%, transparent 50%),radial-gradient(900px 700px at 80% 30%, #5b3a7a 0%, transparent 55%),radial-gradient(900px 700px at 70% 80%, #244f86 0%, transparent 55%),linear-gradient(#07131d,#0f2638);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#eef9ff}
+    .orb{position:absolute;border-radius:50%;filter:blur(10px);opacity:.9}
+    .o1{width:320px;height:320px;left:6%;top:10%;background:radial-gradient(circle at 30% 30%, #b8fbff, #59cfff 40%, transparent 70%)}
+    .o2{width:260px;height:260px;right:10%;top:18%;background:radial-gradient(circle at 30% 30%, #ffc1ea, #8d7bff 45%, transparent 72%)}
+    .o3{width:340px;height:340px;right:16%;bottom:8%;background:radial-gradient(circle at 30% 30%, #a1a5ff, #3a86ff 45%, transparent 72%)}
+    .o4{width:220px;height:220px;left:18%;bottom:12%;background:radial-gradient(circle at 30% 30%, #d0ffe8, #4ed7a8 45%, transparent 72%)}
+    .wrap{position:relative;max-width:1100px;margin:0 auto;padding:48px 24px}
+    .glass{position:relative;background:linear-gradient(135deg,rgba(191,239,255,.26),rgba(138,166,255,.14) 40%,rgba(255,174,230,.08) 70%,rgba(137,255,216,.10));border-radius:28px;padding:24px;backdrop-filter:blur(18px) saturate(140%);-webkit-backdrop-filter:blur(18px) saturate(140%);box-shadow:0 20px 60px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.65), inset 0 -18px 30px rgba(0,0,0,.18);overflow:hidden}
+    .glass:before{content:"";position:absolute;inset:0;border-radius:28px;padding:1px;background:linear-gradient(135deg,rgba(255,255,255,.85),rgba(139,231,255,.55),rgba(255,139,213,.35),rgba(255,255,255,.2));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+    .glass:after{content:"";position:absolute;left:-10%;top:-20%;width:60%;height:70%;background:radial-gradient(closest-side,rgba(255,255,255,.55),rgba(255,255,255,.08) 55%,transparent 72%);transform:rotate(-8deg);pointer-events:none}
+    h1{margin:0 0 8px;font-size:28px;letter-spacing:.2px} p{margin:0 0 18px;color:#cde6f3}
+    .row{display:flex;gap:16px;flex-wrap:wrap;margin-top:18px}
+    .pill{padding:10px 18px;border-radius:999px;background:linear-gradient(135deg,rgba(255,255,255,.24),rgba(139,231,255,.12));border:1px solid rgba(255,255,255,.35);box-shadow:inset 0 1px 0 rgba(255,255,255,.75),0 8px 18px rgba(0,0,0,.18)}
+    .toggle{width:68px;height:38px;border-radius:999px;position:relative;background:linear-gradient(90deg,rgba(139,231,255,.8),rgba(124,140,255,.75),rgba(255,139,213,.45));box-shadow:inset 0 1px 0 rgba(255,255,255,.7),inset 0 -8px 12px rgba(0,0,0,.18);border:1px solid rgba(255,255,255,.45)}
+    .knob{position:absolute;right:4px;top:4px;width:28px;height:28px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#fff,#dff7ff 45%,#9fc7d8);box-shadow:0 4px 10px rgba(0,0,0,.25),inset 0 1px 0 #fff}
+    .card{flex:1 1 260px;min-height:120px}
+  </style>
+</head>
+<body>
+  <div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div><div class="orb o4"></div>
+  <div class="wrap">
+    <div class="glass">
+      <h1>Real Liquid Glass</h1>
+      <p>Reference template for Mr Player (dev-only): chromatic rim, curved specular highlight, bokeh orbs, glossy dome toggles.</p>
+      <div class="row">
+        <div class="pill">Folders</div><div class="pill">Music</div><div class="pill">Settings</div>
+        <div class="toggle"><div class="knob"></div></div>
+      </div>
+      <div class="row">
+        <div class="glass card">Card / row surface<br><small>double rim + inner highlight</small></div>
+        <div class="glass card">Mini player / dock<br><small>no shader over video SurfaceView</small></div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

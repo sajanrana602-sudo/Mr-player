@@ -4,6 +4,7 @@ import com.sajanrana.mrplayer.theme.LavaSwitch
 import com.sajanrana.mrplayer.theme.lavaFilterChipColors
 import com.sajanrana.mrplayer.theme.lavaPillSurface
 import com.sajanrana.mrplayer.theme.isLavaHot
+import com.sajanrana.mrplayer.theme.isRealLiquidGlass
 import com.sajanrana.mrplayer.theme.isNeonGlow
 import com.sajanrana.mrplayer.theme.isLiquidGloss
 
@@ -453,11 +454,19 @@ fun SwitchRow(label: String, checked: Boolean, onChange: (Boolean) -> Unit) {
         verticalAlignment = Alignment.CenterVertically
     ) {
         Text(label, Modifier.weight(1f).elementStyle("body_text"))
-        val frosty = com.sajanrana.mrplayer.ui.theme.LocalResolvedTheme.current.isFrostyGlass()
-        val lava = com.sajanrana.mrplayer.ui.theme.LocalResolvedTheme.current.isLavaHot()
-        if (lava) {
-            LavaSwitch(checked, onChange, Modifier.elementStyle("switches"))
-            return@Row
+        val theme = com.sajanrana.mrplayer.ui.theme.LocalResolvedTheme.current
+        val frosty = theme.isFrostyGlass()
+        val lava = theme.isLavaHot()
+        val realLiquid = theme.isRealLiquidGlass()
+        when {
+            lava -> {
+                LavaSwitch(checked, onChange, Modifier.elementStyle("switches"))
+                return@Row
+            }
+            realLiquid -> {
+                com.sajanrana.mrplayer.theme.RealLiquidGlassSwitch(checked = checked, onCheckedChange = onChange, modifier = Modifier.elementStyle("switches"))
+                return@Row
+            }
         }
         Switch(
             checked = checked,
