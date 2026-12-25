@@ -74,7 +74,9 @@ fun neonAccentColor(): Color {
 /** True only for Neon Glow — mutually exclusive with Frosty and Liquid. */
 fun ResolvedTheme.isNeonGlow(): Boolean {
     if (isFrostyGlass() || isLiquidGloss() || visualEngine == VisualEngine.LAVA_HOT ||
-        engineForDisplay == VisualEngine.LAVA_HOT || spec.id == "lava_hot") return false
+        engineForDisplay == VisualEngine.LAVA_HOT || spec.id == "lava_hot" ||
+        visualEngine == VisualEngine.REAL_LIQUID_GLASS ||
+        engineForDisplay == VisualEngine.REAL_LIQUID_GLASS || spec.id == "real_liquid_glass") return false
     return visualEngine == VisualEngine.NEON_GLOW ||
         engineForDisplay == VisualEngine.NEON_GLOW ||
         spec.id in NEON_THEME_IDS ||

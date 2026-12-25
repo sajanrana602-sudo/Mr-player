@@ -34,6 +34,7 @@ fun archetypeOf(theme: ResolvedTheme): ThemeArchetype {
         VisualEngine.NEON_GLOW -> ThemeArchetype.NEON_OUTLINE
         VisualEngine.FROSTED_GLASS -> ThemeArchetype.FROSTY_GLASS
         VisualEngine.LIQUID_GLOSS -> ThemeArchetype.LIQUID
+        VisualEngine.REAL_LIQUID_GLASS -> ThemeArchetype.LIQUID
         VisualEngine.OBSIDIAN_CLEAN -> ThemeArchetype.OBSIDIAN
         VisualEngine.LAVA_HOT -> ThemeArchetype.CUSTOM
         VisualEngine.CUSTOM_LIVE -> when {

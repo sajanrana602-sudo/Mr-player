@@ -142,6 +142,11 @@ fun ThemeBackdrop(route: String?, fx: TouchFx? = null, modifier: Modifier = Modi
         FrostyGlassOverlay(modifier, alpha = 0.10f)
         return
     }
+    // Real Liquid Glass — native Compose refraction-style backdrop (no shader over video surfaces).
+    if (theme.isRealLiquidGlass()) {
+        RealLiquidGlassBackdrop(route, modifier)
+        return
+    }
     // Liquid Gloss — the old Canvas liquid layer was removed; use the bundled
     // fluid PNGs with a faint depth layer for modal surfaces.
     if (theme.isLiquidGloss()) {

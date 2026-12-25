@@ -5,6 +5,8 @@ import com.sajanrana.mrplayer.theme.lavaPillSurface
 import com.sajanrana.mrplayer.theme.isLavaHot
 import com.sajanrana.mrplayer.theme.isNeonGlow
 import com.sajanrana.mrplayer.theme.isLiquidGloss
+import com.sajanrana.mrplayer.theme.isRealLiquidGlass
+import com.sajanrana.mrplayer.theme.RealLiquidMenuContainer
 
 import com.sajanrana.mrplayer.theme.themeMenuSurface
 
@@ -199,7 +201,8 @@ fun MrPlayerRoot(viewModel: MainViewModel = hiltViewModel(), nav: androidx.navig
             com.sajanrana.mrplayer.ui.theme.LocalResolvedTheme.current.isFrostyGlass() ||
             com.sajanrana.mrplayer.ui.theme.LocalResolvedTheme.current.isLiquidGloss() ||
             com.sajanrana.mrplayer.ui.theme.LocalResolvedTheme.current.isNeonGlow() ||
-            com.sajanrana.mrplayer.ui.theme.LocalResolvedTheme.current.isLavaHot()
+            com.sajanrana.mrplayer.ui.theme.LocalResolvedTheme.current.isLavaHot() ||
+            com.sajanrana.mrplayer.ui.theme.LocalResolvedTheme.current.isRealLiquidGlass()
         ) androidx.compose.ui.graphics.Color.Transparent
         else MaterialTheme.colorScheme.background,
         snackbarHost = { androidx.compose.material3.SnackbarHost(snackbarHostState) },
@@ -968,6 +971,8 @@ fun FoldersScreen(viewModel: MainViewModel, nav: androidx.navigation.NavHostCont
                 expanded = menuOpen, onDismissRequest = { menuOpen = false },
                 containerColor = if (com.sajanrana.mrplayer.ui.theme.LocalResolvedTheme.current.isFrostyGlass())
                     androidx.compose.ui.graphics.Color(0xFFD6EEFA).copy(alpha = 0.86f)
+                else if (com.sajanrana.mrplayer.ui.theme.LocalResolvedTheme.current.isRealLiquidGlass())
+                    com.sajanrana.mrplayer.theme.RealLiquidMenuContainer
                 else if (com.sajanrana.mrplayer.ui.theme.LocalResolvedTheme.current.isLiquidGloss())
                     com.sajanrana.mrplayer.theme.LiquidMenuContainer
                 else if (com.sajanrana.mrplayer.ui.theme.LocalResolvedTheme.current.isNeonGlow())
@@ -1738,6 +1743,8 @@ fun MusicScreen(viewModel: MainViewModel) {
                 expanded = menuOpen, onDismissRequest = { menuOpen = false },
                 containerColor = if (com.sajanrana.mrplayer.ui.theme.LocalResolvedTheme.current.isFrostyGlass())
                     androidx.compose.ui.graphics.Color(0xFFD6EEFA).copy(alpha = 0.86f)
+                else if (com.sajanrana.mrplayer.ui.theme.LocalResolvedTheme.current.isRealLiquidGlass())
+                    com.sajanrana.mrplayer.theme.RealLiquidMenuContainer
                 else if (com.sajanrana.mrplayer.ui.theme.LocalResolvedTheme.current.isLiquidGloss())
                     com.sajanrana.mrplayer.theme.LiquidMenuContainer
                 else if (com.sajanrana.mrplayer.ui.theme.LocalResolvedTheme.current.isNeonGlow())

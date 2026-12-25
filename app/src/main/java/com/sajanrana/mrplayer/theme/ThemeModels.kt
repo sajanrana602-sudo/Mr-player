@@ -85,6 +85,8 @@ val THEMES: List<ThemeSpec> = listOf(
     // --- Slots 4-7 of the 10-theme system ---
     ThemeSpec("watery_glass", "Liquid Gloss", ThemeFamily.LIQUID, 0xFF14E3EA, 0xFF00E5FF, 0xFF0B2530, 0xFF02121A, animated = true),
     // --- 8 studio inbuilt themes ---
+    // Real Liquid Glass — native Compose refraction/glass theme.
+    ThemeSpec("real_liquid_glass", "Real Liquid Glass", ThemeFamily.LIQUID, 0xFF8BE7FF, 0xFF7C8CFF, 0xFF102636, 0xFF08131D, animated = true),
     // Lava Hot — isolated theme, drawable-backed, all assets under lava_ember_*
     ThemeSpec("lava_hot", "Lava Hot", ThemeFamily.CUSTOM, 0xFFFF7A00, 0xFFFF3D00, 0xFF140A06, 0xFF050201, animated = true)
 )
@@ -176,6 +178,7 @@ fun resolveTheme(settings: AppSettings, ambient: AmbientColors? = null): Resolve
             VisualEngine.OBSIDIAN_CLEAN -> 8.dp
             VisualEngine.FROSTED_GLASS -> 18.dp
             VisualEngine.LIQUID_GLOSS -> 22.dp
+            VisualEngine.REAL_LIQUID_GLASS -> 24.dp
             VisualEngine.LAVA_HOT -> 16.dp
             VisualEngine.NEON_GLOW -> 14.dp
             VisualEngine.CUSTOM_LIVE -> 16.dp

@@ -54,7 +54,9 @@ fun ResolvedTheme.isLiquidGloss(): Boolean {
         visualEngine == VisualEngine.LAVA_HOT ||
         engineForDisplay == VisualEngine.LAVA_HOT || spec.id == "lava_hot" ||
         visualEngine == VisualEngine.NEON_GLOW ||
-        engineForDisplay == VisualEngine.NEON_GLOW || spec.family == ThemeFamily.NEON
+        engineForDisplay == VisualEngine.NEON_GLOW || spec.family == ThemeFamily.NEON ||
+        visualEngine == VisualEngine.REAL_LIQUID_GLASS ||
+        engineForDisplay == VisualEngine.REAL_LIQUID_GLASS || spec.id == "real_liquid_glass"
     ) return false
     return visualEngine == VisualEngine.LIQUID_GLOSS ||
         engineForDisplay == VisualEngine.LIQUID_GLOSS ||

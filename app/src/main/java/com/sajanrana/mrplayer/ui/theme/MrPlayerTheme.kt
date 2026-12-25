@@ -26,6 +26,7 @@ import com.sajanrana.mrplayer.theme.isFrostyGlass
 import com.sajanrana.mrplayer.theme.isLiquidGloss
 import com.sajanrana.mrplayer.theme.isNeonGlow
 import com.sajanrana.mrplayer.theme.isLavaHot
+import com.sajanrana.mrplayer.theme.isRealLiquidGlass
 import com.sajanrana.mrplayer.theme.LavaText
 import com.sajanrana.mrplayer.theme.LavaMuted
 import com.sajanrana.mrplayer.theme.VisualEngine
@@ -236,7 +237,7 @@ fun MrPlayerTheme(
             // skipped here — otherwise two backdrops stack and muddy the glow.
             Box(Modifier.fillMaxSize()) {
                 if (!theme.isFrostyGlass() && !theme.isLiquidGloss() &&
-                    !theme.isNeonGlow() && !theme.isLavaHot()
+                    !theme.isNeonGlow() && !theme.isLavaHot() && !theme.isRealLiquidGlass()
                 ) {
                     ThemeBackdrop(theme)
                 }

@@ -503,6 +503,11 @@ fun Modifier.elementStyle(
                 .then(base)
                 .background(Color.White.copy(alpha = 0.02f), sh)
         }
+        engine == VisualEngine.REAL_LIQUID_GLASS -> {
+            this
+                .then(base)
+                .realLiquidGlassSurface(shape = sh, alpha = (0.14f + i * 0.12f).coerceIn(0.10f, 0.32f), rim = true)
+        }
         else -> {
             this
                 .then(base)
@@ -512,7 +517,7 @@ fun Modifier.elementStyle(
         }
     }
     return@composed if (theme.isFrostyGlass() || theme.isLiquidGloss() ||
-        theme.isNeonGlow() || theme.isLavaHot()
+        theme.isNeonGlow() || theme.isLavaHot() || theme.isRealLiquidGlass()
     )
         styled else styled.themeMaterial(sh, texture, color, i)
 }

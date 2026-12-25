@@ -2,6 +2,7 @@ package com.sajanrana.mrplayer.ui.components
 
 import com.sajanrana.mrplayer.theme.isFrostyGlass
 import com.sajanrana.mrplayer.theme.isLiquidGloss
+import com.sajanrana.mrplayer.theme.isRealLiquidGlass
 import com.sajanrana.mrplayer.theme.liquidNavDock
 import com.sajanrana.mrplayer.theme.isNeonGlow
 import com.sajanrana.mrplayer.theme.neonNavDock
@@ -73,7 +74,7 @@ fun MiniPlayer(controller: MediaController?, onExpand: () -> Unit) {
     }
     val themeNow = com.sajanrana.mrplayer.ui.theme.LocalResolvedTheme.current
     val frostyMini = themeNow.isFrostyGlass()
-    val liquidMini = themeNow.isLiquidGloss()
+    val liquidMini = themeNow.isLiquidGloss() || themeNow.isRealLiquidGlass()
     val neonMini = themeNow.isNeonGlow()
     val lavaMini = themeNow.isLavaHot()
     val darkText = frostyMini || liquidMini || neonMini || lavaMini

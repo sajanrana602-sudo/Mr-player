@@ -60,7 +60,10 @@ fun ResolvedTheme.isFrostyGlass(): Boolean {
         visualEngine == VisualEngine.NEON_GLOW ||
         engineForDisplay == VisualEngine.NEON_GLOW ||
         spec.family == ThemeFamily.NEON ||
-        spec.id in NEON_THEME_IDS
+        spec.id in NEON_THEME_IDS ||
+        visualEngine == VisualEngine.REAL_LIQUID_GLASS ||
+        engineForDisplay == VisualEngine.REAL_LIQUID_GLASS ||
+        spec.id == "real_liquid_glass"
     ) return false
     return visualEngine == VisualEngine.FROSTED_GLASS ||
         engineForDisplay == VisualEngine.FROSTED_GLASS ||

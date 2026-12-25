@@ -33,6 +33,10 @@ enum class VisualEngine(val id: String, val label: String, val description: Stri
         "LIQUID_GLOSS", "Liquid Gloss",
         "Specular highlight band and fluid sheen"
     ),
+    REAL_LIQUID_GLASS(
+        "REAL_LIQUID_GLASS", "Real Liquid Glass",
+        "Real liquid refraction, chromatic rim, specular depth and spring motion"
+    ),
     LAVA_HOT(
         "LAVA_HOT", "Lava Hot",
         "Volcanic cracked-lava backdrop with molten glowing rims"
@@ -55,6 +59,7 @@ enum class VisualEngine(val id: String, val label: String, val description: Stri
         fun fromTheme(themeId: String?): VisualEngine = when (themeId) {
             "glass_frosty_custom", "pure_glass", "animated_glass", "deep_glass", "glow_glass_neon" -> FROSTED_GLASS
             "liquid_glass", "watery_glass" -> LIQUID_GLOSS
+            "real_liquid_glass" -> REAL_LIQUID_GLASS
             "lava_hot" -> LAVA_HOT
             "neon_glow_custom", "midnight_neon", "cyber_neon", "pure_neon" -> NEON_GLOW
             "soft_matte_glass", "folder", "ambiance", "cycle",
@@ -102,6 +107,7 @@ fun engineSurface(base: Long, accent: Long, engine: VisualEngine): Long = when (
     VisualEngine.FROSTED_GLASS -> blendArgb(base, 0xFFFFFFFF, 0.06f)
     VisualEngine.LIQUID_GLOSS -> blendArgb(base, accent, 0.10f)
     VisualEngine.NEON_GLOW -> blendArgb(base, 0xFF000000, 0.28f)
+    VisualEngine.REAL_LIQUID_GLASS -> blendArgb(base, 0xFFBFEFFF, 0.10f)
     VisualEngine.LAVA_HOT -> blendArgb(base, 0xFFFF3D00, 0.10f)
     VisualEngine.CUSTOM_LIVE -> blendArgb(base, accent, 0.14f)
 }
@@ -115,6 +121,7 @@ fun engineIntensity(engine: VisualEngine, theme: ResolvedTheme): Float = when (e
     VisualEngine.FROSTED_GLASS -> if (theme.glassEnabled) theme.glassDensity.coerceIn(0f, 1f) else 0f
     VisualEngine.LIQUID_GLOSS -> if (theme.glassEnabled) theme.glassDensity.coerceIn(0f, 1f) else 0f
     VisualEngine.NEON_GLOW -> if (theme.neonAccent) theme.neonIntensity.coerceIn(0f, 2f) else 0f
+    VisualEngine.REAL_LIQUID_GLASS -> 0.85f
     VisualEngine.LAVA_HOT -> 0.10f
     VisualEngine.CUSTOM_LIVE -> if (theme.glassEnabled) {
         (theme.glassDensity.coerceIn(0f, 1f) * 0.6f + theme.neonIntensity.coerceIn(0f, 2f) * 0.2f)
@@ -164,6 +171,8 @@ fun VisualEngineLayer(engine: VisualEngine, modifier: Modifier = Modifier) {
             }
             // Liquid Gloss is drawn from PNGs by ThemeBackdrop, not here.
             VisualEngine.LIQUID_GLOSS -> Unit
+            // Real Liquid Glass backdrop is drawn by ThemeBackdrop (Compose native).
+            VisualEngine.REAL_LIQUID_GLASS -> Unit
             // Neon Glow is drawn from PNGs by ThemeBackdrop, not here.
             VisualEngine.NEON_GLOW -> Unit
             VisualEngine.LAVA_HOT -> Unit

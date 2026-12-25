@@ -51,10 +51,12 @@ import com.sajanrana.mrplayer.theme.elementStyle
 import com.sajanrana.mrplayer.theme.folderAnim
 import com.sajanrana.mrplayer.theme.isFrostyGlass
 import com.sajanrana.mrplayer.theme.isLiquidGloss
+import com.sajanrana.mrplayer.theme.isRealLiquidGlass
 import com.sajanrana.mrplayer.theme.isNeonGlow
 import com.sajanrana.mrplayer.theme.isLavaHot
 import com.sajanrana.mrplayer.theme.lavaPillSurface
 import com.sajanrana.mrplayer.theme.lavaNavDock
+import com.sajanrana.mrplayer.theme.realLiquidGlassSurface
 import com.sajanrana.mrplayer.theme.LavaSeekBar
 import com.sajanrana.mrplayer.theme.lavaFilterChipColors
 import com.sajanrana.mrplayer.theme.lavaChipBorder
@@ -307,7 +309,7 @@ fun AppBottomNav(
         }
         val navTheme = com.sajanrana.mrplayer.ui.theme.LocalResolvedTheme.current
         NavigationBar(
-            containerColor = if (navTheme.isFrostyGlass() || navTheme.isLiquidGloss() || navTheme.isNeonGlow() || navTheme.isLavaHot())
+            containerColor = if (navTheme.isFrostyGlass() || navTheme.isLiquidGloss() || navTheme.isNeonGlow() || navTheme.isLavaHot() || navTheme.isRealLiquidGlass())
                 androidx.compose.ui.graphics.Color.Transparent
             else MaterialTheme.colorScheme.surfaceContainer,
             modifier = Modifier
@@ -326,6 +328,9 @@ fun AppBottomNav(
                         navTheme.isLavaHot() -> Modifier
                             .height(72.dp)
                             .lavaNavDock(RoundedCornerShape(topStart = 20.dp, topEnd = 20.dp))
+                        navTheme.isRealLiquidGlass() -> Modifier
+                            .height(72.dp)
+                            .realLiquidGlassSurface(RoundedCornerShape(topStart = 20.dp, topEnd = 20.dp), alpha = 0.18f)
                         else -> Modifier.elementStyle(
                             "bottom_navigation",
                             RoundedCornerShape(topStart = 20.dp, topEnd = 20.dp)
@@ -376,7 +381,7 @@ fun AppBottomNav(
                         )
                     },
                     icon = {
-                        if (selected && (navTheme.isFrostyGlass() || navTheme.isLiquidGloss() || navTheme.isNeonGlow() || navTheme.isLavaHot())) {
+                        if (selected && (navTheme.isFrostyGlass() || navTheme.isLiquidGloss() || navTheme.isNeonGlow() || navTheme.isLavaHot() || navTheme.isRealLiquidGlass())) {
                             // Cyan glow capsule (tab_indicator raster) behind active icon.
                             Box(
                                 Modifier.size(width = 56.dp, height = 34.dp)

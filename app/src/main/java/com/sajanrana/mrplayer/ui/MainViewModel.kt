@@ -85,10 +85,13 @@ class MainViewModel @Inject constructor(
         val engine = com.sajanrana.mrplayer.theme.VisualEngine.byId(id) ?: return
         val previous = settingsRepository.current.visualEngine
         settingsRepository.setVisualEngine(engine.id)
-        // Lava Hot is a full theme; other engines use the neutral custom base.
+        // Full-theme engines use their own theme id; others use neutral base.
         settingsRepository.setThemeId(
-            if (engine == com.sajanrana.mrplayer.theme.VisualEngine.LAVA_HOT) "lava_hot"
-            else "fully_custom"
+            when (engine) {
+                com.sajanrana.mrplayer.theme.VisualEngine.LAVA_HOT -> "lava_hot"
+                com.sajanrana.mrplayer.theme.VisualEngine.REAL_LIQUID_GLASS -> "real_liquid_glass"
+                else -> "fully_custom"
+            }
         )
         if (previous == engine.id) return
         // Sensible per-engine defaults (never near-zero for glass/frost/liquid/neon);
@@ -106,6 +109,9 @@ class MainViewModel @Inject constructor(
             }
             com.sajanrana.mrplayer.theme.VisualEngine.LAVA_HOT -> {
                 setGlassEnabled(true); setGlassDensity(0.4f); setBlur(0.3f)
+            }
+            com.sajanrana.mrplayer.theme.VisualEngine.REAL_LIQUID_GLASS -> {
+                setGlassEnabled(true); setGlassDensity(0.8f); setBlur(0.45f)
             }
             com.sajanrana.mrplayer.theme.VisualEngine.OBSIDIAN_CLEAN -> {
                 if (s.glassDensity == 0f) setGlassDensity(0.15f)

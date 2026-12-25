@@ -50,7 +50,9 @@ val LavaMuted: Color = Color(0xFFE8C4A8)
 
 /** Lava Hot — mutually exclusive with Frosty, Liquid and Neon. */
 fun ResolvedTheme.isLavaHot(): Boolean {
-    if (isFrostyGlass() || isLiquidGloss() || isNeonGlow()) return false
+    if (isFrostyGlass() || isLiquidGloss() || isNeonGlow() ||
+        visualEngine == VisualEngine.REAL_LIQUID_GLASS ||
+        engineForDisplay == VisualEngine.REAL_LIQUID_GLASS || spec.id == "real_liquid_glass") return false
     return visualEngine == VisualEngine.LAVA_HOT ||
         engineForDisplay == VisualEngine.LAVA_HOT || spec.id == "lava_hot"
 }

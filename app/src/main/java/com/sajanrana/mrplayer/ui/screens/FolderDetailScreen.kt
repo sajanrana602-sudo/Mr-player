@@ -3,6 +3,8 @@ import com.sajanrana.mrplayer.theme.LavaIcon
 import com.sajanrana.mrplayer.theme.isLavaHot
 import com.sajanrana.mrplayer.theme.isNeonGlow
 import com.sajanrana.mrplayer.theme.isLiquidGloss
+import com.sajanrana.mrplayer.theme.isRealLiquidGlass
+import com.sajanrana.mrplayer.theme.RealLiquidMenuContainer
 
 import com.sajanrana.mrplayer.theme.themeMenuSurface
 
@@ -156,6 +158,8 @@ fun FolderDetailScreen(
                 } else Icon(Icons.Default.MoreVert, contentDescription = "More options")
             }
             androidx.compose.material3.DropdownMenu(expanded = menuOpen, onDismissRequest = { menuOpen = false }, containerColor = if (com.sajanrana.mrplayer.ui.theme.LocalResolvedTheme.current.isFrostyGlass()) androidx.compose.ui.graphics.Color(0xFFD6EEFA).copy(alpha = 0.86f)
+                    else if (com.sajanrana.mrplayer.ui.theme.LocalResolvedTheme.current.isRealLiquidGlass())
+                        com.sajanrana.mrplayer.theme.RealLiquidMenuContainer
                     else if (com.sajanrana.mrplayer.ui.theme.LocalResolvedTheme.current.isLiquidGloss())
                         com.sajanrana.mrplayer.theme.LiquidMenuContainer
                     else if (com.sajanrana.mrplayer.ui.theme.LocalResolvedTheme.current.isNeonGlow())
