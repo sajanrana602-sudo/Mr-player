@@ -130,8 +130,7 @@ private fun navIconFor(route: String): Int = when (route) {
 }
 
 @Composable
-fun MrPlayerRoot(viewModel: MainViewModel = hiltViewModel()) {
-    val nav = rememberNavController()
+fun MrPlayerRoot(viewModel: MainViewModel = hiltViewModel(), nav: androidx.navigation.NavHostController = rememberNavController()) {
     val settings by viewModel.settings.collectAsStateWithLifecycle()
     val backStack by nav.currentBackStackEntryAsState()
     val current = backStack?.destination
@@ -177,12 +176,12 @@ fun MrPlayerRoot(viewModel: MainViewModel = hiltViewModel()) {
         )["folderAnim"] as? String ?: "PULSE"
     } else "OFF"
     if (navAnimKind == "OFF" && settings.folderFlicker) navAnimKind = "PULSE"
-    val navAnimSpeed = (
+    val navAnimSpeed = ((
         com.sajanrana.mrplayer.theme.ThemeExtras.forTheme(
             com.sajanrana.mrplayer.theme.ThemeExtras.parse(settings.themeExtrasJson),
             settings.themeId ?: ""
         )["speed"] as? Double ?: 1.0
-        ).toFloat()
+        ) * 2.0).toFloat()
 
     val snackbarHostState = remember { androidx.compose.material3.SnackbarHostState() }
     androidx.compose.runtime.LaunchedEffect(Unit) {
@@ -226,10 +225,16 @@ fun MrPlayerRoot(viewModel: MainViewModel = hiltViewModel()) {
                     reduceMotion = settings.reduceMotion,
                     onAdminHold = { openAdmin() },
                     onNavigate = { route ->
-                        nav.navigate(route) {
-                            popUpTo(nav.graph.findStartDestination().id) { saveState = true }
-                            launchSingleTop = true
-                            restoreState = true
+                        val selected = current?.hierarchy?.any { it.route == route } == true
+                        if (selected) {
+                            // Re-tap: return to tab root (e.g. folder detail -> Folders).
+                            nav.popBackStack(route, inclusive = false)
+                        } else {
+                            nav.navigate(route) {
+                                popUpTo(Routes.FOLDERS) { saveState = true }
+                                launchSingleTop = true
+                                restoreState = true
+                            }
                         }
                     }
                 )
@@ -731,7 +736,7 @@ fun MediaCard(
         com.sajanrana.mrplayer.theme.ThemeExtras.string(theme.themeExtras, "folderAnim", "PULSE")
     } else "OFF"
     if (animKind == "OFF" && theme.folderFlicker) animKind = "PULSE"
-    val animSpeed = com.sajanrana.mrplayer.theme.ThemeExtras.double(theme.themeExtras, "speed", 1.0).toFloat()
+    val animSpeed = (com.sajanrana.mrplayer.theme.ThemeExtras.double(theme.themeExtras, "speed", 1.0) * 2.0).toFloat()
     Column(
         modifier
             .padding(8.dp)
@@ -1462,7 +1467,7 @@ fun FolderRow(
         com.sajanrana.mrplayer.theme.ThemeExtras.string(theme.themeExtras, "folderAnim", "PULSE")
     } else "OFF"
     if (animKind == "OFF" && theme.folderFlicker) animKind = "PULSE"
-    val animSpeed = com.sajanrana.mrplayer.theme.ThemeExtras.double(theme.themeExtras, "speed", 1.0).toFloat()
+    val animSpeed = (com.sajanrana.mrplayer.theme.ThemeExtras.double(theme.themeExtras, "speed", 1.0) * 2.0).toFloat()
     val naughtyIcon = if (naughtyActive) {
         remember(folder.path, theme.naughtyFolderMode, theme.naughtyFolderFixed, theme.naughtyFolderIcons) {
             runCatching {

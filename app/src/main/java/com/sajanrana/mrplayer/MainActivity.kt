@@ -19,6 +19,7 @@ import com.sajanrana.mrplayer.theme.ThemeManager
 import com.sajanrana.mrplayer.ui.MainViewModel
 import com.sajanrana.mrplayer.ui.MrPlayerRoot
 import com.sajanrana.mrplayer.ui.theme.MrPlayerTheme
+import androidx.navigation.compose.rememberNavController
 import dagger.hilt.android.AndroidEntryPoint
 import javax.inject.Inject
 
@@ -112,8 +113,9 @@ class MainActivity : FragmentActivity() {
                 )
                 window.decorView.background = drawable
             }
+            val navController = rememberNavController()
             MrPlayerTheme(theme) {
-                MrPlayerRoot(viewModel)
+                MrPlayerRoot(viewModel, navController)
             }
         }
     }

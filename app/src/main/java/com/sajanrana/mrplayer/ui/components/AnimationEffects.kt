@@ -54,10 +54,10 @@ fun reduceMotionOn(): Boolean = LocalResolvedTheme.current.reduceMotion
 
 /** Shared durations (ms) for all UI animations. */
 internal object AnimDur {
-    const val Fast = 120
-    const val Normal = 240
-    const val Slow = 380
-    const val Page = 300
+    const val Fast = 60
+    const val Normal = 120
+    const val Slow = 190
+    const val Page = 150
 }
 
 /** Default easing used across the app. */

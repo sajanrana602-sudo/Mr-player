@@ -103,7 +103,7 @@ data class AppSettings(
     val hiddenFolders: Set<String> = emptySet(),
     /** Persisted SAF tree URI granting access to hidden/dot folders. */
     val hiddenTreeUri: String? = null,
-    val showHiddenGlobally: Boolean = false,
+    val showHiddenGlobally: Boolean = true,
     val studyButtonVisible: Boolean = false,
     val studyBiometric: Boolean = false,
     val appIcon: String? = null,

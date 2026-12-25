@@ -165,10 +165,6 @@ fun SettingsScreen(
             }
         }
 
-        item { SliderSetting("Glass density", settings.glassDensity, 0f, 1f, viewModel::setGlassDensity) }
-        item { SliderSetting("Blur strength", settings.blurStrength, 0f, 1f, viewModel::setBlur) }
-        item { SliderSetting("Neon intensity", settings.neonIntensity, 0f, 2f, viewModel::setNeon) }
-        item { SliderSetting("Animation speed", settings.animationSpeed, 0.25f, 2.5f, viewModel::setAnimationSpeed) }
         item { SliderSetting("UI density", settings.density, 0.85f, 1.2f, viewModel::setDensity) }
         if ("gesture_sensitivity" !in hiddenFeatures) {
             item {

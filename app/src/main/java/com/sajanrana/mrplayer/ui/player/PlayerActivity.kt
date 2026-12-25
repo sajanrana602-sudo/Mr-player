@@ -159,6 +159,16 @@ class PlayerActivity : ComponentActivity() {
                     override fun onIsPlayingChanged(isPlaying: Boolean) {
                         if (!isPlaying) saveProgress()
                     }
+                    override fun onPlayerError(error: androidx.media3.common.PlaybackException) {
+                        com.sajanrana.mrplayer.playback.PlaybackDiagnostics.add(
+                            "ACTIVITY", "player error: ${error.errorCodeName} ${error.message}"
+                        )
+                        android.widget.Toast.makeText(
+                            this@PlayerActivity,
+                            "Playback error: ${error.errorCodeName}",
+                            android.widget.Toast.LENGTH_LONG
+                        ).show()
+                    }
                 })
                 lifecycleScope.launch {
                     while (isActive) {

@@ -77,7 +77,7 @@ class HiddenMediaScanner @Inject constructor(
                 val id = "hidden:${file.absolutePath.hashCode()}"
                 val isVideo = MediaScanRules.isVideo(file.name)
                 val uri = Uri.fromFile(file)
-                val meta = if (isVideo) runCatching { probe.probe(uri) }.getOrNull() else null
+                // No per-file metadata probe during scan (keeps hidden-folder discovery fast).
                 out += LibraryItemEntity(
                     id = id,
                     mediaStoreId = 0,
@@ -86,14 +86,14 @@ class HiddenMediaScanner @Inject constructor(
                     path = file.absolutePath,
                     folderPath = MediaScanRules.folderPath(file.absolutePath),
                     folderName = dir.name,
-                    durationMs = meta?.durationMs ?: 0L,
+                    durationMs = 0L,
                     sizeBytes = file.length(),
                     dateModified = file.lastModified(),
                     mimeType = MediaScanRules.mimeFor(file.name),
                     isAudio = !isVideo,
-                    width = meta?.width ?: 0,
-                    height = meta?.height ?: 0,
-                    fps = meta?.fps ?: 0f,
+                    width = 0,
+                    height = 0,
+                    fps = 0f,
                     extension = MediaScanRules.extensionOf(file.name),
                     sourceType = "FILESYSTEM",
                     isOsHidden = true,

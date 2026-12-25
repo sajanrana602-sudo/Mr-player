@@ -133,7 +133,7 @@ class SettingsRepository @Inject constructor(@ApplicationContext context: Contex
         wallpaperUri = this[Keys.WALLPAPER],
         hiddenFolders = this[Keys.HIDDEN] ?: emptySet(),
         hiddenTreeUri = this[Keys.HIDDEN_TREE],
-        showHiddenGlobally = this[Keys.SHOW_HIDDEN] ?: false,
+        showHiddenGlobally = this[Keys.SHOW_HIDDEN] ?: true,
         studyButtonVisible = this[Keys.STUDY_BUTTON] ?: true,
         studyBiometric = this[Keys.STUDY_BIOMETRIC] ?: true,
         appIcon = this[Keys.APP_ICON],

@@ -240,13 +240,12 @@ fun MrPlayerTheme(
                 ) {
                     ThemeBackdrop(theme)
                 }
-                if (lava) {
-                    // Force legible warm-white content colour — some Material
-                    // roles still fall back to dark on bright lava artwork.
-                    CompositionLocalProvider(LocalContentColor provides LavaText) {
-                        content()
-                    }
-                } else content()
+                // Keep content() in a stable composition slot so theme switches
+                // don't reset navigation/back stack (structural identity preserved).
+                val contentColor = if (lava) LavaText else LocalContentColor.current
+                CompositionLocalProvider(LocalContentColor provides contentColor) {
+                    content()
+                }
             }
         }
     }
