@@ -3,6 +3,7 @@ package com.sajanrana.mrplayer.ui.components
 import com.sajanrana.mrplayer.theme.isFrostyGlass
 import com.sajanrana.mrplayer.theme.isLiquidGloss
 import com.sajanrana.mrplayer.theme.isRealLiquidGlass
+import com.sajanrana.mrplayer.theme.realLiquidGlassSurface
 import com.sajanrana.mrplayer.theme.liquidNavDock
 import com.sajanrana.mrplayer.theme.isNeonGlow
 import com.sajanrana.mrplayer.theme.neonNavDock

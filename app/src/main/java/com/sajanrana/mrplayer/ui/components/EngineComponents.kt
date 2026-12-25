@@ -330,6 +330,9 @@ fun AppBottomNav(
                             .lavaNavDock(RoundedCornerShape(topStart = 20.dp, topEnd = 20.dp))
                         navTheme.isRealLiquidGlass() -> Modifier
                             .height(72.dp)
+                            .liquidNavDock(RoundedCornerShape(topStart = 20.dp, topEnd = 20.dp))
+                        navTheme.isRealLiquidGlass() -> Modifier
+                            .height(72.dp)
                             .realLiquidGlassSurface(RoundedCornerShape(topStart = 20.dp, topEnd = 20.dp), alpha = 0.18f)
                         else -> Modifier.elementStyle(
                             "bottom_navigation",

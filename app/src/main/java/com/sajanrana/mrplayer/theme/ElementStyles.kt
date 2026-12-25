@@ -27,6 +27,7 @@ import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.sajanrana.mrplayer.ui.theme.LocalResolvedTheme
+import com.sajanrana.mrplayer.theme.realLiquidGlassSurface
 import org.json.JSONObject
 import kotlin.random.Random
 
