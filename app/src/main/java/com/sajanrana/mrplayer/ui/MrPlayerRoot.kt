@@ -106,6 +106,7 @@ import com.sajanrana.mrplayer.ui.components.FolderCinema
 import com.sajanrana.mrplayer.ui.components.FolderHero
 import com.sajanrana.mrplayer.ui.components.FolderSpotlight
 import com.sajanrana.mrplayer.ui.components.FolderTile
+import com.sajanrana.mrplayer.ui.components.PageTransition
 import com.sajanrana.mrplayer.ui.components.floating
 import com.sajanrana.mrplayer.ui.components.ViewMode
 import com.sajanrana.mrplayer.ui.components.ViewModeDialog
@@ -241,6 +242,7 @@ fun MrPlayerRoot(viewModel: MainViewModel = hiltViewModel()) {
             Modifier.padding(padding).fillMaxSize()
                 .touchObserver(touchFx, touchActive)
         ) {
+            PageTransition(current?.route ?: "") {
             NavHost(nav, startDestination = Routes.FOLDERS, Modifier.fillMaxSize()) {
                 composable(Routes.HOME) { HomeScreen(viewModel) }
                 composable(Routes.FOLDERS) { FoldersScreen(viewModel, nav) }
@@ -314,6 +316,7 @@ fun MrPlayerRoot(viewModel: MainViewModel = hiltViewModel()) {
                     )
                 }
             }
+            }
         }
     }
     }
@@ -375,13 +378,18 @@ fun HomeScreen(viewModel: MainViewModel) {
             }
         }
         item {
-            OutlinedTextField(
-                value = query,
-                onValueChange = { query = it },
-                label = { Text("Search media") },
-                modifier = Modifier.fillMaxWidth().elementStyle("search_bar", RoundedCornerShape(16.dp)),
-                singleLine = true
-            )
+            com.sajanrana.mrplayer.ui.components.GlassSurface(
+                modifier = Modifier.fillMaxWidth(),
+                shape = RoundedCornerShape(16.dp)
+            ) {
+                OutlinedTextField(
+                    value = query,
+                    onValueChange = { query = it },
+                    label = { Text("Search media") },
+                    modifier = Modifier.fillMaxWidth().elementStyle("search_bar", RoundedCornerShape(16.dp)),
+                    singleLine = true
+                )
+            }
         }
         if (recent.isNotEmpty() && "watch_history" !in homeHiddenFeatures) {
             item { SectionTitle("Continue watching") }
