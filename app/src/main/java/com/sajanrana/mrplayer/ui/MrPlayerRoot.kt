@@ -106,7 +106,6 @@ import com.sajanrana.mrplayer.ui.components.FolderCinema
 import com.sajanrana.mrplayer.ui.components.FolderHero
 import com.sajanrana.mrplayer.ui.components.FolderSpotlight
 import com.sajanrana.mrplayer.ui.components.FolderTile
-import com.sajanrana.mrplayer.ui.components.floating
 import com.sajanrana.mrplayer.ui.components.ViewMode
 import com.sajanrana.mrplayer.ui.components.ViewModeDialog
 import com.sajanrana.mrplayer.ui.components.viewModeItems
@@ -747,8 +746,7 @@ fun MediaCard(
             androidx.compose.material3.Card(
                 modifier = Modifier.elementStyle(
                     "cards", RoundedCornerShape(theme.cornerRadius.coerceIn(10.dp, 24.dp))
-                ).floating(amplitude = 4.dp, speed = animSpeed, reduceMotion = theme.reduceMotion)
-                    .folderAnim(animKind, animSpeed, theme.reduceMotion)
+                ).folderAnim(animKind, animSpeed, theme.reduceMotion)
             ) {
                 MediaThumbnail(
                     item = item,
@@ -821,7 +819,6 @@ fun MediaRow(
         modifier
             .fillMaxWidth()
             .elementStyle("list_rows", RoundedCornerShape(corner), extraPadding = 4.dp)
-            .floating(amplitude = 4.dp, speed = 1f, reduceMotion = com.sajanrana.mrplayer.ui.theme.LocalResolvedTheme.current.reduceMotion)
             .combinedClickable(onClick = onClick, onLongClick = onLongClick)
             .heightIn(min = rowMinHeight)
             .padding(horizontal = 14.dp, vertical = 8.dp),

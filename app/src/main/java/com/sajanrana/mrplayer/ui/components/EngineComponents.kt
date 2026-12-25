@@ -394,8 +394,7 @@ fun AppBottomNav(
                                 if (navTheme.isLavaHot()) {
                                     LavaIcon(
                                         lavaIconFor(route), 26.dp,
-                                        Modifier.floating(amplitude = 4.dp, speed = animSpeed, reduceMotion = reduceMotion)
-                                            .graphicsLayer { scaleX = iconScale; scaleY = iconScale }
+                                        Modifier.graphicsLayer { scaleX = iconScale; scaleY = iconScale }
                                             .elementStyle("icons")
                                             .folderAnim(animKind, animSpeed, reduceMotion)
                                     )
@@ -404,7 +403,6 @@ fun AppBottomNav(
                                         painter = painterResource(iconFor(route)),
                                         contentDescription = label,
                                         modifier = Modifier.size(26.dp)
-                                            .floating(amplitude = 4.dp, speed = animSpeed, reduceMotion = reduceMotion)
                                             .graphicsLayer { scaleX = iconScale; scaleY = iconScale }
                                             .elementStyle("icons")
                                             .folderAnim(animKind, animSpeed, reduceMotion)
@@ -415,8 +413,7 @@ fun AppBottomNav(
                             if (navTheme.isLavaHot()) {
                                 LavaIcon(
                                     lavaIconFor(route), 28.dp,
-                                    Modifier.floating(amplitude = 4.dp, speed = animSpeed, reduceMotion = reduceMotion)
-                                        .graphicsLayer { scaleX = iconScale; scaleY = iconScale }
+                                    Modifier.graphicsLayer { scaleX = iconScale; scaleY = iconScale }
                                         .elementStyle("icons")
                                         .folderAnim(animKind, animSpeed, reduceMotion)
                                 )
@@ -425,7 +422,6 @@ fun AppBottomNav(
                                     painter = painterResource(iconFor(route)),
                                     contentDescription = label,
                                     modifier = Modifier.size(28.dp)
-                                        .floating(amplitude = 4.dp, speed = animSpeed, reduceMotion = reduceMotion)
                                         .graphicsLayer { scaleX = iconScale; scaleY = iconScale }
                                         .elementStyle("icons")
                                         .folderAnim(animKind, animSpeed, reduceMotion)

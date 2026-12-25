@@ -72,7 +72,6 @@ fun MiniPlayer(controller: MediaController?, onExpand: () -> Unit) {
         onDispose { controller.removeListener(listener) }
     }
     val themeNow = com.sajanrana.mrplayer.ui.theme.LocalResolvedTheme.current
-    val rm = reduceMotionOn()
     val frostyMini = themeNow.isFrostyGlass()
     val liquidMini = themeNow.isLiquidGloss()
     val neonMini = themeNow.isNeonGlow()
@@ -120,7 +119,6 @@ fun MiniPlayer(controller: MediaController?, onExpand: () -> Unit) {
                     else if (liquidMini) androidx.compose.ui.graphics.Color(0xFFE0F7FA)
                     else MaterialTheme.colorScheme.secondary,
                     modifier = Modifier.size(20.dp)
-                        .floating(amplitude = 4.dp, speed = 1f, reduceMotion = rm)
                 )
             }
         }
@@ -163,8 +161,7 @@ fun MiniPlayer(controller: MediaController?, onExpand: () -> Unit) {
             } else Icon(
                 if (playing) Icons.Default.Pause else Icons.Default.PlayArrow,
                 contentDescription = if (playing) "Pause" else "Play",
-                modifier = Modifier.size(22.dp)
-                    .floating(amplitude = 4.dp, speed = 1f, reduceMotion = rm),
+                modifier = Modifier.size(22.dp),
                 tint = if (liquidMini || neonMini) androidx.compose.ui.graphics.Color(0xFFFFFFFF)
                 else if (frostyMini) androidx.compose.ui.graphics.Color(0xFF0B2436)
                 else MaterialTheme.colorScheme.onSurface
@@ -175,8 +172,7 @@ fun MiniPlayer(controller: MediaController?, onExpand: () -> Unit) {
                 LavaIcon(com.sajanrana.mrplayer.R.drawable.lava_ember_ic_next, 22.dp)
             } else Icon(
                 Icons.Default.SkipNext, contentDescription = "Next",
-                modifier = Modifier.size(22.dp)
-                    .floating(amplitude = 4.dp, speed = 1f, reduceMotion = rm),
+                modifier = Modifier.size(22.dp),
                 tint = if (liquidMini || neonMini) androidx.compose.ui.graphics.Color(0xFFFFFFFF)
                 else if (frostyMini) androidx.compose.ui.graphics.Color(0xFF0B2436)
                 else MaterialTheme.colorScheme.onSurface
@@ -187,8 +183,7 @@ fun MiniPlayer(controller: MediaController?, onExpand: () -> Unit) {
                 LavaIcon(com.sajanrana.mrplayer.R.drawable.lava_ember_ic_close, 22.dp)
             } else Icon(
                 Icons.Default.Close, contentDescription = "Stop",
-                modifier = Modifier.size(22.dp)
-                    .floating(amplitude = 4.dp, speed = 1f, reduceMotion = rm),
+                modifier = Modifier.size(22.dp),
                 tint = if (liquidMini || neonMini) androidx.compose.ui.graphics.Color(0xFFFFFFFF)
                 else if (frostyMini) androidx.compose.ui.graphics.Color(0xFF0B2436)
                 else MaterialTheme.colorScheme.onSurface
