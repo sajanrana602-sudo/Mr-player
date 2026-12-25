@@ -106,6 +106,7 @@ import com.sajanrana.mrplayer.ui.components.FolderCinema
 import com.sajanrana.mrplayer.ui.components.FolderHero
 import com.sajanrana.mrplayer.ui.components.FolderSpotlight
 import com.sajanrana.mrplayer.ui.components.FolderTile
+import com.sajanrana.mrplayer.ui.components.floating
 import com.sajanrana.mrplayer.ui.components.ViewMode
 import com.sajanrana.mrplayer.ui.components.ViewModeDialog
 import com.sajanrana.mrplayer.ui.components.viewModeItems
@@ -136,6 +137,7 @@ fun MrPlayerRoot(viewModel: MainViewModel = hiltViewModel()) {
     val backStack by nav.currentBackStackEntryAsState()
     val current = backStack?.destination
     val folders by viewModel.allFolders.collectAsStateWithLifecycle()
+    val isScanning by viewModel.isScanning.collectAsStateWithLifecycle()
 
     // Persistent mini-player bound to the media session (survives tab navigation).
     val appContext = LocalContext.current
@@ -240,7 +242,9 @@ fun MrPlayerRoot(viewModel: MainViewModel = hiltViewModel()) {
             Modifier.padding(padding).fillMaxSize()
                 .touchObserver(touchFx, touchActive)
         ) {
-            NavHost(nav, startDestination = Routes.FOLDERS, Modifier.fillMaxSize()) {
+            if (isScanning) {
+                com.sajanrana.mrplayer.ui.components.ScreenLoader(loading = true)
+            } else NavHost(nav, startDestination = Routes.FOLDERS, Modifier.fillMaxSize()) {
                 composable(Routes.HOME) { HomeScreen(viewModel) }
                 composable(Routes.FOLDERS) { FoldersScreen(viewModel, nav) }
                 composable(Routes.MUSIC) { MusicScreen(viewModel) }
@@ -746,7 +750,8 @@ fun MediaCard(
             androidx.compose.material3.Card(
                 modifier = Modifier.elementStyle(
                     "cards", RoundedCornerShape(theme.cornerRadius.coerceIn(10.dp, 24.dp))
-                ).folderAnim(animKind, animSpeed, theme.reduceMotion)
+                ).floating(amplitude = 4.dp, speed = animSpeed, reduceMotion = theme.reduceMotion)
+                    .folderAnim(animKind, animSpeed, theme.reduceMotion)
             ) {
                 MediaThumbnail(
                     item = item,
@@ -819,6 +824,7 @@ fun MediaRow(
         modifier
             .fillMaxWidth()
             .elementStyle("list_rows", RoundedCornerShape(corner), extraPadding = 4.dp)
+            .floating(amplitude = 4.dp, speed = 1f, reduceMotion = com.sajanrana.mrplayer.ui.theme.LocalResolvedTheme.current.reduceMotion)
             .combinedClickable(onClick = onClick, onLongClick = onLongClick)
             .heightIn(min = rowMinHeight)
             .padding(horizontal = 14.dp, vertical = 8.dp),

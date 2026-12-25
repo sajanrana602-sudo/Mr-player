@@ -10,6 +10,7 @@ import com.sajanrana.mrplayer.data.repository.SettingsRepository
 import com.sajanrana.mrplayer.data.repository.ViewConfig
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableSharedFlow
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.flatMapLatest
@@ -73,9 +74,17 @@ class MainViewModel @Inject constructor(
     private val _message = MutableSharedFlow<String>(extraBufferCapacity = 8)
     val message: SharedFlow<String> = _message
 
+    private val _isScanning = MutableStateFlow(false)
+    val isScanning: StateFlow<Boolean> = _isScanning
+
     fun refreshLibrary() = viewModelScope.launch {
-        runCatching { mediaRepository.refreshLibrary() }
-            .onFailure { _message.tryEmit("Scan failed: ${it.message ?: "unknown"}") }
+        _isScanning.value = true
+        try {
+            runCatching { mediaRepository.refreshLibrary() }
+                .onFailure { _message.tryEmit("Scan failed: ${it.message ?: "unknown"}") }
+        } finally {
+            _isScanning.value = false
+        }
     }
 
     fun setTheme(id: String) = settingsRepository.setThemeId(id)

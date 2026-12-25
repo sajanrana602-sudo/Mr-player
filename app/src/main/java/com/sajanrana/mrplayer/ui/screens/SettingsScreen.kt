@@ -50,6 +50,9 @@ import com.sajanrana.mrplayer.theme.neonCardSurface
 import com.sajanrana.mrplayer.theme.isFrostyGlass
 import com.sajanrana.mrplayer.theme.THEMES
 import com.sajanrana.mrplayer.ui.MainViewModel
+import com.sajanrana.mrplayer.ui.components.GlassSurface
+import com.sajanrana.mrplayer.ui.components.ShimmerProgress
+import com.sajanrana.mrplayer.ui.components.SpringButton
 
 @Composable
 fun SettingsScreen(
@@ -177,7 +180,7 @@ fun SettingsScreen(
         }
         item {
             SwitchRow("Glass effects", settings.glassEnabled, viewModel::setGlassEnabled)
-            Button(
+            SpringButton(
                 onClick = { viewModel.resetVisualDefaults() },
                 modifier = Modifier.fillMaxWidth().padding(top = 4.dp).elementStyle("buttons")
             ) { Text("Reset defaults") }
@@ -237,15 +240,15 @@ fun SettingsScreen(
                     style = MaterialTheme.typography.bodySmall
                 )
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Button(onClick = { wallpaperLauncher.launch(arrayOf("image/*")) }) { Text("Pick image") }
-                    Button(onClick = {
+                    SpringButton(onClick = { wallpaperLauncher.launch(arrayOf("image/*")) }) { Text("Pick image") }
+                    SpringButton(onClick = {
                         viewModel.setWallpaper(null)
                         viewModel.setWallpaperMode("NONE")
                     }) { Text("Clear") }
                 }
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     listOf("FIT", "FILL").forEach { mode ->
-                        Button(
+                        SpringButton(
                             onClick = { viewModel.setWallpaperMode(mode) },
                             enabled = settings.wallpaperMode != mode
                         ) { Text(mode) }
@@ -282,8 +285,8 @@ fun SettingsScreen(
                 }
             }
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                Button(onClick = { exportLauncher.launch("mrplayer-backup.json") }) { Text("Export backup") }
-                Button(onClick = { importLauncher.launch(arrayOf("application/json")) }) { Text("Restore backup") }
+                SpringButton(onClick = { exportLauncher.launch("mrplayer-backup.json") }) { Text("Export backup") }
+                SpringButton(onClick = { importLauncher.launch(arrayOf("application/json")) }) { Text("Restore backup") }
             }
         }
 
@@ -291,9 +294,9 @@ fun SettingsScreen(
             Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 Text("Decoder mode: ${settings.decoderMode}", style = MaterialTheme.typography.bodyLarge)
                 listOf("AUTO", "HW", "SW").forEach { mode ->
-                    Button(onClick = { viewModel.setDecoderMode(mode) }) { Text(mode) }
+                    SpringButton(onClick = { viewModel.setDecoderMode(mode) }) { Text(mode) }
                 }
-                Button(
+                SpringButton(
                     onClick = { showDecoderManager = true },
                     modifier = Modifier.padding(top = 4.dp).elementStyle("buttons")
                 ) { Text("Decoder manager (1000 profiles)") }
