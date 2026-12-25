@@ -137,7 +137,6 @@ fun MrPlayerRoot(viewModel: MainViewModel = hiltViewModel()) {
     val backStack by nav.currentBackStackEntryAsState()
     val current = backStack?.destination
     val folders by viewModel.allFolders.collectAsStateWithLifecycle()
-    val isScanning by viewModel.isScanning.collectAsStateWithLifecycle()
 
     // Persistent mini-player bound to the media session (survives tab navigation).
     val appContext = LocalContext.current
@@ -242,9 +241,7 @@ fun MrPlayerRoot(viewModel: MainViewModel = hiltViewModel()) {
             Modifier.padding(padding).fillMaxSize()
                 .touchObserver(touchFx, touchActive)
         ) {
-            if (isScanning) {
-                com.sajanrana.mrplayer.ui.components.ScreenLoader(loading = true)
-            } else NavHost(nav, startDestination = Routes.FOLDERS, Modifier.fillMaxSize()) {
+            NavHost(nav, startDestination = Routes.FOLDERS, Modifier.fillMaxSize()) {
                 composable(Routes.HOME) { HomeScreen(viewModel) }
                 composable(Routes.FOLDERS) { FoldersScreen(viewModel, nav) }
                 composable(Routes.MUSIC) { MusicScreen(viewModel) }
